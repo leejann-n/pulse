@@ -9,6 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import ask
+import understand
 from engine.diagnose import Diagnosis, basket_sentence, chronic_text
 
 ITEMS, PRODUCTS = ask.load()
@@ -127,6 +128,8 @@ class Fake:
         self.messages = self
 
     def create(self, **request):
+        if request["system"] == understand.SYSTEM:  # 질문 이해는 test_understand.py에서 시험한다
+            raise RuntimeError("낱말 방식으로")
         self.calls.append(request)
         if self.error:
             raise self.error
@@ -142,6 +145,8 @@ class Sequence(Fake):
         self.replies = list(replies)
 
     def create(self, **request):
+        if request["system"] == understand.SYSTEM:
+            return super().create(**request)
         reply = self.replies[len(self.calls)]
         self.text, self.error = ("", reply) if isinstance(reply, Exception) else (reply, None)
         return super().create(**request)

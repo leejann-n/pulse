@@ -3,14 +3,17 @@
     python ask.py "키보드 판매 왜 줄었어?"
 
 입력은 output/insights.json과 data/raw/products.csv(상품 이름)뿐이다.
-찾기, 근거, 원인 판정은 코드가 하고 LLM은 요약 문장만 쓴다.
-.env에 ANTHROPIC_API_KEY가 없으면 근거만 보여 준다. 모델은 PULSE_MODEL로 바꾼다.
+LLM은 질문의 뜻을 고르고 요약 문장을 쓴다. 진단 고르기, 날짜 계산, 근거, 원인 판정은 코드가 한다.
+.env에 ANTHROPIC_API_KEY가 없거나 호출이 실패하면 낱말 방식으로 찾는다. 모델은 PULSE_MODEL로 바꾼다.
 """
 import csv
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
+
+from understand import gap, understand, windows
 
 ROOT = Path(__file__).parent
 DEFAULT_MODEL = "claude-haiku-5-5"
@@ -50,6 +53,10 @@ PERIOD = re.compile(
     r"|최근\s*\d+\s*(?:일|주|달|년)|올해|작년|재작년|지난\s*(?:달|주|해|분기)|이번\s*(?:달|주|분기)|[상하]반기|분기|어제|오늘|연초|연말|추석"
     r"|(?<![가-힣])(?:설\s*연휴|봄|가을|겨울|여름(?!\s*가전)))"
     r"(?:에는|에서|에|엔|은|는|의|부터|까지|도|간|동안)*")
+BASIS = {  # 진단의 기준을 알려 주는 설명. 코드가 붙인다
+    "dormant_customers": "180일 넘게 구매가 없는 고객 기준이며, 여러 번 산 고객도 포함합니다.",
+    "channel_conversion_gap": "SNS광고 전체 기준이며, 인스타그램 같은 개별 매체는 구분할 수 없습니다.",
+}
 # 대상을 가리키지 않는 말. 이 밖의 낱말이 남으면 모르는 대상으로 본다.
 COMMON = ["왜", "뭐", "무슨", "어떤", "어때", "어땠", "어떻", "언제", "잘", "있", "없", "효과", "문제", "이유", "원인", "요즘", "최근", "지금",
           "우리", "쇼핑몰", "전체", "상품", "고객", "손님", "리뷰", "주문", "방문", "구매", "매출", "연휴",
@@ -187,6 +194,8 @@ def evidence(x, guess=True, verdict=True):
     lines = [f"[{x['id']}] {x['title']}", f"기간: {x['start']} ~ {x['end']}"]
     if x["type"] != "chronic_complaint":
         lines.append(metric_line(x))
+    if x["type"] in BASIS:
+        lines.append(f"기준: {BASIS[x['type']]}")
     lines += cause_lines(x, guess, verdict) + check_lines(x)
     return "\n".join(lines)
 
@@ -266,16 +275,72 @@ def make_client(key):
 
 
 # --- 답 ---
+def select(intent, items, products):
+    """LLM이 고른 뜻으로 진단을 고른다. (진단 목록, 안내 문장, 넓은 질문인지). 시기는 여기서 보지 않는다."""
+    if intent["status"] == "not_in_data":
+        return [], "이 데이터에 없는 내용이라 답할 수 없습니다.", False
+    if intent["status"] == "unclear":
+        return [], "질문을 이해하지 못했습니다.", False
+    types, pids, cats = intent["types"], intent["products"], intent["categories"]
+    if pids or cats:
+        found = [x for x in items if (x["product_id"] in pids if pids else x["category"] in cats)]
+        if not found:
+            names = ", ".join([products[p] for p in pids[:3]] or cats)
+            return [], f"{names}에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.", False
+        on_type = [x for x in found if x["type"] in types]
+        if types and not on_type:
+            return found, "질문한 유형의 진단은 없습니다. 같은 대상의 다른 진단을 보여 줍니다.", False
+        if not types and not pids:
+            on_type = [x for x in found if not x["product_id"]]
+        return on_type or found, "", False
+    if types:
+        return [x for x in items if x["type"] in types], "", False
+    return [x for x in items if x["group"] == "problem"], "", True
+
+
+def within(found, period, items):
+    """시기와 겹치는 진단만 남긴다. (진단 목록, 안내 문장들, 시기를 반영했는지)"""
+    end = date.fromisoformat(max(x["end"] for x in items))
+    start = date.fromisoformat(min(x["start"] for x in items))
+    spans = windows(period, end)
+    if spans is None:
+        return found, [], False
+    if not any(a <= end and b >= start for a, b in spans):
+        return [], [f"그 시기의 데이터는 없습니다 (데이터 기간: {start} ~ {end})."], True
+    kept = [x for x in found if gap(x, spans) == 0]
+    if kept or not found:
+        return kept, [], True
+    near = min(found, key=lambda x: gap(x, spans))
+    return [], ["그 시기에는 뚜렷한 문제를 찾지 못했습니다.",
+                f"가장 가까운 진단: {near['title']} ({near['start']} ~ {near['end']})"], True
+
+
 def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing="LLM을 연결하지 않았습니다."):
-    """화면에 출력할 답 전체. client가 없으면 missing을 알리고 근거만 보여 준다."""
-    rest = PERIOD.sub(" ", question)  # 기간 표현은 빼고 찾는다
-    out = [PERIOD_NOTICE] if rest != question else []
-    found, note = find(rest, items, products)
+    """화면에 출력할 답 전체. client가 없으면 missing을 알리고 낱말 방식으로 찾아 근거만 보여 준다."""
+    intent, why_not = understand(question, products, list(CATEGORIES), client, model) if client else (None, missing)
+    has_period = bool(PERIOD.search(question))
+    lines, applied, broad = [], False, False
+    if intent is None:  # 낱말 방식. 시기는 반영하지 못하므로 기간 표현을 빼고 찾는다
+        lines.append(f"낱말 방식으로 찾았습니다: {why_not}")
+        found, note = find(PERIOD.sub(" ", question), items, products)
+        broad = has(question, BROAD)
+    else:
+        found, note, broad = select(intent, items, products)
+        has_period = has_period or bool(intent["period"])
+    period_lines = []
+    if intent and intent["period"] and intent["status"] == "ok":
+        found, period_lines, applied = within(found, intent["period"], items)
+    out = [PERIOD_NOTICE] if has_period and not applied else []
+    out += lines
     if not found:
-        no_problem = "찾지 못했습니다" in note and "문제가 없다는" in note
-        out += [note] if no_problem else ["관련 진단이 없습니다."] + ([note] if note else [])
+        if period_lines:
+            out += period_lines
+        else:
+            if "뚜렷한 문제를 찾지 못했습니다" not in note:
+                out.append("관련 진단이 없습니다.")
+            out += [note] if note else []
         return "\n".join(out)
-    limit = len(found) if has(question, BROAD) else 3
+    limit = len(found) if broad else 3
     summary, why = summarize(question, found[:limit], client, model) if client else (None, missing)
     out.append(f"요약 (LLM 작성)\n{summary}" if summary else f"요약 없음: {why}")
     if note:
