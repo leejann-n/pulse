@@ -1,0 +1,16 @@
+question,expected_types,expected_target,answer_kind,expected_period
+허브 요새도 불량 많아?,,,none,
+택배 늦는게 택배사 탓이야 우리 탓이야,delivery_complaint|negative_review_spike,,linked,
+화장품 요즘 잘 나가?,category_growth,뷰티,unknown,
+작년 11월에 주문 왜 튀었어,promotion,,linked,2025-11
+여름에 뭐가 제일 잘 팔려,category_seasonality,여름가전,unknown,
+슬렉스 후기 왜 안좋음,chronic_complaint,P0008,unknown,
+단골이 주문에서 차지하는 비중 어느정도야,repeat_purchase_gap,,unknown,
+별점은 높은데 욕하는 후기도 있나,high_rating_complaint,,unknown,
+처음 산 사람이랑 또 산 사람이랑 쓰는 돈 달라?,new_vs_existing,,unknown,
+어디서 들어온 손님이 제일 잘 사?,channel_conversion_gap,,unknown,
+올해 2월에 후기 왜이리 험악했어,negative_review_spike,,linked,2026-02
+재고 얼마나 남았어?,,,none,
+포장 터져서 온거 신고 몇건이야,,,none,
+선풍기 시끄럽다는 말 있어?,,,none,
+이불 추천해줘,,,none,
