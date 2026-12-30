@@ -298,6 +298,9 @@ class ComputedSentences(unittest.TestCase):
         for topic in ("배송", "포장", "상품 품질"):
             self.assertNotRegex(" ".join(chronic_text(topic)), "치수", topic)
 
+    def test_season_title_uses_years_from_data(self):
+        self.assertEqual(BY_ID["K07"]["title"], "여름가전은 2025년, 2026년 6~8월에 몰렸습니다")
+
     def test_current_results(self):
         for i in ("K06", "K10"):
             self.assertIn("작년 같은 기간과 비교한 값입니다.", BY_ID[i]["cause_fact"])

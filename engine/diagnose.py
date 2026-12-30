@@ -164,7 +164,7 @@ class Diagnosis:
                 last = share[cat][share.index.month.isin(peak.index)].index
                 seen = ", ".join(f"{y}년" for y in sorted(set(last.year)))
                 last = last[last.year == last.year.max()]
-                self.add("category_seasonality", f"{cat}은 매년 {months}월에 몰립니다", 50, category=cat, group="change",
+                self.add("category_seasonality", f"{cat}은 {seen} {months}월에 몰렸습니다", 50, category=cat, group="change",
                          start=last.min().start_time, end=last.max().end_time, months=[int(x) for x in peak.index],
                          metric="전체 판매 중 비중", before=float(share[cat][~share.index.month.isin(peak.index)].median()),
                          during=float(share[cat][share.index.month.isin(peak.index)].mean()),

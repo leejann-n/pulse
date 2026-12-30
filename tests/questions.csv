@@ -1,0 +1,16 @@
+question,expected_types,expected_target,answer_kind
+요즘 배송 왜케 늦음?,negative_review_spike|delivery_complaint,,linked
+선반 산 사람들 왜 화났어,delivery_complaint,P0027,linked
+설 때 택배 난리났었지?,negative_review_spike,,linked
+블프 때 장사 잘됐나,promotion,,linked
+세일하면 진짜 더 팔려?,promotion,,linked
+키보드 매출 떨어진 이유좀,product_sales_decline,P0085,unknown
+usb허브 반품 왜케 많아,quality_issue,P0091,unknown
+홈리빙은 왜 이렇게 안 나가,category_decline,홈리빙,unknown
+슬랙스 사이즈 작다는 말 많던데,chronic_complaint,P0008,unknown
+인스타 광고 돈값 하는거 맞아?,channel_conversion_gap,,unknown
+한번 사고 안오는 손님 얼마나 돼,dormant_customers,,unknown
+광고비 얼마 썼지?,,,none
+다음달 매출 얼마나 나올까,,,none
+직원 월급 올려줘도 될까,,,none
+맨투맨 문제 있어?,,,none
