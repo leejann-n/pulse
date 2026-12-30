@@ -16,7 +16,7 @@ from pathlib import Path
 from understand import COMPARE, LABELS, gap, understand, windows
 
 ROOT = Path(__file__).parent
-DEFAULT_MODEL = "claude-haiku-5-5"
+DEFAULT_MODEL = "claude-sonnet-5-6"
 OUTSIDE = ["경쟁사", "타사", "다른 쇼핑몰", "다른 가게"]  # 이 데이터에 없는 대상
 CATEGORIES = {"패션의류": ["패션", "의류"], "홈리빙": ["홈리빙"], "뷰티": ["뷰티"],
               "여름가전": ["여름가전"], "디지털액세서리": ["디지털"]}
@@ -42,6 +42,7 @@ PERIOD = re.compile(
     r"|(?<![가-힣])(?:설\s*연휴|봄|가을|겨울|여름(?!\s*가전)))"
     r"(?:에는|에서|에|엔|은|는|의|부터|까지|도|간|동안)*")
 UNCLEAR = "질문을 이해하지 못했습니다."
+ASK_BACK = "질문을 정확히 이해하지 못했습니다. 혹시 이걸 찾으셨나요?"
 EXAMPLES = ["지금 뭐가 문제야?", "키보드 판매 왜 줄었어?", "할인 행사 효과 있었어?"]
 BASIS = {  # 진단의 기준을 알려 주는 설명. 코드가 붙인다
     "dormant_customers": "180일 넘게 구매가 없는 고객 기준이며, 여러 번 산 고객도 포함합니다.",
@@ -109,6 +110,23 @@ def searched(products, types, pids, cats, topics, found, about):
 
 def not_found(what):
     return f"{what}에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다."
+
+
+def safe_title(x, products):
+    """되물을 때 보여 줄 제목. 상품 이름 밖에 숫자가 있는 제목은 숫자 없는 이름으로 바꾼다."""
+    name = products.get(x["product_id"])
+    if not re.search(r"\d", x["title"].replace(name or "", "")):
+        return x["title"]
+    return f"{name or x['category'] or '쇼핑몰 전체'} {LABELS[x['type']]}"
+
+
+def ask_back(intent, items, products):
+    """읽은 대상과 주제에 맞는 진단의 제목으로 되묻는다. 읽은 것이나 맞는 진단이 없으면 질문 예시를 보여 준다."""
+    pids, cats, topics = intent["products"], intent["categories"], intent["topics"]
+    about = matching(items, [], pids, cats, topics)[1] if pids or cats or topics else []
+    if not about:
+        return UNCLEAR
+    return "\n".join([ASK_BACK] + [f"- {safe_title(x, products)}" for x in about[:3]])
 
 
 def find(question, items, products):
@@ -289,7 +307,7 @@ def select(intent, items, products):
     if intent["status"] == "not_in_data":
         return [], "이 데이터에 없는 내용이라 답할 수 없습니다.", False, ""
     if intent["status"] == "unclear":
-        return [], UNCLEAR, False, ""
+        return [], ask_back(intent, items, products), False, ""
     picked = [intent[k] for k in ("types", "products", "categories", "topics")]
     if not any(picked):  # 넓은 질문은 유형, 대상, 주제가 모두 없을 때만 인정한다
         if intent["broad"]:
@@ -347,6 +365,8 @@ def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing=
             out += period_lines
         elif note == UNCLEAR:
             out += [note, "이렇게 물어볼 수 있습니다:"] + [f"- {q}" for q in EXAMPLES]
+        elif note.startswith(ASK_BACK):
+            out.append(note)
         else:
             if "뚜렷한 문제를 찾지 못했습니다" not in note:
                 out.append("관련 진단이 없습니다.")

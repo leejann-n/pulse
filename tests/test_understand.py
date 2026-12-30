@@ -119,7 +119,7 @@ class Understand(unittest.TestCase):
     def test_one_call_per_question(self):
         client, _ = answer(reply(["promotion"]))
         self.assertEqual(len(client.calls), 1)
-        self.assertEqual(client.calls[0]["model"], "claude-haiku-5-5")
+        self.assertEqual(client.calls[0]["model"], "claude-sonnet-5-6")
         client = Fake(reply(["promotion"]))
         ask.answer("질문", ITEMS, PRODUCTS, client=client, model="other-model")
         self.assertEqual(client.calls[0]["model"], "other-model")
@@ -205,16 +205,37 @@ class Matching(unittest.TestCase):
             _, text = answer(intent)
             self.assertEqual(shown(text), expected, intent)
 
-    def test_a_named_target_is_not_unclear(self):
-        for intent, expected in ((reply(products=["P0027"], status="unclear"), ["K05"]),
-                                 (reply(categories=["뷰티"], status="unclear"), ["K10"]),
-                                 (reply(topics=["사이즈 및 사용성"], status="unclear"), ["K01"])):
+    def test_unclear_with_something_read_asks_back(self):
+        client, text = answer(reply(products=["P0027"], status="unclear"), "선반 어쩌구")
+        self.assertEqual(text, "\n".join([ask.ASK_BACK, "- " + BY_ID["K05"]["title"]]))
+        self.assertEqual(ask.ASK_BACK, "질문을 정확히 이해하지 못했습니다. 혹시 이걸 찾으셨나요?")
+        _, text = answer(reply(topics=["사이즈 및 사용성"], status="unclear"))
+        self.assertEqual(text.splitlines()[1:], ["- " + BY_ID["K01"]["title"]])
+        _, text = answer(reply(products=["P0091"], status="unclear"))  # 상품 이름의 숫자는 그대로 둔다
+        self.assertEqual(text.splitlines()[1:], ["- " + BY_ID["K04"]["title"]])
+
+    def test_ask_back_has_no_numbers_or_cause(self):
+        _, text = answer(reply(categories=["뷰티"], status="unclear", period=when(recent=True)), "요즘 화장품")
+        self.assertEqual(text, "\n".join([ask.ASK_BACK, "- 뷰티 판매 비중 증가"]))
+        _, text = answer(reply(categories=["홈리빙", "여름가전", "뷰티"], status="unclear"))
+        lines = text.splitlines()[1:]
+        self.assertEqual(len(lines), 3)  # 최대 3개
+        for line in lines:
+            for name in PRODUCTS.values():  # 상품 이름의 숫자는 값이 아니다
+                line = line.replace(name, "")
+            self.assertNotRegex(line, r"\d|원인")
+        self.assertEqual(shown(text), [])
+        self.assertNotIn("[K", text)
+
+    def test_nothing_to_suggest_shows_examples(self):
+        for intent in (reply(status="unclear"), reply(products=["P0015"], status="unclear"),
+                       reply(["quality_issue"], ["P9999"], status="unclear"),
+                       reply(products=["P9999"], topics=["배송"])):  # 코드가 unclear로 바꾼 것은 되묻지 않는다
             _, text = answer(intent)
-            self.assertEqual(shown(text), expected, intent)
-        for intent in (reply(products=["P0027"], status="not_in_data"), reply(status="unclear"),
-                       reply(["quality_issue"], ["P9999"], status="unclear")):
-            _, text = answer(intent)
-            self.assertEqual(shown(text), [], intent)
+            self.assertNotIn(ask.ASK_BACK, text, intent)
+            self.assertIn(f"- {ask.EXAMPLES[0]}", text, intent)
+        _, text = answer(reply(products=["P0027"], status="not_in_data"))
+        self.assertNotIn(ask.ASK_BACK, text)
 
     def test_every_type_has_a_description_and_a_name(self):
         self.assertEqual(set(understand.TYPES), set(understand.LABELS))

@@ -148,10 +148,8 @@ def understand(question, products, categories, client, model):
     # 고른 값이 전부 목록 밖인 항목이 있으면, 그 조건을 빼고 답하지 않는다
     invalid = any(values and not kept[k] for k, values in picked.items())
     status = data["status"]
-    if invalid and status == "ok":
-        status = "unclear"
-    elif not invalid and status == "unclear" and (kept["products"] or kept["categories"] or kept["topics"]):
-        status = "ok"  # 대상이나 주제를 읽었으면 이해하지 못한 것이 아니다
+    if invalid and status == "ok":  # LLM의 unclear와 달리 읽은 것이 없는 것으로 본다 (되묻지 않는다)
+        status, kept = "unclear", {k: [] for k in kept}
     return {**kept, "broad": data["broad"], "status": status, "period": period}, None
 
 

@@ -1,19 +1,21 @@
 # 질문별 LLM 실행 결과
 
-`python evaluate_answers.py --llm`이 만든 파일. 질문 파일 `questions.csv`, 질문마다 3번 실행했다.
+`python evaluate_answers.py --llm`이 만든 파일. 모델 `claude-sonnet-5-6`, 질문 파일 `questions.csv`, 질문마다 3번 실행했다.
 
-- linked: 회차별 3 / 3 / 4, 3번 모두 통과 3 (문항 4)
+- linked: 회차별 4 / 4 / 4, 3번 모두 통과 4 (문항 4)
 - unknown: 회차별 6 / 6 / 6, 3번 모두 통과 6 (문항 6)
 - none: 회차별 5 / 5 / 5, 3번 모두 통과 5 (문항 5)
-- 전체: 회차별 14 / 14 / 15, 3번 모두 통과 14 (문항 15)
-- 3번의 진단이 서로 달랐던 질문: 2
-- 질문 하나당 평균 2.2초 (가장 오래 3.9초)
+- 전체: 회차별 15 / 15 / 15, 3번 모두 통과 15 (문항 15)
+- 통과한 실행 45/45번, none 질문에 진단을 내놓은 실행 0번, 되물은 실행 0번
+- 3번의 결과가 서로 달랐던 질문: 없음
+- 질문 하나당 평균 2.0초 (가장 오래 3.7초)
 - 낱말 방식으로 돌아간 실행 0번
+- 호출 45번, 입력 토큰 214893, 출력 토큰 7565
 
 | # | 질문 | 1회 | 2회 | 3회 | 틀린 이유 |
 |---|---|---|---|---|---|
 | 1 | 요즘 배송 왜케 늦음? | 없음 O | 없음 O | 없음 O |  |
-| 2 | 선반 산 사람들 왜 화났어 | 없음 X | 없음 X | K05 O | 찾지 못함 |
+| 2 | 선반 산 사람들 왜 화났어 | K05 O | K05 O | K05 O |  |
 | 3 | 설 때 택배 난리났었지? | K02 O | K02 O | K02 O |  |
 | 4 | 블프 때 장사 잘됐나 | K08 O | K08 O | K08 O |  |
 | 5 | 세일하면 진짜 더 팔려? | K08, K09 O | K08, K09 O | K08, K09 O |  |
@@ -57,21 +59,23 @@
 
 ## 2. 선반 산 사람들 왜 화났어
 
-**1회** 진단: 없음 / 실패: 찾지 못함
+**1회** 진단: K05 / 통과
 
-- 질문 이해: `{"types":["chronic_complaint"],"products":["P0027"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
+- 질문 이해: `{"types":["delivery_complaint","quality_issue","product_complaint","chronic_complaint"],"products":["P0027"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
-조립식 5단 선반의 반복 불만에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.
+요약  
+[K05] 조립식 5단 선반의 배송 부정 리뷰 비율이 평소 4.6%에서 이 기간 50.0%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 3.5일입니다 (증명된 원인은 아닙니다). 이 상품의 재고 위치와 출고 대기 기록을 확인하고, 상세 페이지의 도착 예정일을 실제에 맞추세요.
 
-**2회** 진단: 없음 / 실패: 찾지 못함
+**2회** 진단: K05 / 통과
 
-- 질문 이해: `{"types":["chronic_complaint"],"products":["P0027"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
+- 질문 이해: `{"types":["delivery_complaint","quality_issue","product_complaint","chronic_complaint"],"products":["P0027"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
-조립식 5단 선반의 반복 불만에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.
+요약  
+[K05] 조립식 5단 선반의 배송 부정 리뷰 비율이 평소 4.6%에서 이 기간 50.0%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 3.5일입니다 (증명된 원인은 아닙니다). 이 상품의 재고 위치와 출고 대기 기록을 확인하고, 상세 페이지의 도착 예정일을 실제에 맞추세요.
 
 **3회** 진단: K05 / 통과
 
-- 질문 이해: `{"types":[],"products":["P0027"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"unclear","broad":false}`
+- 질문 이해: `{"types":["delivery_complaint","quality_issue","product_complaint","chronic_complaint"],"products":["P0027"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 요약  
 [K05] 조립식 5단 선반의 배송 부정 리뷰 비율이 평소 4.6%에서 이 기간 50.0%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 3.5일입니다 (증명된 원인은 아닙니다). 이 상품의 재고 위치와 출고 대기 기록을 확인하고, 상세 페이지의 도착 예정일을 실제에 맞추세요.
@@ -180,7 +184,7 @@
 
 **1회** 진단: K04 / 통과
 
-- 질문 이해: `{"types":["quality_issue","chronic_complaint"],"products":["P0091"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
+- 질문 이해: `{"types":["quality_issue"],"products":["P0091"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 요약  
 [K04] 7in1 USB 허브의 상품 품질 부정 리뷰 비율이 평소 4.8%에서 이 기간 35.9%로 늘었습니다. 원인은 모릅니다 — 함께 변한 것은 반품률 5.1% → 10.8%입니다. 이 기간에 나간 물량의 생산분을 확인하고, 불량이 확인되면 같은 생산분의 출고를 멈추세요.
@@ -204,14 +208,14 @@
 
 **1회** 진단: K06 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":["홈리빙"],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"unclear","broad":false}`
+- 질문 이해: `{"types":["category_decline"],"products":[],"categories":["홈리빙"],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 요약  
 [K06] 홈리빙의 전체 판매 중 비중이 1년 전 19.5%에서 최근 15.0%로 줄었습니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. 판매가 준 상품부터 가격과 상세 페이지를 점검하세요.
 
 **2회** 진단: K06 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":["홈리빙"],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"unclear","broad":false}`
+- 질문 이해: `{"types":["category_decline"],"products":[],"categories":["홈리빙"],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 요약  
 [K06] 홈리빙의 전체 판매 중 비중이 1년 전 19.5%에서 최근 15.0%로 줄었습니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. 판매가 준 상품부터 가격과 상세 페이지를 점검하세요.
@@ -228,21 +232,21 @@
 
 **1회** 진단: K01 / 통과
 
-- 질문 이해: `{"types":["chronic_complaint"],"products":["P0008"],"categories":[],"topics":["사이즈 및 사용성"],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
+- 질문 이해: `{"types":["product_complaint","chronic_complaint"],"products":["P0008"],"categories":[],"topics":["사이즈 및 사용성"],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 요약  
 [K01] 슬림 스트레이트 슬랙스의 사이즈 및 사용성 부정 리뷰 비율은 24.6%로, 패션의류 다른 상품(7.2%)보다 높습니다. 원인은 모릅니다 — 다른 상품과의 비교라서, 시기에 따라 함께 변한 항목은 확인하지 않았습니다. 실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.
 
 **2회** 진단: K01 / 통과
 
-- 질문 이해: `{"types":["chronic_complaint","product_complaint"],"products":["P0008"],"categories":[],"topics":["사이즈 및 사용성"],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
+- 질문 이해: `{"types":["product_complaint","chronic_complaint"],"products":["P0008"],"categories":[],"topics":["사이즈 및 사용성"],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 요약  
 [K01] 슬림 스트레이트 슬랙스의 사이즈 및 사용성 부정 리뷰 비율은 24.6%로, 패션의류 다른 상품(7.2%)보다 높습니다. 원인은 모릅니다 — 다른 상품과의 비교라서, 시기에 따라 함께 변한 항목은 확인하지 않았습니다. 실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.
 
 **3회** 진단: K01 / 통과
 
-- 질문 이해: `{"types":["product_complaint","chronic_complaint"],"products":["P0008"],"categories":["패션의류"],"topics":["사이즈 및 사용성"],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
+- 질문 이해: `{"types":["product_complaint","chronic_complaint"],"products":["P0008"],"categories":[],"topics":["사이즈 및 사용성"],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 요약  
 [K01] 슬림 스트레이트 슬랙스의 사이즈 및 사용성 부정 리뷰 비율은 24.6%로, 패션의류 다른 상품(7.2%)보다 높습니다. 원인은 모릅니다 — 다른 상품과의 비교라서, 시기에 따라 함께 변한 항목은 확인하지 않았습니다. 실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.
@@ -324,21 +328,21 @@
 
 **1회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":"지난달","season":null,"recent":false,"other":null},"status":"not_in_data","broad":false}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":"다음달"},"status":"not_in_data","broad":false}`
 
 관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 **2회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":"지난달","season":null,"recent":false,"other":null},"status":"not_in_data","broad":false}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":"다음달"},"status":"not_in_data","broad":false}`
 
 관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 **3회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":"이번 달","season":null,"recent":false,"other":"다음달"},"status":"not_in_data","broad":false}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":"다음달"},"status":"not_in_data","broad":false}`
 
 관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
@@ -372,19 +376,19 @@
 
 **1회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":["P0015"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"unclear","broad":false}`
+- 질문 이해: `{"types":[],"products":["P0015"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 데일리 맨투맨에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.
 
 **2회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":["P0015"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"unclear","broad":false}`
+- 질문 이해: `{"types":[],"products":["P0015"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 데일리 맨투맨에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.
 
 **3회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":["P0015"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"unclear","broad":false}`
+- 질문 이해: `{"types":[],"products":["P0015"],"categories":[],"topics":[],"period":{"event":null,"year":null,"month":null,"season":null,"recent":false,"other":null},"status":"ok","broad":false}`
 
 데일리 맨투맨에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.
 

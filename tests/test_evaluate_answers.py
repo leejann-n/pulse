@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -66,9 +67,9 @@ class Grade(unittest.TestCase):
             args = parse_args(["--questions", str(path)])
             self.assertEqual([r["question"] for r in load_questions(args.questions)], ["새 질문"])
 
-    def test_result_file_per_question_file(self):
-        self.assertEqual(result_path(ROOT / "tests" / "questions.csv"), ROOT / "output" / "answers_questions.md")
-        self.assertEqual(result_path(Path("x/questions_final.csv")), ROOT / "output" / "answers_questions_final.md")
+    def test_result_file_per_question_file_and_model(self):
+        self.assertEqual(result_path(ROOT / "tests" / "questions.csv", "m1"), ROOT / "output" / "answers_questions_m1.md")
+        self.assertEqual(result_path(Path("x/questions_final.csv"), "m2"), ROOT / "output" / "answers_questions_final_m2.md")
 
     def test_saved_file_name_is_printed(self):
         reply = SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text="x")])
@@ -80,6 +81,34 @@ class Grade(unittest.TestCase):
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
             evaluate_answers.run_llm([row("", kind="none")], *evaluate_answers.ask.load(), Path("new.csv"))
         self.assertIn("output/answers_new.md에 저장했습니다.", out.getvalue())
+
+    def run_fake(self, rows, intent, model=None):
+        usage = SimpleNamespace(input_tokens=100, output_tokens=10)
+        reply = SimpleNamespace(stop_reason="end_turn", usage=usage,
+                                content=[SimpleNamespace(type="text", text=json.dumps(intent, ensure_ascii=False))])
+        calls = []
+        fake = SimpleNamespace(messages=SimpleNamespace(create=lambda **request: calls.append(request) or reply))
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(evaluate_answers.ask, "make_client", return_value=(fake, None)), \
+                mock.patch.object(evaluate_answers, "result_path", return_value=Path(tmp) / "a.md"), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            stats = evaluate_answers.run_llm(rows, *evaluate_answers.ask.load(), Path("new.csv"), model)
+        return stats, calls
+
+    def test_ask_back_is_not_an_answer(self):
+        period = {"event": None, "year": None, "month": None, "season": None, "recent": False, "other": None}
+        intent = {"types": [], "products": ["P0027"], "categories": [], "topics": [], "period": period,
+                  "status": "unclear", "broad": False}
+        rows = [row("delivery_complaint", "P0027"), row("", kind="none")]
+        stats, calls = self.run_fake(rows, intent, "claude-sonnet-5-6")
+        self.assertEqual((stats["passed"], stats["total"], stats["asked"], stats["none_shown"], stats["differ"]),
+                         (3, 6, 6, 0, 0))
+        self.assertEqual((stats["input_tokens"], stats["output_tokens"], stats["calls"]), (600, 60, 6))
+        self.assertEqual({c["model"] for c in calls}, {"claude-sonnet-5-6"})
+
+    def test_model_option(self):
+        self.assertIsNone(parse_args([]).model)
+        self.assertEqual(parse_args(["--model", "m"]).model, "m")
 
     def test_questions_file(self):
         rows = load_questions()
