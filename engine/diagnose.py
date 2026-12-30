@@ -28,6 +28,15 @@ def basket_sentence(first, repeat):
     return f"한 번에 담는 상품 개수는 첫 구매 평균 {a:.1f}개, 재구매 평균 {b:.1f}개입니다."
 
 
+def chronic_text(topic):
+    """반복되는 불만의 (사실 문장, 할 일). 치수 이야기는 사이즈 주제에만 한다."""
+    fact = "특정 시기가 아니라 처음부터 반복됐습니다."
+    if topic == "사이즈 및 사용성":
+        return (fact + " 실측 치수가 없어 치수가 맞는지는 확인하지 못했습니다.",
+                "실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.")
+    return fact, "반복되는 불만 리뷰를 읽고 상품과 안내 문구부터 확인하세요."
+
+
 class Diagnosis:
     def __init__(self, t, reviews):
         self.t, self.r = t, reviews
@@ -153,12 +162,13 @@ class Diagnosis:
             if len(peak):
                 months = "~".join(str(x) for x in ([peak.index.min(), peak.index.max()] if len(peak) > 1 else [peak.index[0]]))
                 last = share[cat][share.index.month.isin(peak.index)].index
+                seen = ", ".join(f"{y}년" for y in sorted(set(last.year)))
                 last = last[last.year == last.year.max()]
                 self.add("category_seasonality", f"{cat}은 매년 {months}월에 몰립니다", 50, category=cat, group="change",
                          start=last.min().start_time, end=last.max().end_time, months=[int(x) for x in peak.index],
                          metric="전체 판매 중 비중", before=float(share[cat][~share.index.month.isin(peak.index)].median()),
                          during=float(share[cat][share.index.month.isin(peak.index)].mean()),
-                         cause_fact="두 해 모두 같은 달에 반복됩니다. 기온 데이터가 없어 원인까지는 확인하지 못했습니다.",
+                         cause_fact=f"{seen} 모두 같은 달에 몰렸습니다. 기온 데이터는 없어 기온과의 관계는 확인하지 못했습니다.",
                            cause_guess="계절성으로 보입니다.",
                          action=f"{peak.index.min()}월 전에 재고와 광고를 준비하세요.", follow_up="다음 해 같은 달의 비중 비교", series=series)
             q = l["quantity"]
@@ -171,7 +181,7 @@ class Diagnosis:
                          f"{cat} 비중이 1년 전보다 {abs(ratio - 1):.0%} {'커졌습니다' if up else '줄었습니다'}", abs(z), category=cat,
                          start=self.end - pd.Timedelta(days=90), group="change" if up else "problem",
                          metric="전체 판매 중 비중", before=float(k0 / n0), during=float(k1 / n1),
-                         cause_fact="작년 같은 기간과 비교했으므로 계절 영향은 아닙니다. 수요 변화인지 노출 변화인지는 이 데이터로 구분할 수 없습니다.",
+                         cause_fact="작년 같은 기간과 비교한 값입니다. 수요 변화인지 노출 변화인지는 이 데이터로 구분할 수 없습니다.",
                          action="잘 팔리는 상품 위주로 재고와 기획전을 늘려 보세요." if up else "판매가 준 상품부터 가격과 상세 페이지를 점검하세요.",
                          follow_up="다음 달에도 작년 같은 달보다 비중이 유지되는지 확인", series=series)
 
@@ -242,14 +252,15 @@ class Diagnosis:
                 k = bad["week"].between(a, b - 1).sum()
                 series = {"label": f"{topic} 부정 리뷰 비율", "values": self.smooth(hits, n, 8), "unit": "%"}
                 if chronic:
+                    fact, todo = chronic_text(topic)
                     checks = [{"key": "peer", "label": f"{self.cat[pid]} 다른 상품의 비율", "before": round(float(peer), 3),
                                "during": round(whole, 3), "unit": "%", "changed": True}]
                     self.add("chronic_complaint", f"{self.name[pid]}에 {topic} 불만이 계속됩니다", 30, product_id=pid,
                              category=self.cat[pid], topic=topic, metric=f"{topic} 부정 리뷰 비율", before=float(peer), during=whole,
                              checks=checks, impact={"label": "같은 불만 리뷰", "count": len(bad)}, series=series, quotes=self.quotes(bad),
-                             cause_fact="특정 시기가 아니라 처음부터 반복됐습니다. 실측 치수가 없어 원인은 확인하지 못했습니다.",
+                             cause_fact=fact,
                              cause_guess="상품 자체나 안내 문구의 문제로 보입니다.",
-                             action="실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.",
+                             action=todo,
                              follow_up=f"안내를 고친 뒤 {topic} 부정 리뷰가 {whole:.0%}에서 줄어드는지 확인")
                     continue
                 if score < MIN_BURST or k < 6 or p1 < p0 * 2.5:
@@ -281,7 +292,11 @@ class Diagnosis:
             return "배송 기록상 소요일에는 뚜렷한 변화가 없습니다.", "분실이나 안내 문제처럼 기록에 없는 원인일 수 있습니다.", "unknown"
         if topic == "상품 품질" and c["return"]["changed"]:
             return (f"반품률도 {c['return']['before']:.0%}에서 {c['return']['during']:.0%}로 함께 올랐습니다. "
-                    "생산분 기록이 없어 결함 여부와 원인은 확인하지 못했습니다."), "실제 결함일 가능성이 높습니다.", "unknown"
+                    "생산분 기록이 없어 결함인지는 확인하지 못했습니다."), "실제 결함일 가능성이 높습니다.", "unknown"
+        show = lambda x, v: f"{v:.1%}" if x["unit"] == "%" else f"{v:.1f}{x['unit']}"
+        moved_rows = [f"{x['label']} {show(x, x['before'])} → {show(x, x['during'])}" for x in checks if x["changed"]]
+        if moved_rows:
+            return f"리뷰 외의 기록에서 함께 변한 항목이 있습니다 ({', '.join(moved_rows)}).", None, "unknown"
         return "리뷰 외의 기록에서는 뚜렷하게 함께 변한 것을 찾지 못했습니다.", None, "unknown"
 
     def structure(self):
@@ -302,7 +317,7 @@ class Diagnosis:
         top = n.iloc[:round(len(n) * .2)].sum() / n.sum()
         if top >= .5:
             self.add("repeat_purchase_gap", f"고객 20%가 주문의 {top:.0%}를 만듭니다", 30, group="structure", metric="상위 20% 고객의 주문 비중",
-                     value=float(top), before=.2, during=float(top), cause_fact="주문 횟수의 차이는 뚜렷하지만 왜 단골이 됐는지는 이 데이터에 없습니다.",
+                     value=float(top), before=.2, during=float(top), cause_fact="주문 횟수의 차이는 뚜렷하지만 무엇이 단골을 만들었는지는 이 데이터에 없습니다.",
                      action="상위 고객이 첫 구매에서 산 상품을 신규 고객에게 먼저 보여 주세요.", follow_up="신규 고객의 90일 안 재구매율")
         b = o.sort_values(["order_date", "order_id"])
         b = b.assign(total=b["total_amount"].astype(int), first=~b["customer_id"].duplicated())
@@ -319,7 +334,7 @@ class Diagnosis:
         if share > .25:
             self.add("dormant_customers", f"구매 고객의 {share:.0%}가 180일 넘게 오지 않았습니다", 20, group="structure", metric="180일 이상 미구매 고객",
                      value=float(share), before=0, during=float(share), impact={"label": "해당 고객", "count": int((gap >= 180).sum())},
-                     cause_fact="발길이 끊긴 사실만 확인됩니다. 원인은 고객에게 물어봐야 합니다.",
+                     cause_fact="발길이 끊긴 사실만 확인됩니다. 자세한 사정은 고객에게 물어봐야 합니다.",
                      action="마지막 구매 후 120일쯤에 안내를 보내 180일을 넘기 전에 확인하세요.", follow_up="안내를 받은 고객과 받지 않은 고객의 재구매율 차이")
         high = r[r["rating"] >= 4]
         c = high["complaint"].mean()
@@ -327,7 +342,7 @@ class Diagnosis:
             rows = high[high["complaint"]]
             self.add("high_rating_complaint", f"별점 4~5점 리뷰의 {c:.0%}에 불만이 숨어 있습니다", 25, group="structure", metric="4~5점 중 불만 포함",
                      value=float(c), before=0, during=float(c), impact={"label": "해당 리뷰", "count": len(rows)}, quotes=self.quotes(rows, 4),
-                     cause_fact="별점 평균만 보면 보이지 않습니다.", action="별점과 별개로 불만이 담긴 리뷰를 따로 모아 보세요.", follow_up="불만 주제별 건수",
+                     cause_fact=f"별점 4~5점 리뷰 {len(high)}건 중 {len(rows)}건에 불만이 담겨 있습니다.", action="별점과 별개로 불만이 담긴 리뷰를 따로 모아 보세요.", follow_up="불만 주제별 건수",
                      bars=[{"label": k, "value": round(float(v), 4)} for k, v in rows["topic"].value_counts(normalize=True).head(5).items()])
 
     def run(self):

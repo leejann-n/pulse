@@ -11,7 +11,7 @@
 ## 실행
 
 ```bash
-pip install pandas numpy scipy scikit-learn
+pip install pandas numpy scipy scikit-learn anthropic
 python generate_data.py          # 데이터 생성 (약 10초)
 python validate_data.py          # 데이터 검증
 python evaluate.py               # 진단과 채점 (약 20초)

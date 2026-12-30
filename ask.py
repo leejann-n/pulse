@@ -170,23 +170,30 @@ def check_lines(x):
     return out
 
 
-def cause_lines(x, guess):
+def cause_lines(x, guess, verdict=True):
     if x["cause_level"] == "linked":
         out = ["원인 판정: 같은 시기에 함께 변한 기록이 있습니다 (증명된 원인은 아닙니다)", f"근거: {x['cause_fact']}"]
     else:
         out = ["원인 판정: 모릅니다", f"설명: {x['cause_fact']}"]
+    if not verdict:
+        out = out[1:]
     if guess and x["cause_guess"]:
         out.append(f"추정(확인 안 됨): {x['cause_guess']}")
     return out
 
 
-def evidence(x, guess=True):
-    """화면에 보여 줄 근거. LLM에 보낼 때는 guess=False로 추정 문장을 뺀다."""
+def evidence(x, guess=True, verdict=True):
+    """화면에 보여 줄 근거."""
     lines = [f"[{x['id']}] {x['title']}", f"기간: {x['start']} ~ {x['end']}"]
     if x["type"] != "chronic_complaint":
         lines.append(metric_line(x))
-    lines += cause_lines(x, guess) + check_lines(x)
+    lines += cause_lines(x, guess, verdict) + check_lines(x)
     return "\n".join(lines)
+
+
+def llm_evidence(x):
+    """LLM에 보내는 근거. 추정과 원인 판정 줄은 뺀다. 판정은 화면에 코드가 출력한다."""
+    return evidence(x, guess=False, verdict=False)
 
 
 # --- 요약 ---
@@ -228,17 +235,23 @@ def problem_with(summary, shown, ids):
 
 def summarize(question, found, client, model):
     """(요약, 버린 이유). 둘 중 하나는 None이다."""
-    shown = "\n\n".join(evidence(x, guess=False) for x in found)
-    try:
-        response = client.messages.create(model=model, max_tokens=4000, system=SYSTEM,
-                                          messages=[{"role": "user", "content": f"질문: {question}\n\n근거:\n{shown}"}])
-    except Exception as error:  # 오류 내용에는 키나 요청이 섞일 수 있어 종류만 알린다
-        return None, f"LLM 호출에 실패했습니다 ({type(error).__name__})."
-    if response.stop_reason != "end_turn":
-        return None, f"응답이 끝까지 오지 않았습니다 ({response.stop_reason})."
-    summary = "".join(b.text for b in response.content if b.type == "text").strip()
-    why = problem_with(summary, shown, [x["id"] for x in found])
-    return (None, why) if why else (summary, None)
+    shown = "\n\n".join(llm_evidence(x) for x in found)
+    request = f"질문: {question}\n\n근거:\n{shown}"
+    content = request
+    for _ in range(2):  # 검사에 걸리면 이유를 알려 주고 한 번만 다시 쓰게 한다
+        try:
+            response = client.messages.create(model=model, max_tokens=4000, system=SYSTEM,
+                                              messages=[{"role": "user", "content": content}])
+        except Exception as error:  # 오류 내용에는 키나 요청이 섞일 수 있어 종류만 알린다
+            return None, f"LLM 호출에 실패했습니다 ({type(error).__name__})."
+        if response.stop_reason != "end_turn":
+            return None, f"응답이 끝까지 오지 않았습니다 ({response.stop_reason})."
+        summary = "".join(b.text for b in response.content if b.type == "text").strip()
+        why = problem_with(summary, shown, [x["id"] for x in found])
+        if not why:
+            return summary, None
+        content = f"{request}\n\n앞서 쓴 답:\n{summary}\n\n이 답은 쓸 수 없습니다. {why}\n같은 근거로 다시 써 주세요."
+    return None, why
 
 
 def make_client(key):

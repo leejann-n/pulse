@@ -9,7 +9,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import ask
-from engine.diagnose import basket_sentence
+from engine.diagnose import Diagnosis, basket_sentence, chronic_text
 
 ITEMS, PRODUCTS = ask.load()
 BY_ID = {x["id"]: x for x in ITEMS}
@@ -134,6 +134,19 @@ class Fake:
             SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=self.text)])
 
 
+class Sequence(Fake):
+    """부를 때마다 다음 응답을 돌려주는 가짜."""
+
+    def __init__(self, replies):
+        super().__init__()
+        self.replies = list(replies)
+
+    def create(self, **request):
+        reply = self.replies[len(self.calls)]
+        self.text, self.error = ("", reply) if isinstance(reply, Exception) else (reply, None)
+        return super().create(**request)
+
+
 class Summary(unittest.TestCase):
     Q = "조립식 선반 배송 불만 왜 늘었어?"
     GOOD = "[K05] 주문부터 출고까지가 0.9일에서 3.5일로 늘었고, 배송 부정 리뷰 비율은 4.6%에서 50%가 됐습니다."
@@ -162,7 +175,7 @@ class Summary(unittest.TestCase):
         text = self.answer(client, "USB 허브 뭐가 문제야?")
         sent = client.calls[0]["messages"][0]["content"]
         self.assertIn("USB 허브 뭐가 문제야?", sent)
-        self.assertIn(ask.evidence(BY_ID["K04"], guess=False), sent)
+        self.assertIn(ask.llm_evidence(BY_ID["K04"]), sent)
         self.assertNotIn("가능성이 높습니다", str(client.calls[0]))
         self.assertIn("추정(확인 안 됨): 실제 결함일 가능성이 높습니다.", text)
 
@@ -241,6 +254,88 @@ class Basket(unittest.TestCase):
 
     def test_k14_in_current_result(self):
         self.assertIn("첫 구매 평균 1.6개, 재구매 평균 2.1개", BY_ID["K14"]["cause_fact"])
+
+
+BANNED = f"{ask.CAUSAL}|{ask.OVERSTATED}"
+
+
+def checks(**changed):
+    """diagnose의 compare가 만드는 것과 같은 모양의 확인 목록."""
+    rows = [("prep", "주문부터 출고까지", "일"), ("transit", "출고부터 도착까지", "일"),
+            ("return", "반품률", "%"), ("price", "개당 실제 판매가", "천원")]
+    return [{"key": k, "label": label, "unit": unit, "before": changed.get(k, (1, 1))[0],
+             "during": changed.get(k, (1, 1))[1], "changed": k in changed} for k, label, unit in rows]
+
+
+class SentEvidence(unittest.TestCase):
+    def test_current_evidence_passes_its_own_check(self):
+        for x in ITEMS:
+            self.assertNotRegex(ask.llm_evidence(x), BANNED, x["id"])
+
+    def test_verdict_stays_on_screen_but_is_not_sent(self):
+        for x in ITEMS:
+            self.assertIn("원인 판정:", ask.evidence(x), x["id"])
+            self.assertNotIn("원인 판정", ask.llm_evidence(x), x["id"])
+
+    def test_every_explain_branch_passes(self):
+        for topic in ("배송", "상품 품질", "포장"):
+            for changed in ({}, {"prep": (1, 3)}, {"transit": (1, 3)}, {"return": (.05, .2)}, {"price": (40, 30)}):
+                fact = Diagnosis.explain(topic, checks(**changed))[0]
+                self.assertNotRegex(fact, BANNED, (topic, changed))
+
+
+class ComputedSentences(unittest.TestCase):
+    def test_changed_checks_are_named(self):
+        fact = Diagnosis.explain("포장", checks(prep=(.9, 3.5), price=(40, 30)))[0]
+        self.assertIn("주문부터 출고까지 0.9일 → 3.5일", fact)
+        self.assertIn("개당 실제 판매가 40.0천원 → 30.0천원", fact)
+        self.assertNotIn("찾지 못했습니다", fact)
+        self.assertIn("찾지 못했습니다", Diagnosis.explain("포장", checks())[0])
+        self.assertIn("반품률 5.0% → 20.0%", Diagnosis.explain("포장", checks(**{"return": (.05, .2)}))[0])
+
+    def test_size_wording_only_for_size_topic(self):
+        self.assertIn("치수", " ".join(chronic_text("사이즈 및 사용성")))
+        for topic in ("배송", "포장", "상품 품질"):
+            self.assertNotRegex(" ".join(chronic_text(topic)), "치수", topic)
+
+    def test_current_results(self):
+        for i in ("K06", "K10"):
+            self.assertIn("작년 같은 기간과 비교한 값입니다.", BY_ID[i]["cause_fact"])
+            self.assertNotIn("계절", BY_ID[i]["cause_fact"])
+        self.assertIn("2025년, 2026년 모두", BY_ID["K07"]["cause_fact"])
+        self.assertNotIn("두 해", BY_ID["K07"]["cause_fact"])
+        self.assertRegex(BY_ID["K13"]["cause_fact"], r"리뷰 \d+건 중 641건")
+        self.assertNotIn("보이지 않습니다", BY_ID["K13"]["cause_fact"])
+
+
+class Retry(unittest.TestCase):
+    Q, GOOD, BAD = Summary.Q, Summary.GOOD, "[K05] 출고가 9.9일로 늘었습니다."
+
+    def run_with(self, *replies):
+        client = Sequence(replies)
+        return client, ask.answer(self.Q, ITEMS, PRODUCTS, client=client)
+
+    def test_good_reply_is_not_retried(self):
+        self.assertEqual(len(self.run_with(self.GOOD)[0].calls), 1)
+
+    def test_retry_is_told_the_reason(self):
+        client, text = self.run_with(self.BAD, self.GOOD)
+        self.assertEqual(len(client.calls), 2)
+        second = client.calls[1]["messages"][0]["content"]
+        for part in (self.BAD, "근거에 없는 숫자가 있습니다 (9.9).", ask.llm_evidence(BY_ID["K05"])):
+            self.assertIn(part, second)
+        self.assertIn("요약 (LLM 작성)", text)
+        self.assertNotIn(self.BAD, text)
+
+    def test_only_once(self):
+        client, text = self.run_with(self.BAD, "[K99] 없습니다.", self.GOOD)
+        self.assertEqual(len(client.calls), 2)
+        self.assertIn("요약 없음: 근거에 없는 진단 ID가 있습니다 (K99).", text)
+
+    def test_failed_call_is_not_retried(self):
+        client, text = self.run_with(RuntimeError("x"), self.GOOD)
+        self.assertEqual(len(client.calls), 1)
+        self.assertIn("요약 없음: LLM 호출에 실패했습니다", text)
 
 
 if __name__ == "__main__":
