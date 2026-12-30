@@ -4,6 +4,8 @@
 cause_level
   linked  : 다른 기록에서 같은 시기에 함께 변한 요인을 찾았다
   unknown : 확인해 본 요인 중에는 없다. 지금 데이터로는 원인을 말할 수 없다
+cause_fact  : 데이터에서 확인한 사실
+cause_guess : 확인하지 못한 추정. 없으면 None. cause_fact에는 추정을 섞지 않는다
 """
 import numpy as np
 import pandas as pd
@@ -43,7 +45,7 @@ class Diagnosis:
 
     def add(self, type_, title, score, **k):
         k = {"product_id": None, "category": None, "topic": None, "start": self.start, "end": self.end, "checks": [],
-             "cause": None, "cause_level": "unknown", "action": None, "follow_up": None, "series": None,
+             "cause_fact": None, "cause_guess": None, "cause_level": "unknown", "action": None, "follow_up": None, "series": None,
              "quotes": [], "group": "problem", **k}
         k["start"], k["end"] = (pd.Timestamp(k[x]).strftime("%Y-%m-%d") for x in ("start", "end"))
         self.out.append({"type": type_, "title": title, "score": round(float(score), 1), **k})
@@ -107,8 +109,9 @@ class Diagnosis:
                          score, product_id=pid, category=cat, start=a, group="problem" if down else "change",
                          metric="카테고리 내 판매 비중", before=before, during=after, checks=checks,
                          impact={"label": "놓친 매출 추정", "won": int(lost * unit)} if down else None,
-                         cause=", ".join(x["label"] for x in hit) + " 변화와 시기가 겹칩니다." if hit else
-                         "가격, 배송, 반품, 리뷰 어디에도 같은 시기의 변화가 없습니다. 경쟁 상품이나 노출 순위처럼 이 데이터에 없는 요인일 수 있습니다.",
+                         cause_fact=", ".join(x["label"] for x in hit) + " 변화와 시기가 겹칩니다." if hit else
+                         "가격, 배송, 반품, 리뷰 어디에도 같은 시기의 뚜렷한 변화가 없습니다.",
+                         cause_guess=None if hit else "경쟁 상품이나 노출 순위처럼 이 데이터에 없는 요인일 수 있습니다.",
                          cause_level="linked" if hit else "unknown",
                          action="같은 시기에 나온 경쟁 상품과 쇼핑몰 안 노출 위치가 바뀌었는지 확인하세요." if not hit else "겹친 요인부터 되돌려 보세요.",
                          follow_up=f"카테고리 내 판매 비중이 {before:.0%} 수준으로 돌아오는지 4주간 확인",
@@ -144,7 +147,8 @@ class Diagnosis:
                          start=last.min().start_time, end=last.max().end_time, months=[int(x) for x in peak.index],
                          metric="전체 판매 중 비중", before=float(share[cat][~share.index.month.isin(peak.index)].median()),
                          during=float(share[cat][share.index.month.isin(peak.index)].mean()),
-                         cause="두 해 모두 같은 달에 반복됩니다. 계절성으로 보이지만 기온 데이터가 없어 원인까지는 확인하지 못했습니다.",
+                         cause_fact="두 해 모두 같은 달에 반복됩니다. 기온 데이터가 없어 원인까지는 확인하지 못했습니다.",
+                           cause_guess="계절성으로 보입니다.",
                          action=f"{peak.index.min()}월 전에 재고와 광고를 준비하세요.", follow_up="다음 해 같은 달의 비중 비교", series=series)
             q = l["quantity"]
             k1, n1 = q[recent & (l["category"] == cat)].sum(), q[recent].sum()
@@ -156,7 +160,7 @@ class Diagnosis:
                          f"{cat} 비중이 1년 전보다 {abs(ratio - 1):.0%} {'커졌습니다' if up else '줄었습니다'}", abs(z), category=cat,
                          start=self.end - pd.Timedelta(days=90), group="change" if up else "problem",
                          metric="전체 판매 중 비중", before=float(k0 / n0), during=float(k1 / n1),
-                         cause="작년 같은 기간과 비교했으므로 계절 영향은 아닙니다. 수요 변화인지 노출 변화인지는 이 데이터로 구분할 수 없습니다.",
+                         cause_fact="작년 같은 기간과 비교했으므로 계절 영향은 아닙니다. 수요 변화인지 노출 변화인지는 이 데이터로 구분할 수 없습니다.",
                          action="잘 팔리는 상품 위주로 재고와 기획전을 늘려 보세요." if up else "판매가 준 상품부터 가격과 상세 페이지를 점검하세요.",
                          follow_up="다음 달에도 작년 같은 달보다 비중이 유지되는지 확인", series=series)
 
@@ -174,11 +178,13 @@ class Diagnosis:
             after = n[b:b + 14].mean() / base if b + 14 <= self.days else None
             lift = n[a:b].mean() / base
             text = f"할인 적용 비율이 {rate.median():.0%}에서 {rate[a:b].mean():.0%}로 오른 기간과 주문 증가 기간이 일치합니다."
+            guess = None
             if after:
-                text += f" 행사 뒤 2주 주문은 평소의 {after:.2f}배로, " + ("앞당겨 산 효과는 크지 않습니다." if after > .9 else "수요를 앞당긴 부분이 있습니다.")
+                text += f" 행사 뒤 2주 주문은 평소의 {after:.2f}배입니다."
+                guess = "앞당겨 산 효과는 크지 않은 것으로 보입니다." if after > .9 else "수요를 앞당긴 부분이 있는 것으로 보입니다."
             self.add("promotion", f"할인 행사 동안 주문이 {lift:.1f}배로 늘었습니다", (lift - 1) * np.sqrt(base * (b - a)), group="change",
                      start=self.start + pd.Timedelta(days=int(a)), end=self.start + pd.Timedelta(days=int(b - 1)),
-                     metric="하루 평균 주문", before=float(base), during=float(n[a:b].mean()), cause=text, cause_level="linked",
+                     metric="하루 평균 주문", before=float(base), during=float(n[a:b].mean()), cause_fact=text, cause_guess=guess, cause_level="linked",
                      action="할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.", follow_up="행사로 들어온 신규 고객의 90일 안 재구매율",
                      series={"label": "주간 주문 수", "values": [int(x) for x in self.weekly(self.l.drop_duplicates("order_id"))], "unit": "건"})
 
@@ -197,10 +203,10 @@ class Diagnosis:
         for score, topic, a, b, p1, p0, rows in site:
             lo, hi = self.date(a), min(self.date(b) - pd.Timedelta(days=1), self.end)
             checks = self.compare(self.l, lo - pd.Timedelta(days=5), hi - pd.Timedelta(days=3))
-            cause, level = self.explain(topic, checks)
+            fact, guess, level = self.explain(topic, checks)
             neg = r[r["week"].between(a, b - 1)]["negative"].mean()
             self.add("negative_review_spike", f"쇼핑몰 전체에서 {topic} 불만이 늘었습니다", score, topic=topic, start=lo, end=hi,
-                     metric=f"{topic} 부정 리뷰 비율", before=p0, during=p1, checks=checks, cause=cause, cause_level=level,
+                     metric=f"{topic} 부정 리뷰 비율", before=p0, during=p1, checks=checks, cause_fact=fact, cause_guess=guess, cause_level=level,
                      impact={"label": "불만을 남긴 상품", "count": int(rows["product_id"].nunique())},
                      action="해당 기간 출고 물량과 택배사별 소요일을 확인하고, 다음 연휴에는 도착 예정일을 미리 늘려 안내하세요."
                      if level == "linked" else "리뷰를 직접 읽고 공통점을 찾으세요.",
@@ -230,7 +236,8 @@ class Diagnosis:
                     self.add("chronic_complaint", f"{self.name[pid]}에 {topic} 불만이 계속됩니다", 30, product_id=pid,
                              category=self.cat[pid], topic=topic, metric=f"{topic} 부정 리뷰 비율", before=float(peer), during=whole,
                              checks=checks, impact={"label": "같은 불만 리뷰", "count": len(bad)}, series=series, quotes=self.quotes(bad),
-                             cause="특정 시기가 아니라 처음부터 반복됐습니다. 상품 자체나 안내 문구의 문제로 보이지만 실측 치수가 없어 확인하지 못했습니다.",
+                             cause_fact="특정 시기가 아니라 처음부터 반복됐습니다. 실측 치수가 없어 원인은 확인하지 못했습니다.",
+                             cause_guess="상품 자체나 안내 문구의 문제로 보입니다.",
                              action="실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.",
                              follow_up=f"안내를 고친 뒤 {topic} 부정 리뷰가 {whole:.0%}에서 줄어드는지 확인")
                     continue
@@ -241,10 +248,10 @@ class Diagnosis:
                     continue  # 쇼핑몰 전체 현상에 포함된다
                 lines = self.l[self.l["product_id"] == pid]
                 checks = self.compare(lines, lo - pd.Timedelta(days=5), hi - pd.Timedelta(days=3))
-                cause, level = self.explain(topic, checks)
+                fact, guess, level = self.explain(topic, checks)
                 self.add(TOPIC_TYPE.get(topic, "product_complaint"), f"{self.name[pid]}에 {topic} 불만이 몰렸습니다", score, product_id=pid,
                          category=self.cat[pid], topic=topic, start=lo, end=hi, metric=f"{topic} 부정 리뷰 비율", before=p0, during=p1,
-                         checks=checks, cause=cause, cause_level=level, series=series, quotes=self.quotes(bad[bad["week"].between(a, b - 1)]),
+                         checks=checks, cause_fact=fact, cause_guess=guess, cause_level=level, series=series, quotes=self.quotes(bad[bad["week"].between(a, b - 1)]),
                          impact={"label": "이 기간 구매 고객", "count": int(lines[lines["order_date"].between(lo, hi)]["customer_id"].nunique())},
                          action={"배송": "이 상품의 재고 위치와 출고 대기 기록을 확인하고, 상세 페이지의 도착 예정일을 실제에 맞추세요.",
                                  "상품 품질": "이 기간에 나간 물량의 생산분을 확인하고, 같은 생산분은 출고를 멈추세요."}.get(topic, "리뷰를 읽고 공통된 불만부터 고치세요."),
@@ -252,18 +259,19 @@ class Diagnosis:
 
     @staticmethod
     def explain(topic, checks):
+        """(확인한 사실, 추정, cause_level)을 돌려준다."""
         c = {x["key"]: x for x in checks}
         moved = lambda k: f"{c[k]['before']:.1f}일에서 {c[k]['during']:.1f}일로"
         if topic == "배송":
             if c["prep"]["changed"] and not c["transit"]["changed"]:
-                return f"주문부터 출고까지가 {moved('prep')} 늘었고, 택배 이동 시간은 그대로입니다. 택배사보다 출고 단계에서 늦어졌습니다.", "linked"
+                return f"주문부터 출고까지가 {moved('prep')} 늘었고, 택배 이동 시간에는 뚜렷한 변화가 없습니다. 택배사보다 출고 단계에서 늦어졌습니다.", None, "linked"
             if c["transit"]["changed"]:
-                return f"출고부터 도착까지가 {moved('transit')} 늘었습니다. 택배 구간에서 늦어졌습니다.", "linked"
-            return "배송 기록상 소요일은 그대로입니다. 분실이나 안내 문제처럼 기록에 없는 원인일 수 있습니다.", "unknown"
+                return f"출고부터 도착까지가 {moved('transit')} 늘었습니다. 택배 구간에서 늦어졌습니다.", None, "linked"
+            return "배송 기록상 소요일에는 뚜렷한 변화가 없습니다.", "분실이나 안내 문제처럼 기록에 없는 원인일 수 있습니다.", "unknown"
         if topic == "상품 품질" and c["return"]["changed"]:
-            return (f"반품률도 {c['return']['before']:.0%}에서 {c['return']['during']:.0%}로 함께 올라 실제 결함일 가능성이 높습니다. "
-                    "다만 생산분 기록이 없어 왜 생긴 결함인지는 알 수 없습니다."), "unknown"
-        return "리뷰 외의 기록에서는 함께 변한 것을 찾지 못했습니다.", "unknown"
+            return (f"반품률도 {c['return']['before']:.0%}에서 {c['return']['during']:.0%}로 함께 올랐습니다. "
+                    "생산분 기록이 없어 결함 여부와 원인은 확인하지 못했습니다."), "실제 결함일 가능성이 높습니다.", "unknown"
+        return "리뷰 외의 기록에서는 뚜렷하게 함께 변한 것을 찾지 못했습니다.", None, "unknown"
 
     def structure(self):
         s, o, r = self.s, self.o, self.r
@@ -276,14 +284,14 @@ class Diagnosis:
         if ratio > 1.4:
             self.add("channel_conversion_gap", f"{lo} 방문은 {search}보다 구매로 덜 이어집니다", 40, group="structure", metric="구매 전환율",
                      before=float(big.loc[search, "mean"]), during=float(big.loc[lo, "mean"]), value=float(ratio),
-                     cause=f"방문의 {big.loc[lo, 'size'] / len(s):.0%}가 {lo}인데 전환율은 {ratio:.1f}배 차이입니다. 방문자의 구매 의도 차이인지 도착 페이지 문제인지는 구분할 수 없습니다.",
+                     cause_fact=f"방문의 {big.loc[lo, 'size'] / len(s):.0%}가 {lo}인데 전환율은 {ratio:.1f}배 차이입니다. 방문자의 구매 의도 차이인지 도착 페이지 문제인지는 구분할 수 없습니다.",
                      action=f"{lo}의 도착 페이지를 두 가지로 나눠 시험해 보세요.", follow_up=f"{lo} 전환율",
                      bars=[{"label": k, "value": round(float(v), 4)} for k, v in g["mean"][::-1].items()])
         n = o["customer_id"].value_counts()
         top = n.iloc[:round(len(n) * .2)].sum() / n.sum()
         if top >= .5:
             self.add("repeat_purchase_gap", f"고객 20%가 주문의 {top:.0%}를 만듭니다", 30, group="structure", metric="상위 20% 고객의 주문 비중",
-                     value=float(top), before=.2, during=float(top), cause="주문 횟수의 차이는 뚜렷하지만 왜 단골이 됐는지는 이 데이터에 없습니다.",
+                     value=float(top), before=.2, during=float(top), cause_fact="주문 횟수의 차이는 뚜렷하지만 왜 단골이 됐는지는 이 데이터에 없습니다.",
                      action="상위 고객이 첫 구매에서 산 상품을 신규 고객에게 먼저 보여 주세요.", follow_up="신규 고객의 90일 안 재구매율")
         b = o.sort_values(["order_date", "order_id"])
         b = b.assign(total=b["total_amount"].astype(int), first=~b["customer_id"].duplicated())
@@ -291,14 +299,14 @@ class Diagnosis:
         if m[False] / m[True] > 1.1:
             self.add("new_vs_existing", f"재구매 주문은 첫 구매보다 {m[False] / m[True] - 1:.0%} 큽니다", 20, group="structure", metric="평균 주문 금액(천원)",
                      value=float(m[False] / m[True]), before=float(m[True] / 1000), during=float(m[False] / 1000),
-                     cause="한 번에 담는 상품 수가 다릅니다. 고객이 달라진 것인지, 많이 사는 고객만 남은 것인지는 구분하지 못했습니다.",
+                     cause_fact="한 번에 담는 상품 수가 다릅니다. 고객이 달라진 것인지, 많이 사는 고객만 남은 것인지는 구분하지 못했습니다.",
                      action="첫 구매 뒤 함께 사기 좋은 상품을 추천해 보세요.", follow_up="두 번째 주문의 상품 수")
         gap = (self.end - o.groupby("customer_id")["order_date"].max()).dt.days
         share = (gap >= 180).mean()
         if share > .25:
             self.add("dormant_customers", f"구매 고객의 {share:.0%}가 180일 넘게 오지 않았습니다", 20, group="structure", metric="180일 이상 미구매 고객",
                      value=float(share), before=0, during=float(share), impact={"label": "해당 고객", "count": int((gap >= 180).sum())},
-                     cause="발길이 끊긴 사실만 확인됩니다. 원인은 고객에게 물어봐야 합니다.",
+                     cause_fact="발길이 끊긴 사실만 확인됩니다. 원인은 고객에게 물어봐야 합니다.",
                      action="마지막 구매 후 120일쯤에 안내를 보내 180일을 넘기 전에 확인하세요.", follow_up="안내를 받은 고객과 받지 않은 고객의 재구매율 차이")
         high = r[r["rating"] >= 4]
         c = high["complaint"].mean()
@@ -306,7 +314,7 @@ class Diagnosis:
             rows = high[high["complaint"]]
             self.add("high_rating_complaint", f"별점 4~5점 리뷰의 {c:.0%}에 불만이 숨어 있습니다", 25, group="structure", metric="4~5점 중 불만 포함",
                      value=float(c), before=0, during=float(c), impact={"label": "해당 리뷰", "count": len(rows)}, quotes=self.quotes(rows, 4),
-                     cause="별점 평균만 보면 보이지 않습니다.", action="별점과 별개로 불만이 담긴 리뷰를 따로 모아 보세요.", follow_up="불만 주제별 건수",
+                     cause_fact="별점 평균만 보면 보이지 않습니다.", action="별점과 별개로 불만이 담긴 리뷰를 따로 모아 보세요.", follow_up="불만 주제별 건수",
                      bars=[{"label": k, "value": round(float(v), 4)} for k, v in rows["topic"].value_counts(normalize=True).head(5).items()])
 
     def run(self):

@@ -50,7 +50,7 @@ button.row:hover{background:var(--soft)}button.row[aria-pressed=true]{background
 #chart{display:block;width:100%;height:230px;touch-action:pan-y}#cw{position:relative}#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;white-space:nowrap;top:0;display:none}
 .why{font-size:19px;line-height:1.55;font-weight:500}
 .ck{list-style:none;margin-top:18px;border-top:1px solid var(--ink)}.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:9px 0;border-bottom:1px solid var(--plane);align-items:center}
-.ck span:nth-child(2){font-variant-numeric:tabular-nums}.ck em{font-style:normal;font-size:14px;color:var(--sub);width:64px;text-align:end}.ck .c em{color:var(--ink);font-weight:700}
+.ck span:nth-child(2){font-variant-numeric:tabular-nums}.ck em{font-style:normal;font-size:14px;color:var(--sub);width:7.5em;text-align:end}.ck .c em{color:var(--ink);font-weight:700}
 .do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:32px;border-top:2px solid var(--ink);padding-top:20px}
 .q{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}.q li{background:var(--bg);padding:16px}
 @media(max-width:860px){.two,.do{grid-template-columns:minmax(0,1fr)}}
@@ -59,7 +59,7 @@ button.row:hover{background:var(--soft)}button.row[aria-pressed=true]{background
 <div class="dh"><span id="dtag"></span><small id="dwhen"></small></div>
 <h2 id="dt"></h2>
 <div class="two"><div><div class="ba" id="dba"></div><h3 id="dl"></h3><div id="cw"><svg id="chart" role="img"></svg><div id="tip"></div></div></div>
-<div><p class="why" id="dwhy"></p><ul class="ck" id="dck"></ul></div></div>
+<div><p class="why" id="dwhy"></p><p class="s" id="dguess" style="margin-top:8px"></p><ul class="ck" id="dck"></ul></div></div>
 <div class="do"><div><h3>할 일</h3><p id="ddo"></p></div><div><h3>효과 확인</h3><p id="dfu"></p></div></div>
 <div id="dq" style="margin-top:32px"><h3>이런 리뷰가 있었습니다</h3><ul class="q" id="dql"></ul></div>
 </div></section>
@@ -119,8 +119,9 @@ const show=(id,go)=>{const x=events.find(e=>e.id==id)||events[0];cur=x;
  let ba=`<div><small>${x.type=='chronic_complaint'?'비슷한 상품':'평소'}</small><b>${fmt(x,x.before)}</b></div><div><small>${x.type=='chronic_complaint'?'이 상품':'이 기간'}</small><b>${fmt(x,x.during)}</b></div>`;
  if(x.impact)ba+=`<div><small>${E(x.impact.label)}</small><b>${x.impact.won?'약 '+Math.round(x.impact.won/1e4).toLocaleString()+'만원':x.impact.count.toLocaleString()+(x.impact.label.includes('고객')?'명':x.impact.label.includes('상품')?'개':'건')}</b></div>`;
  $('dba').innerHTML=ba;$('dl').textContent=x.series.label+(x.series.unit=='%'?(x.topic&&x.product_id?' (8주 묶음)':' (4주 묶음)'):'');
- $('dwhy').textContent=x.cause;
- $('dck').hidden=!x.checks.length;$('dck').innerHTML=x.checks.map(c=>`<li class="${c.changed?'c':''}"><span>${E(c.label)}</span><span>${val(c,c.before)} → ${val(c,c.during)}</span><em>${c.key=='peer'?'차이 큼':c.changed?'변함':'그대로'}</em></li>`).join('');
+ $('dwhy').textContent=x.cause_fact;
+ $('dguess').hidden=!x.cause_guess;$('dguess').textContent=x.cause_guess?'추정(확인 안 됨): '+x.cause_guess:'';
+ $('dck').hidden=!x.checks.length;$('dck').innerHTML=x.checks.map(c=>`<li class="${c.changed?'c':''}"><span>${E(c.label)}</span><span>${val(c,c.before)} → ${val(c,c.during)}</span><em>${c.key=='peer'?'차이 큼':c.changed?'변함':'뚜렷한 변화 없음'}</em></li>`).join('');
  $('ddo').textContent=x.action;$('dfu').textContent=x.follow_up;
  $('dq').hidden=!x.quotes.length;$('dql').innerHTML=x.quotes.map(q=>`<li>${E(q.text)}<br><small>별점 ${q.rating}점, ${nd(q.date)}</small></li>`).join('');
  $('tip').style.display='none';chart();
@@ -132,7 +133,7 @@ $('kp').innerHTML=D.kpis.map(k=>{const f=v=>k.unit=='%'?pct(v,1):k.unit=='억원
 $('st').innerHTML=D.insights.filter(x=>x.group=='structure').map(x=>{const M=x.bars&&Math.max(...x.bars.map(b=>b.value));
  const bars=x.bars||(x.type=='repeat_purchase_gap'?[{label:'상위 20%',value:x.value},{label:'나머지 80%',value:1-x.value}]:x.type=='dormant_customers'?[{label:'180일 이상',value:x.value},{label:'180일 이내',value:1-x.value}]:[{label:'첫 구매',value:x.before,won:1},{label:'재구매',value:x.during,won:1}]);
  const m=M||Math.max(...bars.map(b=>b.value));
- return`<div><h3>${E(x.title)}</h3>${bars.map(b=>`<div class="hb"><span>${E(b.label)}</span><i style="width:${b.value/m*100}%"></i><span>${b.won?(b.value/10).toFixed(1)+'만원':pct(b.value,b.value<.1?1:0)}</span></div>`).join('')}<p class="s">${E(x.cause)}</p><p>${E(x.action)}</p></div>`}).join('');
+ return`<div><h3>${E(x.title)}</h3>${bars.map(b=>`<div class="hb"><span>${E(b.label)}</span><i style="width:${b.value/m*100}%"></i><span>${b.won?(b.value/10).toFixed(1)+'만원':pct(b.value,b.value<.1?1:0)}</span></div>`).join('')}<p class="s">${E(x.cause_fact)}</p>${x.cause_guess?`<p class="s">추정(확인 안 됨): ${E(x.cause_guess)}</p>`:''}<p>${E(x.action)}</p></div>`}).join('');
 const S=D.score;$('pfs').textContent=`정답을 아는 가상 쇼핑몰을 새로 만들어 시험했습니다. 문제를 심은 곳 ${S.shops}개, 심지 않은 곳 ${S.quiet_shops}개입니다.`;
 $('pf').innerHTML=[[`${S.found}/${S.total}`,'심어 둔 상황 중 찾은 것'],[`${S.alarms}건`,`${S.shops}개 쇼핑몰에서 잘못 알린 문제`],[`${S.quiet_alarms}건`,`문제가 없는 ${S.quiet_shops}개 쇼핑몰에서 잘못 알린 문제`]].map(x=>`<div><b>${x[0]}</b><span class="s">${x[1]}</span></div>`).join('');
 $('lim').innerHTML=['시험 문제와 진단 규칙을 같은 쪽에서 만들었습니다. 실제 쇼핑몰에서는 이보다 낮게 나올 것입니다.',

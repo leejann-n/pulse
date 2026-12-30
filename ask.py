@@ -30,8 +30,14 @@ TYPES = [
     (["불만"], COMPLAINTS),
 ]
 BROAD = ["뭐가 문제", "문제가 뭐", "문제 뭐", "무슨 문제", "어떤 문제"]
+PERIOD_NOTICE = "기간 조건은 아직 반영하지 못합니다."
+PERIOD = re.compile(
+    r"(?:(?:20)?\d\d\s*년(?!\s*전)|20\d\d[-./]\d{1,2}(?:[-./]\d{1,2})?|\d{1,2}\s*월(?:\s*\d{1,2}\s*일)?|\d+\s*(?:개월|주일|분기)"
+    r"|최근\s*\d+\s*(?:일|주|달|년)|올해|작년|재작년|지난\s*(?:달|주|해|분기)|이번\s*(?:달|주|분기)|[상하]반기|분기|어제|오늘|연초|연말|추석"
+    r"|(?<![가-힣])(?:설\s*연휴|봄|가을|겨울|여름(?!\s*가전)))"
+    r"(?:에는|에서|에|엔|은|는|의|부터|까지|도|간|동안)*")
 # 대상을 가리키지 않는 말. 이 밖의 낱말이 남으면 모르는 대상으로 본다.
-COMMON = ["왜", "뭐", "무슨", "어떤", "어때", "어떻", "있", "없", "효과", "문제", "이유", "원인", "요즘", "최근", "지금",
+COMMON = ["왜", "뭐", "무슨", "어떤", "어때", "어땠", "어떻", "언제", "잘", "있", "없", "효과", "문제", "이유", "원인", "요즘", "최근", "지금",
           "우리", "쇼핑몰", "전체", "상품", "고객", "손님", "리뷰", "주문", "방문", "구매", "매출", "연휴",
           "좀", "알려", "보여", "늘", "줄", "많", "적", "증가", "감소", "팔", "높", "낮", "이상", "생겼", "났", "됐"]
 COMMON_EXACT = ["안", "덜", "더", "설", "줘", "첫", "수", "건"]
@@ -82,7 +88,7 @@ def find(question, items, products):
         found = [x for x in items if x["product_id"] in pids]
         if not found:
             names = ", ".join(products[p] for p in pids[:3]) + (" 등" if len(pids) > 3 else "")
-            return [], f"{names}에 대한 진단은 없습니다."
+            return [], f"{names}에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다."
         on_topic = [x for x in found if x["topic"] in topics]
         if topics and not on_topic:
             return found, f"'{', '.join(topics)}' 주제의 진단은 없습니다. 같은 상품의 다른 진단을 보여 줍니다."
@@ -143,7 +149,7 @@ def check_lines(x):
     if not x["checks"]:
         return [] if x["cause_level"] == "linked" else ["확인 항목 기록 없음"]
     out = ["확인한 것 (이전 → 해당 기간)"]
-    for title, changed in (("함께 변한 것", True), ("변화 없음", False)):
+    for title, changed in (("함께 변한 것", True), ("뚜렷한 변화 없음", False)):
         rows = [f"    - {c['label']}: {fmt(c['before'], c['unit'])} → {fmt(c['during'], c['unit'])}"
                 for c in x["checks"] if c["changed"] == changed]
         out += [f"  {title}"] + (rows or ["    - 없음"])
@@ -152,13 +158,11 @@ def check_lines(x):
 
 def cause_lines(x, guess):
     if x["cause_level"] == "linked":
-        return ["원인 판정: 같은 시기에 함께 변한 기록이 있습니다 (증명된 원인은 아닙니다)", f"근거: {x['cause']}"]
-    out = ["원인 판정: 모릅니다"]
-    for sentence in re.split(r"(?<=다\.) ", x["cause"]):
-        if not re.search("보이지만|보입니다|수 있습니다|가능성|추정", sentence):
-            out.append(f"설명: {sentence}")
-        elif guess:
-            out.append(f"추정(확인 안 됨): {sentence}")
+        out = ["원인 판정: 같은 시기에 함께 변한 기록이 있습니다 (증명된 원인은 아닙니다)", f"근거: {x['cause_fact']}"]
+    else:
+        out = ["원인 판정: 모릅니다", f"설명: {x['cause_fact']}"]
+    if guess and x["cause_guess"]:
+        out.append(f"추정(확인 안 됨): {x['cause_guess']}")
     return out
 
 
@@ -171,20 +175,30 @@ def evidence(x, guess=True):
     return "\n".join(lines)
 
 
+# --- 답 ---
+def answer(question, items, products):
+    """화면에 출력할 답 전체."""
+    rest = PERIOD.sub(" ", question)  # 기간 표현은 빼고 찾는다
+    out = [PERIOD_NOTICE] if rest != question else []
+    found, note = find(rest, items, products)
+    if not found:
+        no_problem = "찾지 못했습니다" in note and "문제가 없다는" in note
+        out += [note] if no_problem else ["관련 진단이 없습니다."] + ([note] if note else [])
+        return "\n".join(out)
+    if note:
+        out.append(note)
+    limit = len(found) if has(question, BROAD) else 3
+    blocks = ["\n".join(out)] if out else []
+    blocks += [evidence(x) for x in found[:limit]]
+    if len(found) > limit:
+        blocks.append(f"그 밖의 관련 진단: {', '.join(x['id'] for x in found[limit:])}")
+    return "\n\n".join(blocks)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     question = " ".join(sys.argv[1:]).strip() or input("질문: ").strip()
-    items, products = load()
-    found, note = find(question, items, products)
-    if not found:
-        print("\n".join(["관련 진단이 없습니다."] + ([note] if note else [])))
-        return
-    if note:
-        print(note + "\n")
-    limit = len(found) if has(question, BROAD) else 3
-    print("\n\n".join(evidence(x) for x in found[:limit]))
-    if len(found) > limit:
-        print(f"\n그 밖의 관련 진단: {', '.join(x['id'] for x in found[limit:])}")
+    print(answer(question, *load()))
 
 
 if __name__ == "__main__":
