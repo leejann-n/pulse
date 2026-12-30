@@ -1,0 +1,21 @@
+question,expected_types,expected_target,answer_kind,expected_period
+키보드는 언제부터 안 팔리기 시작했어,product_sales_decline,P0085,unknown,
+올봄에 허브 산 사람들 반응 어땠어,quality_issue,P0091,unknown,2026-04
+6월 할인전 때 주문 좀 늘었나,promotion,,linked,2026-06
+출고가 늦어진 상품 있어?,delivery_complaint|negative_review_spike,,linked,
+작년보다 비중 줄어든 카테고리 어디야,category_decline,홈리빙,unknown,
+패션쪽에서 계속 나오는 불만 뭐야,chronic_complaint,P0008,unknown,
+광고로 들어온 사람들 실제로 사긴 해?,channel_conversion_gap,,unknown,
+발길 끊은 고객 몇명쯤이야,dormant_customers,,unknown,
+별 다섯개 준 사람도 불만 있어?,high_rating_complaint,,unknown,
+손님 몇프로가 주문 대부분을 만들어?,repeat_purchase_gap,,unknown,
+더울때 잘나가는 카테고리 뭐야,category_seasonality,여름가전,unknown,
+스킨케어 쪽 작년보다 늘었어?,category_growth,뷰티,unknown,
+립밤 뜯겨서 왔다는 후기 있어?,,,none,
+서큘레이터 고장 많나,,,none,
+내일 비 와?,,,none,
+제일 마진 좋은 상품 뭐야,,,none,
+블프 때 환불 몇건 들어왔어,,,none,
+작년 여름에 키보드 판매 떨어졌었나,,,none,
+수건 후기 어때,,,none,
+세금 신고 언제까지야,,,none,
