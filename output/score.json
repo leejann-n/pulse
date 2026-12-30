@@ -1,0 +1,217 @@
+{
+ "grade": {
+  "rows": [
+   {
+    "scenario_id": "S01",
+    "pattern": "6월부터 점유율이 절반으로 감소",
+    "found": true,
+    "insight": "K03",
+    "overlap": 0.93,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S02",
+    "pattern": "여름(6~8월) 비중이 봄의 2배, 두 해 반복",
+    "found": true,
+    "insight": "K07",
+    "overlap": 1.0,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S03",
+    "pattern": "블랙프라이데이 2주간 주문 1.8배",
+    "found": true,
+    "insight": "K08",
+    "overlap": 1.0,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S04",
+    "pattern": "여름 할인 2주간 주문 1.5배",
+    "found": true,
+    "insight": "K09",
+    "overlap": 1.0,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S05",
+    "pattern": "전년 같은 기간보다 비중 1.5배",
+    "found": true,
+    "insight": "K10",
+    "overlap": 1.0,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S06",
+    "pattern": "전년 같은 기간보다 비중 30% 감소",
+    "found": true,
+    "insight": "K06",
+    "overlap": 1.0,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S07",
+    "pattern": "배송 부정 리뷰 5% → 45%, 배송 소요일도 약 3일 증가",
+    "found": true,
+    "insight": "K05",
+    "overlap": 0.77,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S08",
+    "pattern": "품질 부정 리뷰 5% → 40%, 반품률도 약 3% → 12%",
+    "found": true,
+    "insight": "K04",
+    "overlap": 0.94,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S09",
+    "pattern": "부정 리뷰 17% → 30%, 여러 상품에서 동시에 발생",
+    "found": true,
+    "insight": "K02",
+    "overlap": 0.71,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S10",
+    "pattern": "기간 내내 25%, 같은 카테고리 다른 상품은 6% 안팎",
+    "found": true,
+    "insight": "K01",
+    "overlap": 1.0,
+    "value_ok": null,
+    "cause_ok": true
+   },
+   {
+    "scenario_id": "S11",
+    "pattern": "4~5점 리뷰의 약 8%에 불만이 포함",
+    "found": true,
+    "insight": "K13",
+    "overlap": 1.0,
+    "value_ok": false,
+    "cause_ok": null
+   },
+   {
+    "scenario_id": "S12",
+    "pattern": "검색이 SNS광고의 약 2.5배",
+    "found": true,
+    "insight": "K11",
+    "overlap": 1.0,
+    "value_ok": true,
+    "cause_ok": null
+   },
+   {
+    "scenario_id": "S13",
+    "pattern": "구매 고객 상위 20%가 주문의 약 55%",
+    "found": true,
+    "insight": "K12",
+    "overlap": 1.0,
+    "value_ok": true,
+    "cause_ok": null
+   },
+   {
+    "scenario_id": "S14",
+    "pattern": "재구매 주문 금액이 첫 구매의 약 1.25배",
+    "found": true,
+    "insight": "K14",
+    "overlap": 1.0,
+    "value_ok": true,
+    "cause_ok": null
+   },
+   {
+    "scenario_id": "S15",
+    "pattern": "종료일 기준 약 35%",
+    "found": true,
+    "insight": "K15",
+    "overlap": 1.0,
+    "value_ok": true,
+    "cause_ok": null
+   }
+  ],
+  "found": 15,
+  "total": 15,
+  "false_alarms": [],
+  "control_alarms": 0,
+  "cause_ok": 10,
+  "cause_total": 10
+ },
+ "reviews": {
+  "sentiment_f1": 0.881,
+  "sentiment_accuracy": 0.919,
+  "star_only_f1": 0.766,
+  "topic_f1": 0.742,
+  "topic_f1_negative": 0.91,
+  "reviews": 7954
+ },
+ "cleaning": [
+  {
+   "what": "주문 중복",
+   "how": "한 건만 남김",
+   "rows": 72
+  },
+  {
+   "what": "리뷰 중복",
+   "how": "한 건만 남김",
+   "rows": 40
+  },
+  {
+   "what": "주문일 표기 오류",
+   "how": "표준 날짜로 변환",
+   "rows": 56
+  },
+  {
+   "what": "읽을 수 없는 주문일",
+   "how": "구매한 방문의 날짜로 복원",
+   "rows": 16
+  },
+  {
+   "what": "리뷰 작성일 표기 오류",
+   "how": "표준 날짜로 변환",
+   "rows": 18
+  },
+  {
+   "what": "읽을 수 없는 리뷰 작성일",
+   "how": "제외",
+   "rows": 6
+  },
+  {
+   "what": "존재하지 않는 상품 번호",
+   "how": "제외",
+   "rows": 40
+  },
+  {
+   "what": "비정상 수량",
+   "how": "1개로 간주",
+   "rows": 79
+  },
+  {
+   "what": "비정상 단가",
+   "how": "상품 정가로 대체",
+   "rows": 79
+  },
+  {
+   "what": "주문과 연결되지 않는 리뷰",
+   "how": "리뷰 내용만 사용",
+   "rows": 16
+  },
+  {
+   "what": "내용이 빈 리뷰",
+   "how": "제외",
+   "rows": 40
+  },
+  {
+   "what": "빈 지역, 결제 수단",
+   "how": "'미상'으로 표시",
+   "rows": 180
+  }
+ ]
+}

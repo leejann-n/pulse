@@ -1,0 +1,6427 @@
+{
+ "synthetic": true,
+ "note": "가상 데이터입니다.",
+ "seed": 20261229,
+ "records": [
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01076",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 1076,
+   "issue_id": "Q0001"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C02998",
+   "column": "region",
+   "original_value": "충북",
+   "corrupted_value": "",
+   "row_number": 2998,
+   "issue_id": "Q0002"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04614",
+   "column": "region",
+   "original_value": "전북",
+   "corrupted_value": "",
+   "row_number": 4614,
+   "issue_id": "Q0003"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00070",
+   "column": "region",
+   "original_value": "인천",
+   "corrupted_value": "",
+   "row_number": 70,
+   "issue_id": "Q0004"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00789",
+   "column": "region",
+   "original_value": "전북",
+   "corrupted_value": "",
+   "row_number": 789,
+   "issue_id": "Q0005"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C02700",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 2700,
+   "issue_id": "Q0006"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C02980",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 2980,
+   "issue_id": "Q0007"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C02964",
+   "column": "region",
+   "original_value": "강원",
+   "corrupted_value": "",
+   "row_number": 2964,
+   "issue_id": "Q0008"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C03181",
+   "column": "region",
+   "original_value": "대구",
+   "corrupted_value": "",
+   "row_number": 3181,
+   "issue_id": "Q0009"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C05113",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 5113,
+   "issue_id": "Q0010"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C05557",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 5557,
+   "issue_id": "Q0011"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C02029",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 2029,
+   "issue_id": "Q0012"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00849",
+   "column": "region",
+   "original_value": "울산",
+   "corrupted_value": "",
+   "row_number": 849,
+   "issue_id": "Q0013"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01036",
+   "column": "region",
+   "original_value": "인천",
+   "corrupted_value": "",
+   "row_number": 1036,
+   "issue_id": "Q0014"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C05203",
+   "column": "region",
+   "original_value": "충북",
+   "corrupted_value": "",
+   "row_number": 5203,
+   "issue_id": "Q0015"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00097",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 97,
+   "issue_id": "Q0016"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04617",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 4617,
+   "issue_id": "Q0017"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C05071",
+   "column": "region",
+   "original_value": "인천",
+   "corrupted_value": "",
+   "row_number": 5071,
+   "issue_id": "Q0018"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00525",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 525,
+   "issue_id": "Q0019"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C03482",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 3482,
+   "issue_id": "Q0020"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04096",
+   "column": "region",
+   "original_value": "대전",
+   "corrupted_value": "",
+   "row_number": 4096,
+   "issue_id": "Q0021"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01919",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 1919,
+   "issue_id": "Q0022"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04072",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 4072,
+   "issue_id": "Q0023"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01263",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 1263,
+   "issue_id": "Q0024"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00293",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 293,
+   "issue_id": "Q0025"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01706",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 1706,
+   "issue_id": "Q0026"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00836",
+   "column": "region",
+   "original_value": "부산",
+   "corrupted_value": "",
+   "row_number": 836,
+   "issue_id": "Q0027"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04077",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 4077,
+   "issue_id": "Q0028"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C05513",
+   "column": "region",
+   "original_value": "대구",
+   "corrupted_value": "",
+   "row_number": 5513,
+   "issue_id": "Q0029"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C05529",
+   "column": "region",
+   "original_value": "대구",
+   "corrupted_value": "",
+   "row_number": 5529,
+   "issue_id": "Q0030"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01899",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 1899,
+   "issue_id": "Q0031"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04233",
+   "column": "region",
+   "original_value": "전남",
+   "corrupted_value": "",
+   "row_number": 4233,
+   "issue_id": "Q0032"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C05854",
+   "column": "region",
+   "original_value": "부산",
+   "corrupted_value": "",
+   "row_number": 5854,
+   "issue_id": "Q0033"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01389",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 1389,
+   "issue_id": "Q0034"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00287",
+   "column": "region",
+   "original_value": "인천",
+   "corrupted_value": "",
+   "row_number": 287,
+   "issue_id": "Q0035"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C03572",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 3572,
+   "issue_id": "Q0036"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01353",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 1353,
+   "issue_id": "Q0037"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01429",
+   "column": "region",
+   "original_value": "경남",
+   "corrupted_value": "",
+   "row_number": 1429,
+   "issue_id": "Q0038"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04652",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 4652,
+   "issue_id": "Q0039"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04584",
+   "column": "region",
+   "original_value": "인천",
+   "corrupted_value": "",
+   "row_number": 4584,
+   "issue_id": "Q0040"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C02147",
+   "column": "region",
+   "original_value": "인천",
+   "corrupted_value": "",
+   "row_number": 2147,
+   "issue_id": "Q0041"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00094",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 94,
+   "issue_id": "Q0042"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00677",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 677,
+   "issue_id": "Q0043"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04985",
+   "column": "region",
+   "original_value": "충남",
+   "corrupted_value": "",
+   "row_number": 4985,
+   "issue_id": "Q0044"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04328",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 4328,
+   "issue_id": "Q0045"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C03977",
+   "column": "region",
+   "original_value": "대전",
+   "corrupted_value": "",
+   "row_number": 3977,
+   "issue_id": "Q0046"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01106",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 1106,
+   "issue_id": "Q0047"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C02427",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 2427,
+   "issue_id": "Q0048"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00820",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 820,
+   "issue_id": "Q0049"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04831",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 4831,
+   "issue_id": "Q0050"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00346",
+   "column": "region",
+   "original_value": "부산",
+   "corrupted_value": "",
+   "row_number": 346,
+   "issue_id": "Q0051"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01028",
+   "column": "region",
+   "original_value": "전북",
+   "corrupted_value": "",
+   "row_number": 1028,
+   "issue_id": "Q0052"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00067",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 67,
+   "issue_id": "Q0053"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01218",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 1218,
+   "issue_id": "Q0054"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C02647",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 2647,
+   "issue_id": "Q0055"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C04182",
+   "column": "region",
+   "original_value": "대구",
+   "corrupted_value": "",
+   "row_number": 4182,
+   "issue_id": "Q0056"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C01833",
+   "column": "region",
+   "original_value": "강원",
+   "corrupted_value": "",
+   "row_number": 1833,
+   "issue_id": "Q0057"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C03006",
+   "column": "region",
+   "original_value": "서울",
+   "corrupted_value": "",
+   "row_number": 3006,
+   "issue_id": "Q0058"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C00259",
+   "column": "region",
+   "original_value": "경기",
+   "corrupted_value": "",
+   "row_number": 259,
+   "issue_id": "Q0059"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "customers",
+   "record_id": "C03044",
+   "column": "region",
+   "original_value": "경남",
+   "corrupted_value": "",
+   "row_number": 3044,
+   "issue_id": "Q0060"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O007108",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 7124,
+   "issue_id": "Q0061"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O010822",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 10851,
+   "issue_id": "Q0062"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O011931",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 11963,
+   "issue_id": "Q0063"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O017698",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 17749,
+   "issue_id": "Q0064"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O005467",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 5478,
+   "issue_id": "Q0065"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003245",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 3252,
+   "issue_id": "Q0066"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O012448",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 12481,
+   "issue_id": "Q0067"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O004504",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 4513,
+   "issue_id": "Q0068"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O007115",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 7131,
+   "issue_id": "Q0069"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O011393",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 11422,
+   "issue_id": "Q0070"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O005204",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 5214,
+   "issue_id": "Q0071"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O005230",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 5240,
+   "issue_id": "Q0072"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O004257",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 4266,
+   "issue_id": "Q0073"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O018120",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 18172,
+   "issue_id": "Q0074"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O021624",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 21692,
+   "issue_id": "Q0075"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O021761",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 21829,
+   "issue_id": "Q0076"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O013614",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 13652,
+   "issue_id": "Q0077"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O000630",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 631,
+   "issue_id": "Q0078"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O012720",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 12754,
+   "issue_id": "Q0079"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008588",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 8611,
+   "issue_id": "Q0080"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O014370",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 14411,
+   "issue_id": "Q0081"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O023242",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 23313,
+   "issue_id": "Q0082"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003509",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 3516,
+   "issue_id": "Q0083"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O006986",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 7001,
+   "issue_id": "Q0084"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O012007",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 12039,
+   "issue_id": "Q0085"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O011044",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 11073,
+   "issue_id": "Q0086"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O018964",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 19019,
+   "issue_id": "Q0087"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O006387",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 6401,
+   "issue_id": "Q0088"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O023526",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 23597,
+   "issue_id": "Q0089"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O002856",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 2863,
+   "issue_id": "Q0090"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O017060",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 17110,
+   "issue_id": "Q0091"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O020006",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 20064,
+   "issue_id": "Q0092"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O013705",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 13743,
+   "issue_id": "Q0093"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O017466",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 17517,
+   "issue_id": "Q0094"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008192",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 8214,
+   "issue_id": "Q0095"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O001226",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 1228,
+   "issue_id": "Q0096"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O006699",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 6713,
+   "issue_id": "Q0097"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O013722",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 13760,
+   "issue_id": "Q0098"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O010101",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 10128,
+   "issue_id": "Q0099"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008909",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 8932,
+   "issue_id": "Q0100"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003998",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 4007,
+   "issue_id": "Q0101"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O000427",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 428,
+   "issue_id": "Q0102"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O016747",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 16797,
+   "issue_id": "Q0103"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003827",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 3835,
+   "issue_id": "Q0104"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O012799",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 12833,
+   "issue_id": "Q0105"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O001947",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 1950,
+   "issue_id": "Q0106"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O002375",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 2381,
+   "issue_id": "Q0107"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O016541",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 16591,
+   "issue_id": "Q0108"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O012973",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 13007,
+   "issue_id": "Q0109"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O007376",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 7395,
+   "issue_id": "Q0110"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O010775",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 10804,
+   "issue_id": "Q0111"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O007711",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 7732,
+   "issue_id": "Q0112"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O010712",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 10740,
+   "issue_id": "Q0113"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O018860",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 18914,
+   "issue_id": "Q0114"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O016561",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 16611,
+   "issue_id": "Q0115"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O020601",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 20664,
+   "issue_id": "Q0116"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O014194",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 14235,
+   "issue_id": "Q0117"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O001264",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 1266,
+   "issue_id": "Q0118"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O006974",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 6989,
+   "issue_id": "Q0119"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003401",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 3408,
+   "issue_id": "Q0120"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O006305",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 6319,
+   "issue_id": "Q0121"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O009133",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 9157,
+   "issue_id": "Q0122"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O018653",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 18707,
+   "issue_id": "Q0123"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O017852",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 17903,
+   "issue_id": "Q0124"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O010096",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 10123,
+   "issue_id": "Q0125"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O018003",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 18055,
+   "issue_id": "Q0126"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003326",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 3333,
+   "issue_id": "Q0127"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O001341",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 1344,
+   "issue_id": "Q0128"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O022497",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 22567,
+   "issue_id": "Q0129"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O013221",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 13257,
+   "issue_id": "Q0130"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O012272",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 12305,
+   "issue_id": "Q0131"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008150",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 8172,
+   "issue_id": "Q0132"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O021109",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 21173,
+   "issue_id": "Q0133"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O021827",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 21895,
+   "issue_id": "Q0134"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O019142",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 19197,
+   "issue_id": "Q0135"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008743",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 8766,
+   "issue_id": "Q0136"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O021716",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 21784,
+   "issue_id": "Q0137"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O015381",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 15424,
+   "issue_id": "Q0138"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O023579",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 23651,
+   "issue_id": "Q0139"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O000434",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 435,
+   "issue_id": "Q0140"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O007679",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 7700,
+   "issue_id": "Q0141"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008593",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 8616,
+   "issue_id": "Q0142"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O014698",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 14740,
+   "issue_id": "Q0143"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O011536",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 11565,
+   "issue_id": "Q0144"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O010434",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 10461,
+   "issue_id": "Q0145"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O010599",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 10627,
+   "issue_id": "Q0146"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O020264",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 20327,
+   "issue_id": "Q0147"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008334",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 8357,
+   "issue_id": "Q0148"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O014455",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 14496,
+   "issue_id": "Q0149"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O009236",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 9260,
+   "issue_id": "Q0150"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O002476",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 2482,
+   "issue_id": "Q0151"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O007309",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 7326,
+   "issue_id": "Q0152"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O000172",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 172,
+   "issue_id": "Q0153"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O006146",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 6160,
+   "issue_id": "Q0154"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O014581",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 14623,
+   "issue_id": "Q0155"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008289",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 8312,
+   "issue_id": "Q0156"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O007817",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 7838,
+   "issue_id": "Q0157"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O008913",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 8936,
+   "issue_id": "Q0158"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O021597",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 21665,
+   "issue_id": "Q0159"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003103",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 3110,
+   "issue_id": "Q0160"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O006976",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 6991,
+   "issue_id": "Q0161"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O009486",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 9511,
+   "issue_id": "Q0162"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O012675",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 12709,
+   "issue_id": "Q0163"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O005996",
+   "column": "payment_method",
+   "original_value": "휴대폰결제",
+   "corrupted_value": "",
+   "row_number": 6010,
+   "issue_id": "Q0164"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003070",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 3077,
+   "issue_id": "Q0165"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O005812",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 5825,
+   "issue_id": "Q0166"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O020462",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 20525,
+   "issue_id": "Q0167"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O020503",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 20566,
+   "issue_id": "Q0168"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O017354",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 17405,
+   "issue_id": "Q0169"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O014083",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 14121,
+   "issue_id": "Q0170"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O010077",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 10104,
+   "issue_id": "Q0171"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O007586",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 7607,
+   "issue_id": "Q0172"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O017146",
+   "column": "payment_method",
+   "original_value": "간편결제",
+   "corrupted_value": "",
+   "row_number": 17196,
+   "issue_id": "Q0173"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O012562",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 12596,
+   "issue_id": "Q0174"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O004399",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 4408,
+   "issue_id": "Q0175"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O021348",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 21414,
+   "issue_id": "Q0176"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O013349",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 13386,
+   "issue_id": "Q0177"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O003967",
+   "column": "payment_method",
+   "original_value": "계좌이체",
+   "corrupted_value": "",
+   "row_number": 3976,
+   "issue_id": "Q0178"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O016435",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 16482,
+   "issue_id": "Q0179"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "orders",
+   "record_id": "O005542",
+   "column": "payment_method",
+   "original_value": "신용카드",
+   "corrupted_value": "",
+   "row_number": 5553,
+   "issue_id": "Q0180"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R04541",
+   "column": "review_text",
+   "original_value": "후기 보고 샀는데 부담 없는 가격이라 좋아요. 진작 살 걸 그랬어요",
+   "corrupted_value": "",
+   "row_number": 4559,
+   "issue_id": "Q0181"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R01122",
+   "column": "review_text",
+   "original_value": "친구 추천으로 샀는데 선물했더니 반응 좋았어요.. 여기 단골 될 것 같아요.",
+   "corrupted_value": "",
+   "row_number": 1128,
+   "issue_id": "Q0182"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R06238",
+   "column": "review_text",
+   "original_value": "고민하다 주문했는데 막 써도 멀쩡해요. 믿고 사는 곳이에요. 추천합니다",
+   "corrupted_value": "",
+   "row_number": 6266,
+   "issue_id": "Q0183"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R06465",
+   "column": "review_text",
+   "original_value": "인식도빠르고잘돼요. 상담원분이 정말 친절했어요. 잘 쓰겠습니다",
+   "corrupted_value": "",
+   "row_number": 6496,
+   "issue_id": "Q0184"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R00083",
+   "column": "review_text",
+   "original_value": "처음 사봤는데 색감이 넘 고급져요.. 다른 색도 나오면 좋겠어요",
+   "corrupted_value": "",
+   "row_number": 83,
+   "issue_id": "Q0185"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R03332",
+   "column": "review_text",
+   "original_value": "장바구니에 담아두다 샀는데 값 이상 하는 제품이에요. 문의했더니 바로 답해주셨어요. 주변에 자랑했어요",
+   "corrupted_value": "",
+   "row_number": 3346,
+   "issue_id": "Q0186"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R03127",
+   "column": "review_text",
+   "original_value": "인터넷으로는 처음 사는데 깔끔한 디자인이 마음에 쏙 들어요.",
+   "corrupted_value": "",
+   "row_number": 3141,
+   "issue_id": "Q0187"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R01814",
+   "column": "review_text",
+   "original_value": "건조대 샀는데 디자인은 평범해요.. 큰 기대는 안 했어요",
+   "corrupted_value": "",
+   "row_number": 1821,
+   "issue_id": "Q0188"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07999",
+   "column": "review_text",
+   "original_value": "솔직 후기 남겨요. 사후 관리가 좋네요.. 다른 색도 나오면 좋겠어요.",
+   "corrupted_value": "",
+   "row_number": 8039,
+   "issue_id": "Q0189"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R06153",
+   "column": "review_text",
+   "original_value": "광고 보고 궁금해서 샀는데 할인할 때 사서 득템했어요. 선물 포장이 너무 예뻐요^^",
+   "corrupted_value": "",
+   "row_number": 6181,
+   "issue_id": "Q0190"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R02571",
+   "column": "review_text",
+   "original_value": "받자마자 남기는 후기예요. 막 써도 멀쩡해요. 하나 더 들일까 생각 중이에요.",
+   "corrupted_value": "",
+   "row_number": 2582,
+   "issue_id": "Q0191"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07618",
+   "column": "review_text",
+   "original_value": "조용한데 바람은 엄청 시원해요",
+   "corrupted_value": "",
+   "row_number": 7657,
+   "issue_id": "Q0192"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07308",
+   "column": "review_text",
+   "original_value": "깔끔한디자인이 마음에 쏙 들어요 다음에 또 살게요 ㅋㅋ",
+   "corrupted_value": "",
+   "row_number": 7344,
+   "issue_id": "Q0193"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R01902",
+   "column": "review_text",
+   "original_value": "받자마자 남기는 후기예요. 흡수력이 정말 좋습니다. 다른 상품도 구경해 볼게요ㅎㅎ",
+   "corrupted_value": "",
+   "row_number": 1909,
+   "issue_id": "Q0194"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07626",
+   "column": "review_text",
+   "original_value": "남편이쓸거라 샀는데 실물이 훨씬 예뻐요. 진작 살 걸 그랬어요",
+   "corrupted_value": "",
+   "row_number": 7665,
+   "issue_id": "Q0195"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R03094",
+   "column": "review_text",
+   "original_value": "후기 보고 샀는데 주문하고 4일이나 걸렸어요. 다음엔 다른 데서 살래요",
+   "corrupted_value": "",
+   "row_number": 3108,
+   "issue_id": "Q0196"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R01576",
+   "column": "review_text",
+   "original_value": "필요해서 급하게 샀는데 충전 한 번으로 하루 종일 가요! 볼 때마다 기분 좋아지는 생김새 오늘 하루 기분 좋네여.",
+   "corrupted_value": "",
+   "row_number": 1583,
+   "issue_id": "Q0197"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R01136",
+   "column": "review_text",
+   "original_value": "퀄리티가 기대 이상이에요! 포장이 꼼꼼해서 감동했어요!!",
+   "corrupted_value": "",
+   "row_number": 1143,
+   "issue_id": "Q0198"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R05027",
+   "column": "review_text",
+   "original_value": "광고보고궁금해서 샀는데 화면 색상 그대로예요. 문의했더니 바로 답해주셨어요",
+   "corrupted_value": "",
+   "row_number": 5048,
+   "issue_id": "Q0199"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R00392",
+   "column": "review_text",
+   "original_value": "이사하면서 샀는데 튼튼하게 잘 만들었어요. 가성비 최고예요. 다른 상품도 구경해 볼게요",
+   "corrupted_value": "",
+   "row_number": 393,
+   "issue_id": "Q0200"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R04440",
+   "column": "review_text",
+   "original_value": "인터넷으로는 처음 사는데 볼 때마다 기분 좋아지는 생김새. 상자도 튼튼하고 깔끔하게 왔어요. 다음에 또 살게요.",
+   "corrupted_value": "",
+   "row_number": 4457,
+   "issue_id": "Q0201"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07990",
+   "column": "review_text",
+   "original_value": "솔직후기 남겨요. 원단이 너무 얇아서 비쳐요.. 좀 더 신경 써주세요",
+   "corrupted_value": "",
+   "row_number": 8030,
+   "issue_id": "Q0202"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R05969",
+   "column": "review_text",
+   "original_value": "필요해서 급하게 샀는데 냄새도 안 나고 좋아요. 쓰기 정말 편해요 진작 살 걸 그랬어요",
+   "corrupted_value": "",
+   "row_number": 5995,
+   "issue_id": "Q0203"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R02094",
+   "column": "review_text",
+   "original_value": "선물용으로 샀고요 가벼워서 들고 다니기 조아요.. 진작 살 걸 그랬어요",
+   "corrupted_value": "",
+   "row_number": 2103,
+   "issue_id": "Q0204"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R00845",
+   "column": "review_text",
+   "original_value": "인터넷으로는 처음 사는데 배송은 보통이었어요.. 사람마다 다를 듯해요..",
+   "corrupted_value": "",
+   "row_number": 850,
+   "issue_id": "Q0205"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R06561",
+   "column": "review_text",
+   "original_value": "원래 쓰던 게 망가져서 바꿨는데 주변에도 추천했어요 다음에 또 살게요",
+   "corrupted_value": "",
+   "row_number": 6592,
+   "issue_id": "Q0206"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R04611",
+   "column": "review_text",
+   "original_value": "급해서 시켰는데 4일 걸려서 소용없었어요...",
+   "corrupted_value": "",
+   "row_number": 4630,
+   "issue_id": "Q0207"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07256",
+   "column": "review_text",
+   "original_value": "솔직 후기 남겨요. 깔끔한 디자인이 마음에 쏙 들어요~",
+   "corrupted_value": "",
+   "row_number": 7291,
+   "issue_id": "Q0208"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R01301",
+   "column": "review_text",
+   "original_value": "답변이 빨라서 믿음이 가요.. 여기 단골 될 것 같애요",
+   "corrupted_value": "",
+   "row_number": 1308,
+   "issue_id": "Q0209"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07955",
+   "column": "review_text",
+   "original_value": "비교 많이 해보고 골랐는데 조작이 간단해서 엄마도 잘 쓰세요.. 다음에 또 살게요.",
+   "corrupted_value": "",
+   "row_number": 7995,
+   "issue_id": "Q0210"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R06882",
+   "column": "review_text",
+   "original_value": "장바구니에 담아두다 샀는데 주문하고 금방 왓어요. 조작이 간단해서 엄마도 잘 쓰세요 번창하세요",
+   "corrupted_value": "",
+   "row_number": 6914,
+   "issue_id": "Q0211"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R01358",
+   "column": "review_text",
+   "original_value": "이사하면서 샀는데 연결 끊김 없이 안정적이에요. 진작 살 걸 그랬어요",
+   "corrupted_value": "",
+   "row_number": 1365,
+   "issue_id": "Q0212"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R03652",
+   "column": "review_text",
+   "original_value": "디자인 보고 샀는데 역시 예쁘네요.. 잘 쓰겠습니다 👍",
+   "corrupted_value": "",
+   "row_number": 3667,
+   "issue_id": "Q0213"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R06048",
+   "column": "review_text",
+   "original_value": "궁금한 거 물어봤는데 자세히 알려주셨어요! 아주 만족합니다 번창하세요^^",
+   "corrupted_value": "",
+   "row_number": 6075,
+   "issue_id": "Q0214"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07104",
+   "column": "review_text",
+   "original_value": "장바구니에 담아두다 샀는데 매일 써도 끄떡없어요.. 오늘 하루 기분 좋네요 👍",
+   "corrupted_value": "",
+   "row_number": 7137,
+   "issue_id": "Q0215"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R07405",
+   "column": "review_text",
+   "original_value": "주변에도 추천했어요. 추천합니다",
+   "corrupted_value": "",
+   "row_number": 7441,
+   "issue_id": "Q0216"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R04942",
+   "column": "review_text",
+   "original_value": "고민하다 샀는데 대만족.. 잘 쓰겠습니다.",
+   "corrupted_value": "",
+   "row_number": 4962,
+   "issue_id": "Q0217"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R04151",
+   "column": "review_text",
+   "original_value": "이사하면서 샀는데 어디에나 잘 어울려요 잘 쓰겠습니다",
+   "corrupted_value": "",
+   "row_number": 4167,
+   "issue_id": "Q0218"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R05525",
+   "column": "review_text",
+   "original_value": "조립하는데 나사 구멍이 안 맞아요 반품할지 고민 중입니다ㅜㅜ",
+   "corrupted_value": "",
+   "row_number": 5550,
+   "issue_id": "Q0219"
+  },
+  {
+   "issue_type": "missing_value",
+   "table": "reviews",
+   "record_id": "R06668",
+   "column": "review_text",
+   "original_value": "후기 보고 샀는데 주문하고 금방 왔어요.. 추천합니다",
+   "corrupted_value": "",
+   "row_number": 6699,
+   "issue_id": "Q0220"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O021358",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 21425,
+   "issue_id": "Q0221"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O013539",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 13577,
+   "issue_id": "Q0222"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O018901",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 18956,
+   "issue_id": "Q0223"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O014135",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 14175,
+   "issue_id": "Q0224"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O009266",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 9291,
+   "issue_id": "Q0225"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O010767",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 10796,
+   "issue_id": "Q0226"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O002352",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 2358,
+   "issue_id": "Q0227"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O005572",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5584,
+   "issue_id": "Q0228"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O020145",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 20206,
+   "issue_id": "Q0229"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O007386",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7406,
+   "issue_id": "Q0230"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O001965",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 1969,
+   "issue_id": "Q0231"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O018180",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 18233,
+   "issue_id": "Q0232"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O006952",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 6967,
+   "issue_id": "Q0233"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O007319",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7337,
+   "issue_id": "Q0234"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O019384",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 19441,
+   "issue_id": "Q0235"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O014101",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 14140,
+   "issue_id": "Q0236"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O010543",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 10571,
+   "issue_id": "Q0237"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O020249",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 20312,
+   "issue_id": "Q0238"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O019448",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 19506,
+   "issue_id": "Q0239"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O018424",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 18478,
+   "issue_id": "Q0240"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O002164",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 2169,
+   "issue_id": "Q0241"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O002664",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 2671,
+   "issue_id": "Q0242"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O011547",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 11577,
+   "issue_id": "Q0243"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O009566",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 9592,
+   "issue_id": "Q0244"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O022377",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 22447,
+   "issue_id": "Q0245"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O009948",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 9975,
+   "issue_id": "Q0246"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O015926",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 15972,
+   "issue_id": "Q0247"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O019362",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 19418,
+   "issue_id": "Q0248"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O011709",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 11740,
+   "issue_id": "Q0249"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O013253",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 13290,
+   "issue_id": "Q0250"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O016462",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 16510,
+   "issue_id": "Q0251"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O014489",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 14531,
+   "issue_id": "Q0252"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O021287",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 21353,
+   "issue_id": "Q0253"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O003730",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 3738,
+   "issue_id": "Q0254"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O005279",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5290,
+   "issue_id": "Q0255"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O000345",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 346,
+   "issue_id": "Q0256"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O022281",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 22350,
+   "issue_id": "Q0257"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O005883",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5897,
+   "issue_id": "Q0258"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O020129",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 20189,
+   "issue_id": "Q0259"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O007142",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7159,
+   "issue_id": "Q0260"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O013091",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 13127,
+   "issue_id": "Q0261"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O020210",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 20272,
+   "issue_id": "Q0262"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O007329",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7348,
+   "issue_id": "Q0263"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O007401",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7422,
+   "issue_id": "Q0264"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O015449",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 15493,
+   "issue_id": "Q0265"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O008227",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 8250,
+   "issue_id": "Q0266"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O012529",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 12563,
+   "issue_id": "Q0267"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O012033",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 12066,
+   "issue_id": "Q0268"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O017318",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 17369,
+   "issue_id": "Q0269"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O007868",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7890,
+   "issue_id": "Q0270"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O021545",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 21613,
+   "issue_id": "Q0271"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O016493",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 16542,
+   "issue_id": "Q0272"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O007051",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7067,
+   "issue_id": "Q0273"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O016232",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 16279,
+   "issue_id": "Q0274"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O023533",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 23605,
+   "issue_id": "Q0275"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O009031",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 9055,
+   "issue_id": "Q0276"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O011796",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 11828,
+   "issue_id": "Q0277"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O016516",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 16566,
+   "issue_id": "Q0278"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O015611",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 15656,
+   "issue_id": "Q0279"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O015220",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 15263,
+   "issue_id": "Q0280"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O012992",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 13027,
+   "issue_id": "Q0281"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O004660",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 4670,
+   "issue_id": "Q0282"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O001270",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 1273,
+   "issue_id": "Q0283"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O001065",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 1067,
+   "issue_id": "Q0284"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O020700",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 20764,
+   "issue_id": "Q0285"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O020122",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 20181,
+   "issue_id": "Q0286"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O022854",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 22925,
+   "issue_id": "Q0287"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O003857",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 3866,
+   "issue_id": "Q0288"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O014191",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 14232,
+   "issue_id": "Q0289"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O021135",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 21200,
+   "issue_id": "Q0290"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O005765",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5778,
+   "issue_id": "Q0291"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "orders",
+   "record_id": "O017904",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 17956,
+   "issue_id": "Q0292"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R01129",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 1136,
+   "issue_id": "Q0293"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R01920",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 1928,
+   "issue_id": "Q0294"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R02820",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 2833,
+   "issue_id": "Q0295"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R01939",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 1948,
+   "issue_id": "Q0296"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R07286",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7322,
+   "issue_id": "Q0297"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R06403",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 6433,
+   "issue_id": "Q0298"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R06799",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 6831,
+   "issue_id": "Q0299"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R06270",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 6299,
+   "issue_id": "Q0300"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R05025",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5046,
+   "issue_id": "Q0301"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R07579",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7618,
+   "issue_id": "Q0302"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R04754",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 4774,
+   "issue_id": "Q0303"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R00172",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 173,
+   "issue_id": "Q0304"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R00541",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 543,
+   "issue_id": "Q0305"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R05375",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5400,
+   "issue_id": "Q0306"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R07508",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7546,
+   "issue_id": "Q0307"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R05529",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5555,
+   "issue_id": "Q0308"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R04607",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 4626,
+   "issue_id": "Q0309"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R07203",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7237,
+   "issue_id": "Q0310"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R00579",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 582,
+   "issue_id": "Q0311"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R05069",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5091,
+   "issue_id": "Q0312"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R05293",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5317,
+   "issue_id": "Q0313"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R02673",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 2685,
+   "issue_id": "Q0314"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R00812",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 816,
+   "issue_id": "Q0315"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R02184",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 2194,
+   "issue_id": "Q0316"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R06135",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 6163,
+   "issue_id": "Q0317"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R03896",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 3912,
+   "issue_id": "Q0318"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R07446",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7483,
+   "issue_id": "Q0319"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R02884",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 2898,
+   "issue_id": "Q0320"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R04494",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 4512,
+   "issue_id": "Q0321"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R05243",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 5266,
+   "issue_id": "Q0322"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R00930",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 936,
+   "issue_id": "Q0323"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R00827",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 832,
+   "issue_id": "Q0324"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R07220",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7255,
+   "issue_id": "Q0325"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R02487",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 2498,
+   "issue_id": "Q0326"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R03491",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 3506,
+   "issue_id": "Q0327"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R06025",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 6052,
+   "issue_id": "Q0328"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R06433",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 6464,
+   "issue_id": "Q0329"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R06928",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 6961,
+   "issue_id": "Q0330"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R07658",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 7698,
+   "issue_id": "Q0331"
+  },
+  {
+   "issue_type": "duplicate_row",
+   "table": "reviews",
+   "record_id": "R04200",
+   "column": null,
+   "original_value": null,
+   "corrupted_value": null,
+   "row_number": 4217,
+   "issue_id": "Q0332"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I034769",
+   "column": "unit_price",
+   "original_value": "29000",
+   "corrupted_value": "-29000",
+   "row_number": 34769,
+   "issue_id": "Q0333"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I008698",
+   "column": "unit_price",
+   "original_value": "13400",
+   "corrupted_value": "1340000",
+   "row_number": 8698,
+   "issue_id": "Q0334"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I006114",
+   "column": "unit_price",
+   "original_value": "129000",
+   "corrupted_value": "-129000",
+   "row_number": 6114,
+   "issue_id": "Q0335"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I008012",
+   "column": "unit_price",
+   "original_value": "27000",
+   "corrupted_value": "-27000",
+   "row_number": 8012,
+   "issue_id": "Q0336"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I011071",
+   "column": "unit_price",
+   "original_value": "26000",
+   "corrupted_value": "0",
+   "row_number": 11071,
+   "issue_id": "Q0337"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I037014",
+   "column": "unit_price",
+   "original_value": "39000",
+   "corrupted_value": "-39000",
+   "row_number": 37014,
+   "issue_id": "Q0338"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I033570",
+   "column": "unit_price",
+   "original_value": "54000",
+   "corrupted_value": "5400000",
+   "row_number": 33570,
+   "issue_id": "Q0339"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I037340",
+   "column": "unit_price",
+   "original_value": "119000",
+   "corrupted_value": "11900000",
+   "row_number": 37340,
+   "issue_id": "Q0340"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I026186",
+   "column": "unit_price",
+   "original_value": "29000",
+   "corrupted_value": "2900000",
+   "row_number": 26186,
+   "issue_id": "Q0341"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I024961",
+   "column": "unit_price",
+   "original_value": "15000",
+   "corrupted_value": "0",
+   "row_number": 24961,
+   "issue_id": "Q0342"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I019422",
+   "column": "unit_price",
+   "original_value": "27000",
+   "corrupted_value": "-27000",
+   "row_number": 19422,
+   "issue_id": "Q0343"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I014728",
+   "column": "unit_price",
+   "original_value": "39000",
+   "corrupted_value": "-39000",
+   "row_number": 14728,
+   "issue_id": "Q0344"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I012455",
+   "column": "unit_price",
+   "original_value": "16000",
+   "corrupted_value": "-16000",
+   "row_number": 12455,
+   "issue_id": "Q0345"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I001343",
+   "column": "unit_price",
+   "original_value": "129000",
+   "corrupted_value": "0",
+   "row_number": 1343,
+   "issue_id": "Q0346"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I039293",
+   "column": "unit_price",
+   "original_value": "23000",
+   "corrupted_value": "0",
+   "row_number": 39293,
+   "issue_id": "Q0347"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I013184",
+   "column": "unit_price",
+   "original_value": "11300",
+   "corrupted_value": "1130000",
+   "row_number": 13184,
+   "issue_id": "Q0348"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I036333",
+   "column": "unit_price",
+   "original_value": "129000",
+   "corrupted_value": "12900000",
+   "row_number": 36333,
+   "issue_id": "Q0349"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I039182",
+   "column": "unit_price",
+   "original_value": "19000",
+   "corrupted_value": "0",
+   "row_number": 39182,
+   "issue_id": "Q0350"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I021364",
+   "column": "unit_price",
+   "original_value": "21000",
+   "corrupted_value": "2100000",
+   "row_number": 21364,
+   "issue_id": "Q0351"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I030032",
+   "column": "unit_price",
+   "original_value": "22000",
+   "corrupted_value": "-22000",
+   "row_number": 30032,
+   "issue_id": "Q0352"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I023955",
+   "column": "unit_price",
+   "original_value": "14000",
+   "corrupted_value": "-14000",
+   "row_number": 23955,
+   "issue_id": "Q0353"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I003438",
+   "column": "unit_price",
+   "original_value": "14000",
+   "corrupted_value": "1400000",
+   "row_number": 3438,
+   "issue_id": "Q0354"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I023009",
+   "column": "unit_price",
+   "original_value": "24000",
+   "corrupted_value": "-24000",
+   "row_number": 23009,
+   "issue_id": "Q0355"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I020991",
+   "column": "unit_price",
+   "original_value": "17000",
+   "corrupted_value": "0",
+   "row_number": 20991,
+   "issue_id": "Q0356"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I011196",
+   "column": "unit_price",
+   "original_value": "9000",
+   "corrupted_value": "900000",
+   "row_number": 11196,
+   "issue_id": "Q0357"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I012143",
+   "column": "unit_price",
+   "original_value": "119000",
+   "corrupted_value": "0",
+   "row_number": 12143,
+   "issue_id": "Q0358"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I023370",
+   "column": "unit_price",
+   "original_value": "19000",
+   "corrupted_value": "0",
+   "row_number": 23370,
+   "issue_id": "Q0359"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I032921",
+   "column": "unit_price",
+   "original_value": "49000",
+   "corrupted_value": "-49000",
+   "row_number": 32921,
+   "issue_id": "Q0360"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I029612",
+   "column": "unit_price",
+   "original_value": "129000",
+   "corrupted_value": "0",
+   "row_number": 29612,
+   "issue_id": "Q0361"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I034207",
+   "column": "unit_price",
+   "original_value": "24000",
+   "corrupted_value": "2400000",
+   "row_number": 34207,
+   "issue_id": "Q0362"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I037805",
+   "column": "unit_price",
+   "original_value": "129000",
+   "corrupted_value": "0",
+   "row_number": 37805,
+   "issue_id": "Q0363"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I009110",
+   "column": "unit_price",
+   "original_value": "15400",
+   "corrupted_value": "1540000",
+   "row_number": 9110,
+   "issue_id": "Q0364"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I009072",
+   "column": "unit_price",
+   "original_value": "28000",
+   "corrupted_value": "-28000",
+   "row_number": 9072,
+   "issue_id": "Q0365"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I010493",
+   "column": "unit_price",
+   "original_value": "239000",
+   "corrupted_value": "0",
+   "row_number": 10493,
+   "issue_id": "Q0366"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I029042",
+   "column": "unit_price",
+   "original_value": "39000",
+   "corrupted_value": "3900000",
+   "row_number": 29042,
+   "issue_id": "Q0367"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I027749",
+   "column": "unit_price",
+   "original_value": "27000",
+   "corrupted_value": "2700000",
+   "row_number": 27749,
+   "issue_id": "Q0368"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I017850",
+   "column": "unit_price",
+   "original_value": "36100",
+   "corrupted_value": "3610000",
+   "row_number": 17850,
+   "issue_id": "Q0369"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I026172",
+   "column": "unit_price",
+   "original_value": "38000",
+   "corrupted_value": "0",
+   "row_number": 26172,
+   "issue_id": "Q0370"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I015114",
+   "column": "unit_price",
+   "original_value": "22000",
+   "corrupted_value": "0",
+   "row_number": 15114,
+   "issue_id": "Q0371"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I015718",
+   "column": "unit_price",
+   "original_value": "36000",
+   "corrupted_value": "0",
+   "row_number": 15718,
+   "issue_id": "Q0372"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I003876",
+   "column": "unit_price",
+   "original_value": "149000",
+   "corrupted_value": "-149000",
+   "row_number": 3876,
+   "issue_id": "Q0373"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I007347",
+   "column": "unit_price",
+   "original_value": "38000",
+   "corrupted_value": "0",
+   "row_number": 7347,
+   "issue_id": "Q0374"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I011089",
+   "column": "unit_price",
+   "original_value": "15500",
+   "corrupted_value": "1550000",
+   "row_number": 11089,
+   "issue_id": "Q0375"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I029707",
+   "column": "unit_price",
+   "original_value": "39000",
+   "corrupted_value": "3900000",
+   "row_number": 29707,
+   "issue_id": "Q0376"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I011408",
+   "column": "unit_price",
+   "original_value": "21000",
+   "corrupted_value": "2100000",
+   "row_number": 11408,
+   "issue_id": "Q0377"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I037724",
+   "column": "unit_price",
+   "original_value": "69000",
+   "corrupted_value": "-69000",
+   "row_number": 37724,
+   "issue_id": "Q0378"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I018932",
+   "column": "unit_price",
+   "original_value": "11300",
+   "corrupted_value": "-11300",
+   "row_number": 18932,
+   "issue_id": "Q0379"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I024401",
+   "column": "unit_price",
+   "original_value": "19000",
+   "corrupted_value": "0",
+   "row_number": 24401,
+   "issue_id": "Q0380"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I032270",
+   "column": "unit_price",
+   "original_value": "35000",
+   "corrupted_value": "-35000",
+   "row_number": 32270,
+   "issue_id": "Q0381"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I007093",
+   "column": "unit_price",
+   "original_value": "19000",
+   "corrupted_value": "-19000",
+   "row_number": 7093,
+   "issue_id": "Q0382"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I021870",
+   "column": "unit_price",
+   "original_value": "24000",
+   "corrupted_value": "-24000",
+   "row_number": 21870,
+   "issue_id": "Q0383"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I034762",
+   "column": "unit_price",
+   "original_value": "54000",
+   "corrupted_value": "5400000",
+   "row_number": 34762,
+   "issue_id": "Q0384"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I010551",
+   "column": "unit_price",
+   "original_value": "129000",
+   "corrupted_value": "12900000",
+   "row_number": 10551,
+   "issue_id": "Q0385"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I012371",
+   "column": "unit_price",
+   "original_value": "33000",
+   "corrupted_value": "0",
+   "row_number": 12371,
+   "issue_id": "Q0386"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I014239",
+   "column": "unit_price",
+   "original_value": "34000",
+   "corrupted_value": "3400000",
+   "row_number": 14239,
+   "issue_id": "Q0387"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I013748",
+   "column": "unit_price",
+   "original_value": "69000",
+   "corrupted_value": "-69000",
+   "row_number": 13748,
+   "issue_id": "Q0388"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I036600",
+   "column": "unit_price",
+   "original_value": "119000",
+   "corrupted_value": "0",
+   "row_number": 36600,
+   "issue_id": "Q0389"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I017310",
+   "column": "unit_price",
+   "original_value": "21000",
+   "corrupted_value": "2100000",
+   "row_number": 17310,
+   "issue_id": "Q0390"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I018266",
+   "column": "unit_price",
+   "original_value": "19000",
+   "corrupted_value": "1900000",
+   "row_number": 18266,
+   "issue_id": "Q0391"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I014774",
+   "column": "unit_price",
+   "original_value": "14000",
+   "corrupted_value": "-14000",
+   "row_number": 14774,
+   "issue_id": "Q0392"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I001511",
+   "column": "unit_price",
+   "original_value": "24000",
+   "corrupted_value": "-24000",
+   "row_number": 1511,
+   "issue_id": "Q0393"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I018859",
+   "column": "unit_price",
+   "original_value": "59600",
+   "corrupted_value": "5960000",
+   "row_number": 18859,
+   "issue_id": "Q0394"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I039557",
+   "column": "unit_price",
+   "original_value": "12000",
+   "corrupted_value": "0",
+   "row_number": 39557,
+   "issue_id": "Q0395"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I015585",
+   "column": "unit_price",
+   "original_value": "46000",
+   "corrupted_value": "-46000",
+   "row_number": 15585,
+   "issue_id": "Q0396"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I024711",
+   "column": "unit_price",
+   "original_value": "12000",
+   "corrupted_value": "-12000",
+   "row_number": 24711,
+   "issue_id": "Q0397"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I036743",
+   "column": "unit_price",
+   "original_value": "24000",
+   "corrupted_value": "0",
+   "row_number": 36743,
+   "issue_id": "Q0398"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I021346",
+   "column": "unit_price",
+   "original_value": "27000",
+   "corrupted_value": "-27000",
+   "row_number": 21346,
+   "issue_id": "Q0399"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I005179",
+   "column": "unit_price",
+   "original_value": "14000",
+   "corrupted_value": "1400000",
+   "row_number": 5179,
+   "issue_id": "Q0400"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I017044",
+   "column": "unit_price",
+   "original_value": "34000",
+   "corrupted_value": "0",
+   "row_number": 17044,
+   "issue_id": "Q0401"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I015737",
+   "column": "unit_price",
+   "original_value": "38000",
+   "corrupted_value": "0",
+   "row_number": 15737,
+   "issue_id": "Q0402"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I021388",
+   "column": "unit_price",
+   "original_value": "18000",
+   "corrupted_value": "-18000",
+   "row_number": 21388,
+   "issue_id": "Q0403"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I003149",
+   "column": "unit_price",
+   "original_value": "19000",
+   "corrupted_value": "0",
+   "row_number": 3149,
+   "issue_id": "Q0404"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I023459",
+   "column": "unit_price",
+   "original_value": "38000",
+   "corrupted_value": "3800000",
+   "row_number": 23459,
+   "issue_id": "Q0405"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I028832",
+   "column": "unit_price",
+   "original_value": "13000",
+   "corrupted_value": "0",
+   "row_number": 28832,
+   "issue_id": "Q0406"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I037660",
+   "column": "unit_price",
+   "original_value": "49000",
+   "corrupted_value": "4900000",
+   "row_number": 37660,
+   "issue_id": "Q0407"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I021463",
+   "column": "unit_price",
+   "original_value": "12000",
+   "corrupted_value": "1200000",
+   "row_number": 21463,
+   "issue_id": "Q0408"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I034455",
+   "column": "unit_price",
+   "original_value": "35000",
+   "corrupted_value": "3500000",
+   "row_number": 34455,
+   "issue_id": "Q0409"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I001558",
+   "column": "unit_price",
+   "original_value": "49000",
+   "corrupted_value": "4900000",
+   "row_number": 1558,
+   "issue_id": "Q0410"
+  },
+  {
+   "issue_type": "invalid_price",
+   "table": "order_items",
+   "record_id": "I007881",
+   "column": "unit_price",
+   "original_value": "50500",
+   "corrupted_value": "-50500",
+   "row_number": 7881,
+   "issue_id": "Q0411"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I037741",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 37741,
+   "issue_id": "Q0412"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I008777",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 8777,
+   "issue_id": "Q0413"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I020309",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 20309,
+   "issue_id": "Q0414"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I011751",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 11751,
+   "issue_id": "Q0415"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I038985",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 38985,
+   "issue_id": "Q0416"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I033982",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 33982,
+   "issue_id": "Q0417"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I038936",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 38936,
+   "issue_id": "Q0418"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I027028",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 27028,
+   "issue_id": "Q0419"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I008811",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 8811,
+   "issue_id": "Q0420"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I009059",
+   "column": "quantity",
+   "original_value": "3",
+   "corrupted_value": "999",
+   "row_number": 9059,
+   "issue_id": "Q0421"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I034698",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 34698,
+   "issue_id": "Q0422"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I023876",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 23876,
+   "issue_id": "Q0423"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I000161",
+   "column": "quantity",
+   "original_value": "2",
+   "corrupted_value": "-1",
+   "row_number": 161,
+   "issue_id": "Q0424"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I037865",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 37865,
+   "issue_id": "Q0425"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I002039",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 2039,
+   "issue_id": "Q0426"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I020452",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 20452,
+   "issue_id": "Q0427"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I001505",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 1505,
+   "issue_id": "Q0428"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I013693",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 13693,
+   "issue_id": "Q0429"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I029926",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 29926,
+   "issue_id": "Q0430"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I039584",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 39584,
+   "issue_id": "Q0431"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I031984",
+   "column": "quantity",
+   "original_value": "3",
+   "corrupted_value": "999",
+   "row_number": 31984,
+   "issue_id": "Q0432"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I012798",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 12798,
+   "issue_id": "Q0433"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I038413",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 38413,
+   "issue_id": "Q0434"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I006073",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 6073,
+   "issue_id": "Q0435"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I021084",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 21084,
+   "issue_id": "Q0436"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I022751",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 22751,
+   "issue_id": "Q0437"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I038638",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 38638,
+   "issue_id": "Q0438"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I007686",
+   "column": "quantity",
+   "original_value": "2",
+   "corrupted_value": "0",
+   "row_number": 7686,
+   "issue_id": "Q0439"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I000515",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 515,
+   "issue_id": "Q0440"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I026293",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 26293,
+   "issue_id": "Q0441"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I036053",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 36053,
+   "issue_id": "Q0442"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I005441",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 5441,
+   "issue_id": "Q0443"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I037202",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 37202,
+   "issue_id": "Q0444"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I037172",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 37172,
+   "issue_id": "Q0445"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I013044",
+   "column": "quantity",
+   "original_value": "3",
+   "corrupted_value": "999",
+   "row_number": 13044,
+   "issue_id": "Q0446"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I034078",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 34078,
+   "issue_id": "Q0447"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I004581",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 4581,
+   "issue_id": "Q0448"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I034425",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 34425,
+   "issue_id": "Q0449"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I027303",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 27303,
+   "issue_id": "Q0450"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I008265",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 8265,
+   "issue_id": "Q0451"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I027774",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 27774,
+   "issue_id": "Q0452"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I038765",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 38765,
+   "issue_id": "Q0453"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I000468",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 468,
+   "issue_id": "Q0454"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I018125",
+   "column": "quantity",
+   "original_value": "2",
+   "corrupted_value": "-1",
+   "row_number": 18125,
+   "issue_id": "Q0455"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I027822",
+   "column": "quantity",
+   "original_value": "3",
+   "corrupted_value": "-1",
+   "row_number": 27822,
+   "issue_id": "Q0456"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I038180",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 38180,
+   "issue_id": "Q0457"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I037195",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 37195,
+   "issue_id": "Q0458"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I013965",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 13965,
+   "issue_id": "Q0459"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I024521",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 24521,
+   "issue_id": "Q0460"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I011218",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 11218,
+   "issue_id": "Q0461"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I008136",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 8136,
+   "issue_id": "Q0462"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I016257",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 16257,
+   "issue_id": "Q0463"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I007326",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 7326,
+   "issue_id": "Q0464"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I016417",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 16417,
+   "issue_id": "Q0465"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I011088",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 11088,
+   "issue_id": "Q0466"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I002850",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 2850,
+   "issue_id": "Q0467"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I036152",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 36152,
+   "issue_id": "Q0468"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I003061",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 3061,
+   "issue_id": "Q0469"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I024534",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 24534,
+   "issue_id": "Q0470"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I015740",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 15740,
+   "issue_id": "Q0471"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I026835",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 26835,
+   "issue_id": "Q0472"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I031021",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 31021,
+   "issue_id": "Q0473"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I005019",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 5019,
+   "issue_id": "Q0474"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I031894",
+   "column": "quantity",
+   "original_value": "2",
+   "corrupted_value": "0",
+   "row_number": 31894,
+   "issue_id": "Q0475"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I020318",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 20318,
+   "issue_id": "Q0476"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I035411",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 35411,
+   "issue_id": "Q0477"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I014395",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 14395,
+   "issue_id": "Q0478"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I026032",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 26032,
+   "issue_id": "Q0479"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I004921",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 4921,
+   "issue_id": "Q0480"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I008155",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 8155,
+   "issue_id": "Q0481"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I009550",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 9550,
+   "issue_id": "Q0482"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I037739",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "999",
+   "row_number": 37739,
+   "issue_id": "Q0483"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I013849",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 13849,
+   "issue_id": "Q0484"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I033122",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "-1",
+   "row_number": 33122,
+   "issue_id": "Q0485"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I006504",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 6504,
+   "issue_id": "Q0486"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I021547",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 21547,
+   "issue_id": "Q0487"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I037549",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 37549,
+   "issue_id": "Q0488"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I011024",
+   "column": "quantity",
+   "original_value": "1",
+   "corrupted_value": "0",
+   "row_number": 11024,
+   "issue_id": "Q0489"
+  },
+  {
+   "issue_type": "invalid_quantity",
+   "table": "order_items",
+   "record_id": "I022233",
+   "column": "quantity",
+   "original_value": "2",
+   "corrupted_value": "999",
+   "row_number": 22233,
+   "issue_id": "Q0490"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O020357",
+   "column": "order_date",
+   "original_value": "2026-08-16",
+   "corrupted_value": "20260816",
+   "row_number": 20420,
+   "issue_id": "Q0491"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O012644",
+   "column": "order_date",
+   "original_value": "2025-12-24",
+   "corrupted_value": "2025.12.24",
+   "row_number": 12678,
+   "issue_id": "Q0492"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O003935",
+   "column": "order_date",
+   "original_value": "2025-04-04",
+   "corrupted_value": "2025.04.04",
+   "row_number": 3944,
+   "issue_id": "Q0493"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O013480",
+   "column": "order_date",
+   "original_value": "2026-01-20",
+   "corrupted_value": "0000-00-00",
+   "row_number": 13517,
+   "issue_id": "Q0494"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O001593",
+   "column": "order_date",
+   "original_value": "2025-01-20",
+   "corrupted_value": "20250120",
+   "row_number": 1596,
+   "issue_id": "Q0495"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O013314",
+   "column": "order_date",
+   "original_value": "2026-01-15",
+   "corrupted_value": "0000-00-00",
+   "row_number": 13351,
+   "issue_id": "Q0496"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O021020",
+   "column": "order_date",
+   "original_value": "2026-09-04",
+   "corrupted_value": "2026/9/4",
+   "row_number": 21084,
+   "issue_id": "Q0497"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O016542",
+   "column": "order_date",
+   "original_value": "2026-04-26",
+   "corrupted_value": "2026.04.26",
+   "row_number": 16592,
+   "issue_id": "Q0498"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O000386",
+   "column": "order_date",
+   "original_value": "2024-12-14",
+   "corrupted_value": "2024.12.14",
+   "row_number": 387,
+   "issue_id": "Q0499"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O017514",
+   "column": "order_date",
+   "original_value": "2026-05-25",
+   "corrupted_value": "20260525",
+   "row_number": 17565,
+   "issue_id": "Q0500"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O017752",
+   "column": "order_date",
+   "original_value": "2026-06-01",
+   "corrupted_value": "2026.06.01",
+   "row_number": 17803,
+   "issue_id": "Q0501"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O018720",
+   "column": "order_date",
+   "original_value": "2026-06-26",
+   "corrupted_value": "2026/6/26",
+   "row_number": 18774,
+   "issue_id": "Q0502"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O008473",
+   "column": "order_date",
+   "original_value": "2025-08-25",
+   "corrupted_value": "20250825",
+   "row_number": 8496,
+   "issue_id": "Q0503"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O004191",
+   "column": "order_date",
+   "original_value": "2025-04-12",
+   "corrupted_value": "0000-00-00",
+   "row_number": 4200,
+   "issue_id": "Q0504"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O021332",
+   "column": "order_date",
+   "original_value": "2026-09-13",
+   "corrupted_value": "0000-00-00",
+   "row_number": 21398,
+   "issue_id": "Q0505"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O012742",
+   "column": "order_date",
+   "original_value": "2025-12-27",
+   "corrupted_value": "2025/12/27",
+   "row_number": 12776,
+   "issue_id": "Q0506"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O019017",
+   "column": "order_date",
+   "original_value": "2026-07-04",
+   "corrupted_value": "2026/7/4",
+   "row_number": 19072,
+   "issue_id": "Q0507"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O012693",
+   "column": "order_date",
+   "original_value": "2025-12-26",
+   "corrupted_value": "2025.12.26",
+   "row_number": 12727,
+   "issue_id": "Q0508"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O014628",
+   "column": "order_date",
+   "original_value": "2026-02-25",
+   "corrupted_value": "2026/2/25",
+   "row_number": 14670,
+   "issue_id": "Q0509"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O012903",
+   "column": "order_date",
+   "original_value": "2026-01-01",
+   "corrupted_value": "0000-00-00",
+   "row_number": 12937,
+   "issue_id": "Q0510"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O003186",
+   "column": "order_date",
+   "original_value": "2025-03-11",
+   "corrupted_value": "20250311",
+   "row_number": 3193,
+   "issue_id": "Q0511"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O002214",
+   "column": "order_date",
+   "original_value": "2025-02-10",
+   "corrupted_value": "20250210",
+   "row_number": 2219,
+   "issue_id": "Q0512"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O015855",
+   "column": "order_date",
+   "original_value": "2026-04-06",
+   "corrupted_value": "20260406",
+   "row_number": 15900,
+   "issue_id": "Q0513"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O004918",
+   "column": "order_date",
+   "original_value": "2025-05-04",
+   "corrupted_value": "2025.05.04",
+   "row_number": 4928,
+   "issue_id": "Q0514"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O000965",
+   "column": "order_date",
+   "original_value": "2024-12-31",
+   "corrupted_value": "2024/12/31",
+   "row_number": 966,
+   "issue_id": "Q0515"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O016030",
+   "column": "order_date",
+   "original_value": "2026-04-11",
+   "corrupted_value": "0000-00-00",
+   "row_number": 16076,
+   "issue_id": "Q0516"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O010236",
+   "column": "order_date",
+   "original_value": "2025-10-20",
+   "corrupted_value": "20251020",
+   "row_number": 10263,
+   "issue_id": "Q0517"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O010409",
+   "column": "order_date",
+   "original_value": "2025-10-26",
+   "corrupted_value": "2025/10/26",
+   "row_number": 10436,
+   "issue_id": "Q0518"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O009016",
+   "column": "order_date",
+   "original_value": "2025-09-11",
+   "corrupted_value": "2025/9/11",
+   "row_number": 9039,
+   "issue_id": "Q0519"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O023028",
+   "column": "order_date",
+   "original_value": "2026-11-02",
+   "corrupted_value": "2026/11/2",
+   "row_number": 23099,
+   "issue_id": "Q0520"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O008940",
+   "column": "order_date",
+   "original_value": "2025-09-08",
+   "corrupted_value": "20250908",
+   "row_number": 8963,
+   "issue_id": "Q0521"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O003064",
+   "column": "order_date",
+   "original_value": "2025-03-08",
+   "corrupted_value": "0000-00-00",
+   "row_number": 3071,
+   "issue_id": "Q0522"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O023250",
+   "column": "order_date",
+   "original_value": "2026-11-08",
+   "corrupted_value": "2026.11.08",
+   "row_number": 23321,
+   "issue_id": "Q0523"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O007735",
+   "column": "order_date",
+   "original_value": "2025-08-04",
+   "corrupted_value": "20250804",
+   "row_number": 7756,
+   "issue_id": "Q0524"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O023277",
+   "column": "order_date",
+   "original_value": "2026-11-09",
+   "corrupted_value": "0000-00-00",
+   "row_number": 23348,
+   "issue_id": "Q0525"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O004866",
+   "column": "order_date",
+   "original_value": "2025-05-02",
+   "corrupted_value": "0000-00-00",
+   "row_number": 4876,
+   "issue_id": "Q0526"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O019639",
+   "column": "order_date",
+   "original_value": "2026-07-25",
+   "corrupted_value": "2026/7/25",
+   "row_number": 19697,
+   "issue_id": "Q0527"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O023809",
+   "column": "order_date",
+   "original_value": "2026-11-25",
+   "corrupted_value": "20261125",
+   "row_number": 23881,
+   "issue_id": "Q0528"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O022907",
+   "column": "order_date",
+   "original_value": "2026-10-29",
+   "corrupted_value": "20261029",
+   "row_number": 22978,
+   "issue_id": "Q0529"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O021334",
+   "column": "order_date",
+   "original_value": "2026-09-13",
+   "corrupted_value": "2026/9/13",
+   "row_number": 21400,
+   "issue_id": "Q0530"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O016903",
+   "column": "order_date",
+   "original_value": "2026-05-07",
+   "corrupted_value": "2026.05.07",
+   "row_number": 16953,
+   "issue_id": "Q0531"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O006260",
+   "column": "order_date",
+   "original_value": "2025-06-16",
+   "corrupted_value": "2025/6/16",
+   "row_number": 6274,
+   "issue_id": "Q0532"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O019022",
+   "column": "order_date",
+   "original_value": "2026-07-05",
+   "corrupted_value": "20260705",
+   "row_number": 19077,
+   "issue_id": "Q0533"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O010006",
+   "column": "order_date",
+   "original_value": "2025-10-13",
+   "corrupted_value": "2025.10.13",
+   "row_number": 10033,
+   "issue_id": "Q0534"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O004999",
+   "column": "order_date",
+   "original_value": "2025-05-06",
+   "corrupted_value": "2025.05.06",
+   "row_number": 5009,
+   "issue_id": "Q0535"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O014423",
+   "column": "order_date",
+   "original_value": "2026-02-18",
+   "corrupted_value": "20260218",
+   "row_number": 14464,
+   "issue_id": "Q0536"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O019752",
+   "column": "order_date",
+   "original_value": "2026-07-28",
+   "corrupted_value": "2026/7/28",
+   "row_number": 19810,
+   "issue_id": "Q0537"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O016729",
+   "column": "order_date",
+   "original_value": "2026-05-01",
+   "corrupted_value": "2026.05.01",
+   "row_number": 16779,
+   "issue_id": "Q0538"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O016072",
+   "column": "order_date",
+   "original_value": "2026-04-12",
+   "corrupted_value": "0000-00-00",
+   "row_number": 16118,
+   "issue_id": "Q0539"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O012611",
+   "column": "order_date",
+   "original_value": "2025-12-23",
+   "corrupted_value": "20251223",
+   "row_number": 12645,
+   "issue_id": "Q0540"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O006569",
+   "column": "order_date",
+   "original_value": "2025-06-26",
+   "corrupted_value": "2025.06.26",
+   "row_number": 6583,
+   "issue_id": "Q0541"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O006266",
+   "column": "order_date",
+   "original_value": "2025-06-16",
+   "corrupted_value": "20250616",
+   "row_number": 6280,
+   "issue_id": "Q0542"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O002494",
+   "column": "order_date",
+   "original_value": "2025-02-18",
+   "corrupted_value": "20250218",
+   "row_number": 2500,
+   "issue_id": "Q0543"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O014691",
+   "column": "order_date",
+   "original_value": "2026-02-27",
+   "corrupted_value": "2026.02.27",
+   "row_number": 14733,
+   "issue_id": "Q0544"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O006465",
+   "column": "order_date",
+   "original_value": "2025-06-22",
+   "corrupted_value": "0000-00-00",
+   "row_number": 6479,
+   "issue_id": "Q0545"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O010061",
+   "column": "order_date",
+   "original_value": "2025-10-14",
+   "corrupted_value": "0000-00-00",
+   "row_number": 10088,
+   "issue_id": "Q0546"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O000889",
+   "column": "order_date",
+   "original_value": "2024-12-29",
+   "corrupted_value": "0000-00-00",
+   "row_number": 890,
+   "issue_id": "Q0547"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O020764",
+   "column": "order_date",
+   "original_value": "2026-08-28",
+   "corrupted_value": "2026.08.28",
+   "row_number": 20828,
+   "issue_id": "Q0548"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O017249",
+   "column": "order_date",
+   "original_value": "2026-05-18",
+   "corrupted_value": "2026/5/18",
+   "row_number": 17299,
+   "issue_id": "Q0549"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O018254",
+   "column": "order_date",
+   "original_value": "2026-06-16",
+   "corrupted_value": "20260616",
+   "row_number": 18307,
+   "issue_id": "Q0550"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O020904",
+   "column": "order_date",
+   "original_value": "2026-09-01",
+   "corrupted_value": "20260901",
+   "row_number": 20968,
+   "issue_id": "Q0551"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O014976",
+   "column": "order_date",
+   "original_value": "2026-03-08",
+   "corrupted_value": "0000-00-00",
+   "row_number": 15018,
+   "issue_id": "Q0552"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O022766",
+   "column": "order_date",
+   "original_value": "2026-10-25",
+   "corrupted_value": "2026/10/25",
+   "row_number": 22836,
+   "issue_id": "Q0553"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O005554",
+   "column": "order_date",
+   "original_value": "2025-05-24",
+   "corrupted_value": "2025/5/24",
+   "row_number": 5565,
+   "issue_id": "Q0554"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O004375",
+   "column": "order_date",
+   "original_value": "2025-04-17",
+   "corrupted_value": "2025/4/17",
+   "row_number": 4384,
+   "issue_id": "Q0555"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O013520",
+   "column": "order_date",
+   "original_value": "2026-01-21",
+   "corrupted_value": "20260121",
+   "row_number": 13557,
+   "issue_id": "Q0556"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O011265",
+   "column": "order_date",
+   "original_value": "2025-11-19",
+   "corrupted_value": "2025.11.19",
+   "row_number": 11294,
+   "issue_id": "Q0557"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O005948",
+   "column": "order_date",
+   "original_value": "2025-06-06",
+   "corrupted_value": "2025.06.06",
+   "row_number": 5962,
+   "issue_id": "Q0558"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O001059",
+   "column": "order_date",
+   "original_value": "2025-01-03",
+   "corrupted_value": "0000-00-00",
+   "row_number": 1060,
+   "issue_id": "Q0559"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O017739",
+   "column": "order_date",
+   "original_value": "2026-06-01",
+   "corrupted_value": "0000-00-00",
+   "row_number": 17790,
+   "issue_id": "Q0560"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O021152",
+   "column": "order_date",
+   "original_value": "2026-09-08",
+   "corrupted_value": "2026.09.08",
+   "row_number": 21217,
+   "issue_id": "Q0561"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "orders",
+   "record_id": "O005101",
+   "column": "order_date",
+   "original_value": "2025-05-09",
+   "corrupted_value": "20250509",
+   "row_number": 5111,
+   "issue_id": "Q0562"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R04393",
+   "column": "review_date",
+   "original_value": "2026-01-16",
+   "corrupted_value": "0000-00-00",
+   "row_number": 4410,
+   "issue_id": "Q0563"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R07545",
+   "column": "review_date",
+   "original_value": "2026-10-21",
+   "corrupted_value": "0000-00-00",
+   "row_number": 7583,
+   "issue_id": "Q0564"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R00656",
+   "column": "review_date",
+   "original_value": "2025-02-11",
+   "corrupted_value": "2025/2/11",
+   "row_number": 659,
+   "issue_id": "Q0565"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R00552",
+   "column": "review_date",
+   "original_value": "2025-01-30",
+   "corrupted_value": "2025/1/30",
+   "row_number": 554,
+   "issue_id": "Q0566"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R02502",
+   "column": "review_date",
+   "original_value": "2025-08-01",
+   "corrupted_value": "2025/8/1",
+   "row_number": 2513,
+   "issue_id": "Q0567"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R02323",
+   "column": "review_date",
+   "original_value": "2025-07-15",
+   "corrupted_value": "0000-00-00",
+   "row_number": 2333,
+   "issue_id": "Q0568"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R01499",
+   "column": "review_date",
+   "original_value": "2025-04-30",
+   "corrupted_value": "2025/4/30",
+   "row_number": 1506,
+   "issue_id": "Q0569"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R05677",
+   "column": "review_date",
+   "original_value": "2026-05-11",
+   "corrupted_value": "2026/5/11",
+   "row_number": 5703,
+   "issue_id": "Q0570"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R03527",
+   "column": "review_date",
+   "original_value": "2025-11-05",
+   "corrupted_value": "2025.11.05",
+   "row_number": 3542,
+   "issue_id": "Q0571"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R04168",
+   "column": "review_date",
+   "original_value": "2025-12-28",
+   "corrupted_value": "20251228",
+   "row_number": 4184,
+   "issue_id": "Q0572"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R03445",
+   "column": "review_date",
+   "original_value": "2025-10-29",
+   "corrupted_value": "2025/10/29",
+   "row_number": 3459,
+   "issue_id": "Q0573"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R03142",
+   "column": "review_date",
+   "original_value": "2025-09-30",
+   "corrupted_value": "2025/9/30",
+   "row_number": 3156,
+   "issue_id": "Q0574"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R03092",
+   "column": "review_date",
+   "original_value": "2025-09-26",
+   "corrupted_value": "2025/9/26",
+   "row_number": 3106,
+   "issue_id": "Q0575"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R02559",
+   "column": "review_date",
+   "original_value": "2025-08-05",
+   "corrupted_value": "20250805",
+   "row_number": 2570,
+   "issue_id": "Q0576"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R04408",
+   "column": "review_date",
+   "original_value": "2026-01-18",
+   "corrupted_value": "20260118",
+   "row_number": 4425,
+   "issue_id": "Q0577"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R01081",
+   "column": "review_date",
+   "original_value": "2025-03-21",
+   "corrupted_value": "0000-00-00",
+   "row_number": 1087,
+   "issue_id": "Q0578"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R00185",
+   "column": "review_date",
+   "original_value": "2024-12-27",
+   "corrupted_value": "0000-00-00",
+   "row_number": 186,
+   "issue_id": "Q0579"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R02775",
+   "column": "review_date",
+   "original_value": "2025-08-28",
+   "corrupted_value": "2025/8/28",
+   "row_number": 2787,
+   "issue_id": "Q0580"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R06457",
+   "column": "review_date",
+   "original_value": "2026-07-14",
+   "corrupted_value": "0000-00-00",
+   "row_number": 6488,
+   "issue_id": "Q0581"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R01071",
+   "column": "review_date",
+   "original_value": "2025-03-20",
+   "corrupted_value": "2025/3/20",
+   "row_number": 1077,
+   "issue_id": "Q0582"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R07331",
+   "column": "review_date",
+   "original_value": "2026-10-01",
+   "corrupted_value": "20261001",
+   "row_number": 7367,
+   "issue_id": "Q0583"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R05246",
+   "column": "review_date",
+   "original_value": "2026-04-04",
+   "corrupted_value": "2026/4/4",
+   "row_number": 5269,
+   "issue_id": "Q0584"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R06466",
+   "column": "review_date",
+   "original_value": "2026-07-15",
+   "corrupted_value": "2026.07.15",
+   "row_number": 6497,
+   "issue_id": "Q0585"
+  },
+  {
+   "issue_type": "bad_date_format",
+   "table": "reviews",
+   "record_id": "R08000",
+   "column": "review_date",
+   "original_value": "2026-11-30",
+   "corrupted_value": "2026/11/30",
+   "row_number": 8040,
+   "issue_id": "Q0586"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I011754",
+   "column": "product_id",
+   "original_value": "P0070",
+   "corrupted_value": "P9999",
+   "row_number": 11754,
+   "issue_id": "Q0587"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I017111",
+   "column": "product_id",
+   "original_value": "P0041",
+   "corrupted_value": "P9999",
+   "row_number": 17111,
+   "issue_id": "Q0588"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I024788",
+   "column": "product_id",
+   "original_value": "P0066",
+   "corrupted_value": "P9999",
+   "row_number": 24788,
+   "issue_id": "Q0589"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I011645",
+   "column": "product_id",
+   "original_value": "P0028",
+   "corrupted_value": "P9999",
+   "row_number": 11645,
+   "issue_id": "Q0590"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I035729",
+   "column": "product_id",
+   "original_value": "P0057",
+   "corrupted_value": "P9999",
+   "row_number": 35729,
+   "issue_id": "Q0591"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I027286",
+   "column": "product_id",
+   "original_value": "P0070",
+   "corrupted_value": "P9999",
+   "row_number": 27286,
+   "issue_id": "Q0592"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I024844",
+   "column": "product_id",
+   "original_value": "P0026",
+   "corrupted_value": "P9999",
+   "row_number": 24844,
+   "issue_id": "Q0593"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I030103",
+   "column": "product_id",
+   "original_value": "P0076",
+   "corrupted_value": "P9999",
+   "row_number": 30103,
+   "issue_id": "Q0594"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I039562",
+   "column": "product_id",
+   "original_value": "P0028",
+   "corrupted_value": "P9999",
+   "row_number": 39562,
+   "issue_id": "Q0595"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I014076",
+   "column": "product_id",
+   "original_value": "P0045",
+   "corrupted_value": "P9999",
+   "row_number": 14076,
+   "issue_id": "Q0596"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I008217",
+   "column": "product_id",
+   "original_value": "P0087",
+   "corrupted_value": "P9999",
+   "row_number": 8217,
+   "issue_id": "Q0597"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I007468",
+   "column": "product_id",
+   "original_value": "P0011",
+   "corrupted_value": "P9999",
+   "row_number": 7468,
+   "issue_id": "Q0598"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I005036",
+   "column": "product_id",
+   "original_value": "P0061",
+   "corrupted_value": "P9999",
+   "row_number": 5036,
+   "issue_id": "Q0599"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I003049",
+   "column": "product_id",
+   "original_value": "P0022",
+   "corrupted_value": "P9999",
+   "row_number": 3049,
+   "issue_id": "Q0600"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I001728",
+   "column": "product_id",
+   "original_value": "P0003",
+   "corrupted_value": "P9999",
+   "row_number": 1728,
+   "issue_id": "Q0601"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I028073",
+   "column": "product_id",
+   "original_value": "P0083",
+   "corrupted_value": "P9999",
+   "row_number": 28073,
+   "issue_id": "Q0602"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I023139",
+   "column": "product_id",
+   "original_value": "P0067",
+   "corrupted_value": "P9999",
+   "row_number": 23139,
+   "issue_id": "Q0603"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I006688",
+   "column": "product_id",
+   "original_value": "P0097",
+   "corrupted_value": "P9999",
+   "row_number": 6688,
+   "issue_id": "Q0604"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I034597",
+   "column": "product_id",
+   "original_value": "P0094",
+   "corrupted_value": "P9999",
+   "row_number": 34597,
+   "issue_id": "Q0605"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I037109",
+   "column": "product_id",
+   "original_value": "P0060",
+   "corrupted_value": "P9999",
+   "row_number": 37109,
+   "issue_id": "Q0606"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I032100",
+   "column": "product_id",
+   "original_value": "P0079",
+   "corrupted_value": "P9999",
+   "row_number": 32100,
+   "issue_id": "Q0607"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I019312",
+   "column": "product_id",
+   "original_value": "P0036",
+   "corrupted_value": "P9999",
+   "row_number": 19312,
+   "issue_id": "Q0608"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I033507",
+   "column": "product_id",
+   "original_value": "P0053",
+   "corrupted_value": "P9999",
+   "row_number": 33507,
+   "issue_id": "Q0609"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I008770",
+   "column": "product_id",
+   "original_value": "P0034",
+   "corrupted_value": "P9999",
+   "row_number": 8770,
+   "issue_id": "Q0610"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I012281",
+   "column": "product_id",
+   "original_value": "P0011",
+   "corrupted_value": "P9999",
+   "row_number": 12281,
+   "issue_id": "Q0611"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I010727",
+   "column": "product_id",
+   "original_value": "P0063",
+   "corrupted_value": "P9999",
+   "row_number": 10727,
+   "issue_id": "Q0612"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I025662",
+   "column": "product_id",
+   "original_value": "P0083",
+   "corrupted_value": "P9999",
+   "row_number": 25662,
+   "issue_id": "Q0613"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I038833",
+   "column": "product_id",
+   "original_value": "P0040",
+   "corrupted_value": "P9999",
+   "row_number": 38833,
+   "issue_id": "Q0614"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I012942",
+   "column": "product_id",
+   "original_value": "P0075",
+   "corrupted_value": "P9999",
+   "row_number": 12942,
+   "issue_id": "Q0615"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I030491",
+   "column": "product_id",
+   "original_value": "P0048",
+   "corrupted_value": "P9999",
+   "row_number": 30491,
+   "issue_id": "Q0616"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I013961",
+   "column": "product_id",
+   "original_value": "P0066",
+   "corrupted_value": "P9999",
+   "row_number": 13961,
+   "issue_id": "Q0617"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I016713",
+   "column": "product_id",
+   "original_value": "P0013",
+   "corrupted_value": "P9999",
+   "row_number": 16713,
+   "issue_id": "Q0618"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I002089",
+   "column": "product_id",
+   "original_value": "P0005",
+   "corrupted_value": "P9999",
+   "row_number": 2089,
+   "issue_id": "Q0619"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I003771",
+   "column": "product_id",
+   "original_value": "P0094",
+   "corrupted_value": "P9999",
+   "row_number": 3771,
+   "issue_id": "Q0620"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I014140",
+   "column": "product_id",
+   "original_value": "P0050",
+   "corrupted_value": "P9999",
+   "row_number": 14140,
+   "issue_id": "Q0621"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I004736",
+   "column": "product_id",
+   "original_value": "P0033",
+   "corrupted_value": "P9999",
+   "row_number": 4736,
+   "issue_id": "Q0622"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I035322",
+   "column": "product_id",
+   "original_value": "P0006",
+   "corrupted_value": "P9999",
+   "row_number": 35322,
+   "issue_id": "Q0623"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I036964",
+   "column": "product_id",
+   "original_value": "P0049",
+   "corrupted_value": "P9999",
+   "row_number": 36964,
+   "issue_id": "Q0624"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I021260",
+   "column": "product_id",
+   "original_value": "P0055",
+   "corrupted_value": "P9999",
+   "row_number": 21260,
+   "issue_id": "Q0625"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "order_items",
+   "record_id": "I005399",
+   "column": "product_id",
+   "original_value": "P0083",
+   "corrupted_value": "P9999",
+   "row_number": 5399,
+   "issue_id": "Q0626"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R02101",
+   "column": "order_id",
+   "original_value": "O006392",
+   "corrupted_value": "O999999",
+   "row_number": 2110,
+   "issue_id": "Q0627"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R07640",
+   "column": "order_id",
+   "original_value": "O022782",
+   "corrupted_value": "O999999",
+   "row_number": 7679,
+   "issue_id": "Q0628"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R01782",
+   "column": "order_id",
+   "original_value": "O005398",
+   "corrupted_value": "O999999",
+   "row_number": 1789,
+   "issue_id": "Q0629"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R07775",
+   "column": "order_id",
+   "original_value": "O023083",
+   "corrupted_value": "O999999",
+   "row_number": 7815,
+   "issue_id": "Q0630"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R00051",
+   "column": "order_id",
+   "original_value": "O000265",
+   "corrupted_value": "O999999",
+   "row_number": 51,
+   "issue_id": "Q0631"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R07463",
+   "column": "order_id",
+   "original_value": "O022113",
+   "corrupted_value": "O999999",
+   "row_number": 7500,
+   "issue_id": "Q0632"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R02015",
+   "column": "order_id",
+   "original_value": "O006029",
+   "corrupted_value": "O999999",
+   "row_number": 2024,
+   "issue_id": "Q0633"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R04344",
+   "column": "order_id",
+   "original_value": "O013051",
+   "corrupted_value": "O999999",
+   "row_number": 4361,
+   "issue_id": "Q0634"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R04208",
+   "column": "order_id",
+   "original_value": "O012748",
+   "corrupted_value": "O999999",
+   "row_number": 4225,
+   "issue_id": "Q0635"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R06028",
+   "column": "order_id",
+   "original_value": "O017982",
+   "corrupted_value": "O999999",
+   "row_number": 6055,
+   "issue_id": "Q0636"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R07992",
+   "column": "order_id",
+   "original_value": "O023731",
+   "corrupted_value": "O999999",
+   "row_number": 8032,
+   "issue_id": "Q0637"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R06047",
+   "column": "order_id",
+   "original_value": "O018065",
+   "corrupted_value": "O999999",
+   "row_number": 6074,
+   "issue_id": "Q0638"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R03253",
+   "column": "order_id",
+   "original_value": "O009841",
+   "corrupted_value": "O999999",
+   "row_number": 3267,
+   "issue_id": "Q0639"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R02738",
+   "column": "order_id",
+   "original_value": "O008134",
+   "corrupted_value": "O999999",
+   "row_number": 2750,
+   "issue_id": "Q0640"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R00215",
+   "column": "order_id",
+   "original_value": "O000796",
+   "corrupted_value": "O999999",
+   "row_number": 216,
+   "issue_id": "Q0641"
+  },
+  {
+   "issue_type": "broken_reference",
+   "table": "reviews",
+   "record_id": "R06261",
+   "column": "order_id",
+   "original_value": "O018706",
+   "corrupted_value": "O999999",
+   "row_number": 6289,
+   "issue_id": "Q0642"
+  }
+ ]
+}

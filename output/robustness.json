@@ -1,0 +1,370 @@
+[
+ {
+  "seed": 2001,
+  "planted": true,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.87,
+   "sentiment_accuracy": 0.912,
+   "star_only_f1": 0.761,
+   "topic_f1": 0.724,
+   "topic_f1_negative": 0.902,
+   "reviews": 7953
+  },
+  "found": 15,
+  "total": 15,
+  "missed": [],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 10,
+  "cause_total": 10,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2001,
+  "planted": false,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.871,
+   "sentiment_accuracy": 0.915,
+   "star_only_f1": 0.756,
+   "topic_f1": 0.741,
+   "topic_f1_negative": 0.915,
+   "reviews": 7950
+  }
+ },
+ {
+  "seed": 2002,
+  "planted": true,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.874,
+   "sentiment_accuracy": 0.912,
+   "star_only_f1": 0.763,
+   "topic_f1": 0.744,
+   "topic_f1_negative": 0.907,
+   "reviews": 7954
+  },
+  "found": 14,
+  "total": 15,
+  "missed": [
+   "S06"
+  ],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 9,
+  "cause_total": 9,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2002,
+  "planted": false,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.865,
+   "sentiment_accuracy": 0.912,
+   "star_only_f1": 0.76,
+   "topic_f1": 0.742,
+   "topic_f1_negative": 0.908,
+   "reviews": 7958
+  }
+ },
+ {
+  "seed": 2003,
+  "planted": true,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.875,
+   "sentiment_accuracy": 0.917,
+   "star_only_f1": 0.758,
+   "topic_f1": 0.726,
+   "topic_f1_negative": 0.902,
+   "reviews": 7956
+  },
+  "found": 15,
+  "total": 15,
+  "missed": [],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 10,
+  "cause_total": 10,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2003,
+  "planted": false,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.862,
+   "sentiment_accuracy": 0.912,
+   "star_only_f1": 0.764,
+   "topic_f1": 0.724,
+   "topic_f1_negative": 0.896,
+   "reviews": 7959
+  }
+ },
+ {
+  "seed": 2004,
+  "planted": true,
+  "false_alarms": [
+   "3in1 무선 충전 스탠드에 가격 불만이 계속됩니다"
+  ],
+  "reviews": {
+   "sentiment_f1": 0.877,
+   "sentiment_accuracy": 0.917,
+   "star_only_f1": 0.764,
+   "topic_f1": 0.738,
+   "topic_f1_negative": 0.915,
+   "reviews": 7952
+  },
+  "found": 15,
+  "total": 15,
+  "missed": [],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 10,
+  "cause_total": 10,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2004,
+  "planted": false,
+  "false_alarms": [
+   "데스크 매트에 배송 불만이 몰렸습니다"
+  ],
+  "reviews": {
+   "sentiment_f1": 0.871,
+   "sentiment_accuracy": 0.915,
+   "star_only_f1": 0.763,
+   "topic_f1": 0.733,
+   "topic_f1_negative": 0.91,
+   "reviews": 7950
+  }
+ },
+ {
+  "seed": 2005,
+  "planted": true,
+  "false_alarms": [
+   "쿠션 파운데이션에 상품 품질 불만이 몰렸습니다"
+  ],
+  "reviews": {
+   "sentiment_f1": 0.877,
+   "sentiment_accuracy": 0.918,
+   "star_only_f1": 0.753,
+   "topic_f1": 0.733,
+   "topic_f1_negative": 0.906,
+   "reviews": 7952
+  },
+  "found": 15,
+  "total": 15,
+  "missed": [],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 10,
+  "cause_total": 10,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2005,
+  "planted": false,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.878,
+   "sentiment_accuracy": 0.92,
+   "star_only_f1": 0.761,
+   "topic_f1": 0.728,
+   "topic_f1_negative": 0.907,
+   "reviews": 7953
+  }
+ },
+ {
+  "seed": 2006,
+  "planted": true,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.873,
+   "sentiment_accuracy": 0.914,
+   "star_only_f1": 0.759,
+   "topic_f1": 0.748,
+   "topic_f1_negative": 0.914,
+   "reviews": 7955
+  },
+  "found": 15,
+  "total": 15,
+  "missed": [],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 10,
+  "cause_total": 10,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2006,
+  "planted": false,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.873,
+   "sentiment_accuracy": 0.914,
+   "star_only_f1": 0.758,
+   "topic_f1": 0.738,
+   "topic_f1_negative": 0.911,
+   "reviews": 7953
+  }
+ },
+ {
+  "seed": 2007,
+  "planted": true,
+  "false_alarms": [
+   "데일리 맨투맨에 상품 품질 불만이 몰렸습니다"
+  ],
+  "reviews": {
+   "sentiment_f1": 0.873,
+   "sentiment_accuracy": 0.912,
+   "star_only_f1": 0.758,
+   "topic_f1": 0.734,
+   "topic_f1_negative": 0.927,
+   "reviews": 7955
+  },
+  "found": 15,
+  "total": 15,
+  "missed": [],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 10,
+  "cause_total": 10,
+  "control_alarms": 1
+ },
+ {
+  "seed": 2007,
+  "planted": false,
+  "false_alarms": [
+   "린넨 원피스에 사이즈 및 사용성 불만이 몰렸습니다"
+  ],
+  "reviews": {
+   "sentiment_f1": 0.863,
+   "sentiment_accuracy": 0.908,
+   "star_only_f1": 0.761,
+   "topic_f1": 0.731,
+   "topic_f1_negative": 0.923,
+   "reviews": 7956
+  }
+ },
+ {
+  "seed": 2008,
+  "planted": true,
+  "false_alarms": [
+   "슬림 스트레이트 슬랙스에 상품 품질 불만이 몰렸습니다"
+  ],
+  "reviews": {
+   "sentiment_f1": 0.872,
+   "sentiment_accuracy": 0.916,
+   "star_only_f1": 0.77,
+   "topic_f1": 0.735,
+   "topic_f1_negative": 0.912,
+   "reviews": 7955
+  },
+  "found": 15,
+  "total": 15,
+  "missed": [],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 10,
+  "cause_total": 10,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2008,
+  "planted": false,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.867,
+   "sentiment_accuracy": 0.914,
+   "star_only_f1": 0.762,
+   "topic_f1": 0.734,
+   "topic_f1_negative": 0.905,
+   "reviews": 7957
+  }
+ },
+ {
+  "seed": 2009,
+  "planted": true,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.875,
+   "sentiment_accuracy": 0.914,
+   "star_only_f1": 0.764,
+   "topic_f1": 0.743,
+   "topic_f1_negative": 0.919,
+   "reviews": 7953
+  },
+  "found": 14,
+  "total": 15,
+  "missed": [
+   "S08"
+  ],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 9,
+  "cause_total": 9,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2009,
+  "planted": false,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.867,
+   "sentiment_accuracy": 0.913,
+   "star_only_f1": 0.767,
+   "topic_f1": 0.726,
+   "topic_f1_negative": 0.913,
+   "reviews": 7952
+  }
+ },
+ {
+  "seed": 2010,
+  "planted": true,
+  "false_alarms": [],
+  "reviews": {
+   "sentiment_f1": 0.889,
+   "sentiment_accuracy": 0.924,
+   "star_only_f1": 0.767,
+   "topic_f1": 0.731,
+   "topic_f1_negative": 0.901,
+   "reviews": 7955
+  },
+  "found": 15,
+  "total": 15,
+  "missed": [],
+  "size_wrong": [
+   "S11"
+  ],
+  "cause_ok": 10,
+  "cause_total": 10,
+  "control_alarms": 0
+ },
+ {
+  "seed": 2010,
+  "planted": false,
+  "false_alarms": [
+   "BLDC 스탠드 선풍기에 포장 불만이 몰렸습니다"
+  ],
+  "reviews": {
+   "sentiment_f1": 0.862,
+   "sentiment_accuracy": 0.914,
+   "star_only_f1": 0.761,
+   "topic_f1": 0.721,
+   "topic_f1_negative": 0.917,
+   "reviews": 7957
+  }
+ }
+]

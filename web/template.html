@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PULSE</title>
+<meta name="claude:search" content="온라인 쇼핑몰의 판매, 배송, 리뷰 기록에서 문제를 찾고 원인을 어디까지 아는지 구분해 보여 주는 진단 화면. 24개월 시간표에서 문제를 고르면 추이, 함께 확인한 기록, 실제 리뷰, 할 일이 나온다. 가상 쇼핑몰 데이터로 만든 커머스 분석 대시보드 시제품.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--sub:light-dark(#5a5a56,#b3b3ac);--plane:light-dark(#d8d8d4,#4a4a46);--soft:light-dark(#efefec,#262624);--mark:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}h1{font-size:clamp(30px,4.6vw,46px);line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.015em}h3{font-size:16px;font-weight:600}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}small,.s{font-size:14px;color:var(--sub)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:start;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;line-height:1;padding:6px 9px;border:1.5px solid var(--ink);white-space:nowrap}.tag.y{background:var(--mark);color:#111;border-color:#111}
+.tag.n{border-style:dashed;border-color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header.w{padding-block:20px 40px}.top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:28px}.top b{font-size:20px}
+.lead{max-width:62ch;margin-top:14px}
+.time{margin-top:32px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center;width:100%;min-height:46px;border-bottom:1px solid var(--plane)}
+button.row:hover{background:var(--soft)}button.row[aria-pressed=true]{background:var(--soft);font-weight:600}
+.row span:first-child{padding:8px 0 8px 10px;line-height:1.35}
+.track{position:relative;height:46px;background:repeating-linear-gradient(90deg,var(--plane) 0 1px,transparent 1px 12.5%)}
+.bar{position:absolute;top:12px;height:22px;min-width:8px;border:1.5px solid var(--ink);background:var(--plane)}.bar.y{background:var(--mark);border-color:#111}
+.bar.n{border-style:dashed}
+.ax{position:relative;height:28px;font-size:13px;color:var(--sub)}.ax i{position:absolute;font-style:normal;padding:4px 0 0 4px;white-space:nowrap}
+#flow{display:block;width:100%;height:84px;overflow:visible}
+.key{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:14px;align-items:center}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row span:first-child{padding:10px 8px 0}.track{height:32px}.bar{top:6px;height:18px}.ax i:nth-child(even){display:none}}
+</style>
+<header class="w">
+<div class="top"><b>PULSE</b><small id="shop"></small></div>
+<h1 id="head"></h1>
+<p class="lead"><strong>No guess. Just evidence.</strong><br>판매, 배송, 반품, 리뷰 기록을 맞춰 보고 함께 변한 것이 있을 때만 원인을 말합니다. 없으면 모른다고 적고, 무엇을 확인했는지 남깁니다.</p>
+<div class="time">
+<div class="row"><span>주간 주문 수<br><small id="flowmax"></small></span><svg id="flow" role="img" aria-label="24개월 주간 주문 수"></svg></div>
+<div id="rows"></div>
+<div class="row" style="border:0"><span></span><div class="ax" id="ax"></div></div>
+</div>
+<div class="key"><span class="tag y">원인 찾음</span><span class="tag n">아직 모름</span><small>줄을 누르면 아래에 자세한 내용이 나옵니다.</small></div>
+</header>
+<style>
+#detail{background:var(--soft);padding:44px 0 52px;scroll-margin-top:0}
+.dh{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:14px}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 48px;margin-top:26px}
+.ba{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:8px}.ba b{display:block;font-size:34px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums}
+#chart{display:block;width:100%;height:230px;touch-action:pan-y}#cw{position:relative}#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;white-space:nowrap;top:0;display:none}
+.why{font-size:19px;line-height:1.55;font-weight:500}
+.ck{list-style:none;margin-top:18px;border-top:1px solid var(--ink)}.ck li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:9px 0;border-bottom:1px solid var(--plane);align-items:center}
+.ck span:nth-child(2){font-variant-numeric:tabular-nums}.ck em{font-style:normal;font-size:14px;color:var(--sub);width:64px;text-align:end}.ck .c em{color:var(--ink);font-weight:700}
+.do{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin-top:32px;border-top:2px solid var(--ink);padding-top:20px}
+.q{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}.q li{background:var(--bg);padding:16px}
+@media(max-width:860px){.two,.do{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="detail" aria-live="polite"><div class="w">
+<div class="dh"><span id="dtag"></span><small id="dwhen"></small></div>
+<h2 id="dt"></h2>
+<div class="two"><div><div class="ba" id="dba"></div><h3 id="dl"></h3><div id="cw"><svg id="chart" role="img"></svg><div id="tip"></div></div></div>
+<div><p class="why" id="dwhy"></p><ul class="ck" id="dck"></ul></div></div>
+<div class="do"><div><h3>할 일</h3><p id="ddo"></p></div><div><h3>효과 확인</h3><p id="dfu"></p></div></div>
+<div id="dq" style="margin-top:32px"><h3>이런 리뷰가 있었습니다</h3><ul class="q" id="dql"></ul></div>
+</div></section>
+<style>
+#base{padding:56px 0}.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin-top:22px;border-top:2px solid var(--ink);padding-top:18px}
+.kp b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 48px;margin-top:44px}.st h3{font-size:19px;line-height:1.4;margin-bottom:6px}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px;margin-top:7px}.hb i{display:block;height:14px;background:var(--ink);border-radius:0 4px 4px 0}.hb span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.st p{margin-top:10px}
+@media(max-width:700px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="base"><div class="w"><h2>최근 1년과 그 전 1년</h2><div class="kp" id="kp"></div>
+<h2 style="margin-top:64px">늘 그런 것</h2><p class="s">특정 시기의 사건이 아니라 이 쇼핑몰의 기본 모습입니다.</p><div class="st" id="st" style="margin-top:26px"></div></div></section>
+<style>
+#proof{background:#111;color:#f3f3ef;padding:56px 0}#proof small,#proof .s{color:#b9b9b2}.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin:28px 0 36px}
+.pf b{display:block;font-size:clamp(34px,4.6vw,54px);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.lim{padding-inline-start:20px;max-width:72ch}.lim li{margin-top:8px}
+#clean{padding:44px 0 60px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px}td,th{text-align:start;padding:8px 12px 8px 0;border-bottom:1px solid var(--plane)}td:last-child,th:last-child{text-align:end;padding-right:0;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.pf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="proof"><div class="w"><h2>이 진단은 얼마나 맞을까</h2><p class="s" id="pfs" style="margin-top:8px"></p><div class="pf" id="pf"></div>
+<h3>감안할 점</h3><ul class="lim" id="lim"></ul></div></section>
+<section id="clean"><div class="w"><details><summary id="cs"></summary><table><thead><tr><th>발견한 오류</th><th>처리</th><th>건수</th></tr></thead><tbody id="ct"></tbody></table></details>
+<p class="s" style="margin-top:20px">모든 고객, 상품, 주문, 리뷰는 시험용으로 만든 가상 데이터입니다.</p></div></section>
+<script>{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=s=>{const[y,m,d]=s.split('-');return Date.UTC(y,m-1,d)/864e5},t0=T(D.start),t1=T(D.end)+1;
+const nd=s=>{const[y,m,d]=s.split('-');return`${y}년 ${+m}월 ${+d}일`},pct=(v,k=0)=>(v*100).toFixed(k)+'%';
+const wd=w=>{const d=new Date((t0+w*7)*864e5);return`${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 주`};
+const events=D.insights.filter(x=>x.group!='structure'),prob=events.filter(x=>x.group=='problem'),known=prob.filter(x=>x.cause_level=='linked').length;
+const fmt=(x,v)=>x.metric.includes('하루')?v.toFixed(0)+'건':pct(v,v<.1?1:0);
+const tag=x=>x.cause_level=='linked'?'<span class="tag y">원인 찾음</span>':'<span class="tag n">아직 모름</span>';
+$('shop').textContent=`${D.shop} (가상 쇼핑몰)`;
+$('head').textContent=`문제 ${prob.length}개를 찾았습니다. 원인을 아는 것은 ${known}개입니다.`;
+$('rows').innerHTML=events.map(x=>{const a=(T(x.start)-t0)/(t1-t0)*100,b=Math.min((T(x.end)+1-t0)/(t1-t0)*100,100);
+ return`<button class="row" data-id="${x.id}" aria-pressed="false"><span>${E(x.title)}</span><span class="track"><span class="bar ${x.cause_level=='linked'?'y':'n'}" style="inset-inline-start:${a}%;width:${b-a}%"></span></span></button>`}).join('');
+$('ax').innerHTML=[0,3,6,9,12,15,18,21].map(m=>{const d=new Date(Date.UTC(2024,11+m,1));return`<i style="left:${(d/864e5-t0)/(t1-t0)*100}%">${String(d.getUTCFullYear()).slice(2)}년 ${d.getUTCMonth()+1}월</i>`}).join('');
+$('flowmax').textContent=`가장 많은 주 ${Math.max(...D.orders)}건`;
+const flow=()=>{const s=$('flow'),w=s.clientWidth,h=s.clientHeight,m=Math.max(...D.orders);const p=D.orders.map((v,i)=>`${(i/D.orders.length*w).toFixed(1)},${(h-4-v/m*(h-14)).toFixed(1)}`);
+ s.innerHTML=`<path d="M0,${h} L${p.join(' L')} L${w*(D.orders.length-1)/D.orders.length},${h}Z" fill="var(--plane)"/><path d="M${p.join(' L')}" fill="none" stroke="var(--ink)" stroke-width="2"/>`};
+let cur=null,geo=null;
+const chart=()=>{const s=$('chart'),x=cur;if(!x||!x.series)return;const w=s.clientWidth,h=230,L=46,B=26,V=x.series.values.slice(x.series.unit=='%'?3:0,-1),o=x.series.unit=='%'?3:0;
+ const mx=Math.max(...V)*1.12,X=i=>L+(i-o)/(V.length-1)*(w-L-6),Y=v=>h-B-v/mx*(h-B-10),f=v=>x.series.unit=='%'?pct(v):Math.round(v);
+ const a=Math.max((T(x.start)-t0)/7,o),b=Math.min((T(x.end)+1-t0)/7,o+V.length-1);
+ let g=`<rect x="${X(a)}" y="10" width="${X(b)-X(a)}" height="${h-B-10}" fill="${x.cause_level=='linked'?'#ffe600':'var(--plane)'}" opacity="${x.cause_level=='linked'?.55:.6}"/>`;
+ for(const k of[0,.5,1]){const v=mx/1.12*k;g+=`<line x1="${L}" x2="${w-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--plane)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="13" fill="var(--sub)">${f(v)}</text>`}
+ for(const m of w<480?[1,13]:[1,7,13,19]){const d=new Date(Date.UTC(2024,11+m,1)),i=(d/864e5-t0)/7;g+=`<text x="${X(i)}" y="${h-6}" font-size="13" fill="var(--sub)">${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월</text>`}
+ g+=`<path d="M${V.map((v,i)=>X(i+o).toFixed(1)+','+Y(v).toFixed(1)).join(' L')}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/><g id="cur"></g>`;
+ s.innerHTML=g;s.setAttribute('aria-label',`${x.series.label} 추이. 평소 ${fmt(x,x.before)}, 표시한 기간 ${fmt(x,x.during)}`);geo={X,Y,V,o,w,L,f,h,B}};
+const move=e=>{if(!geo)return;const r=$('chart').getBoundingClientRect(),{X,Y,V,o,w,L,f,h,B}=geo;const i=Math.max(0,Math.min(V.length-1,Math.round((e.clientX-r.left-L)/(w-L-6)*(V.length-1))));
+ $('cur').innerHTML=`<line x1="${X(i+o)}" x2="${X(i+o)}" y1="10" y2="${h-B}" stroke="var(--sub)"/><circle cx="${X(i+o)}" cy="${Y(V[i])}" r="5" fill="var(--ink)" stroke="var(--soft)" stroke-width="2"/>`;
+ const t=$('tip');t.style.display='block';t.textContent=`${wd(i+o)}: ${f(V[i])}`;t.style.left=Math.max(0,Math.min(X(i+o)+10,w-t.offsetWidth))+'px'};
+const val=(c,v)=>c.unit=='%'?pct(v,v<.1?1:0):c.unit=='천원'?v.toFixed(1)+'천원':v.toFixed(1)+c.unit;
+const show=(id,go)=>{const x=events.find(e=>e.id==id)||events[0];cur=x;
+ for(const b of document.querySelectorAll('button.row'))b.setAttribute('aria-pressed',b.dataset.id==x.id);
+ $('dtag').innerHTML=tag(x);$('dwhen').textContent=`${nd(x.start)}부터 ${nd(x.end)}까지`;$('dt').textContent=x.title;
+ let ba=`<div><small>${x.type=='chronic_complaint'?'비슷한 상품':'평소'}</small><b>${fmt(x,x.before)}</b></div><div><small>${x.type=='chronic_complaint'?'이 상품':'이 기간'}</small><b>${fmt(x,x.during)}</b></div>`;
+ if(x.impact)ba+=`<div><small>${E(x.impact.label)}</small><b>${x.impact.won?'약 '+Math.round(x.impact.won/1e4).toLocaleString()+'만원':x.impact.count.toLocaleString()+(x.impact.label.includes('고객')?'명':x.impact.label.includes('상품')?'개':'건')}</b></div>`;
+ $('dba').innerHTML=ba;$('dl').textContent=x.series.label+(x.series.unit=='%'?(x.topic&&x.product_id?' (8주 묶음)':' (4주 묶음)'):'');
+ $('dwhy').textContent=x.cause;
+ $('dck').hidden=!x.checks.length;$('dck').innerHTML=x.checks.map(c=>`<li class="${c.changed?'c':''}"><span>${E(c.label)}</span><span>${val(c,c.before)} → ${val(c,c.during)}</span><em>${c.key=='peer'?'차이 큼':c.changed?'변함':'그대로'}</em></li>`).join('');
+ $('ddo').textContent=x.action;$('dfu').textContent=x.follow_up;
+ $('dq').hidden=!x.quotes.length;$('dql').innerHTML=x.quotes.map(q=>`<li>${E(q.text)}<br><small>별점 ${q.rating}점, ${nd(q.date)}</small></li>`).join('');
+ $('tip').style.display='none';chart();
+ if(go){history.replaceState(null,'','#'+x.id.toLowerCase());$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}};
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.id,1)});
+$('chart').addEventListener('pointermove',move);$('chart').addEventListener('pointerdown',move);$('chart').addEventListener('pointerleave',()=>{$('tip').style.display='none';$('cur')&&($('cur').innerHTML='')});
+$('kp').innerHTML=D.kpis.map(k=>{const f=v=>k.unit=='%'?pct(v,1):k.unit=='억원'?v.toFixed(1)+'억원':Math.round(v).toLocaleString()+'건';const d=k.unit=='%'?((k.now-k.was)*100).toFixed(1)+'%p':((k.now/k.was-1)*100).toFixed(1)+'%';
+ return`<div><small>${E(k.name)}</small><b>${f(k.now)}</b><span class="s">그 전 1년 ${f(k.was)}, ${d.startsWith('-')?d:'+'+d}</span></div>`}).join('');
+$('st').innerHTML=D.insights.filter(x=>x.group=='structure').map(x=>{const M=x.bars&&Math.max(...x.bars.map(b=>b.value));
+ const bars=x.bars||(x.type=='repeat_purchase_gap'?[{label:'상위 20%',value:x.value},{label:'나머지 80%',value:1-x.value}]:x.type=='dormant_customers'?[{label:'180일 이상',value:x.value},{label:'180일 이내',value:1-x.value}]:[{label:'첫 구매',value:x.before,won:1},{label:'재구매',value:x.during,won:1}]);
+ const m=M||Math.max(...bars.map(b=>b.value));
+ return`<div><h3>${E(x.title)}</h3>${bars.map(b=>`<div class="hb"><span>${E(b.label)}</span><i style="width:${b.value/m*100}%"></i><span>${b.won?(b.value/10).toFixed(1)+'만원':pct(b.value,b.value<.1?1:0)}</span></div>`).join('')}<p class="s">${E(x.cause)}</p><p>${E(x.action)}</p></div>`}).join('');
+const S=D.score;$('pfs').textContent=`정답을 아는 가상 쇼핑몰을 새로 만들어 시험했습니다. 문제를 심은 곳 ${S.shops}개, 심지 않은 곳 ${S.quiet_shops}개입니다.`;
+$('pf').innerHTML=[[`${S.found}/${S.total}`,'심어 둔 상황 중 찾은 것'],[`${S.alarms}건`,`${S.shops}개 쇼핑몰에서 잘못 알린 문제`],[`${S.quiet_alarms}건`,`문제가 없는 ${S.quiet_shops}개 쇼핑몰에서 잘못 알린 문제`]].map(x=>`<div><b>${x[0]}</b><span class="s">${x[1]}</span></div>`).join('');
+$('lim').innerHTML=['시험 문제와 진단 규칙을 같은 쪽에서 만들었습니다. 실제 쇼핑몰에서는 이보다 낮게 나올 것입니다.',
+ `별점 높은 리뷰에 숨은 불만의 비율은 시험한 ${S.shops}곳 중 ${S.size_wrong}곳에서 실제보다 높게 계산했습니다. 순서와 내용만 참고하세요.`,
+ `리뷰 감정 분류 점수는 ${D.reviews.sentiment_f1.toFixed(2)}입니다(1이 만점). 별점만으로 나눴을 때는 ${D.reviews.star_only_f1.toFixed(2)}입니다.`,
+ '"원인 찾음"은 같은 시기에 함께 변한 기록이 있다는 뜻입니다. 원인을 증명한 것은 아닙니다.'].map(x=>`<li>${x}</li>`).join('');
+$('cs').textContent=`분석 전에 고친 데이터 오류 ${D.cleaning.reduce((a,x)=>a+x.rows,0).toLocaleString()}건 보기`;
+$('ct').innerHTML=D.cleaning.map(x=>`<tr><td>${E(x.what)}</td><td>${E(x.how)}</td><td>${x.rows}</td></tr>`).join('');
+const first=events.find(x=>x.type=='delivery_complaint')||events[0],byHash=()=>events.find(x=>'#'+x.id.toLowerCase()==location.hash);
+show((byHash()||first).id);addEventListener('hashchange',()=>{const x=byHash();if(x)show(x.id)});
+const ro=new ResizeObserver(()=>{flow();chart()});ro.observe($('flow'));ro.observe($('cw'));
+}</script></body></html>
