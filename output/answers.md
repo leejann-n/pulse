@@ -1,19 +1,18 @@
 # 질문별 LLM 실행 결과
 
-`python evaluate_answers.py --llm`이 만든 파일. 질문마다 3번 실행했다.
+`python evaluate_answers.py --llm`이 만든 파일. 질문 파일 `questions.csv`, 질문마다 3번 실행했다.
 
 - linked: 회차별 4 / 4 / 4, 3번 모두 통과 4 (문항 4)
-- unknown: 회차별 5 / 5 / 5, 3번 모두 통과 5 (문항 6)
-- none: 회차별 4 / 5 / 4, 3번 모두 통과 4 (문항 5)
-- 전체: 회차별 13 / 14 / 13, 3번 모두 통과 13 (문항 15)
-- 3번의 진단이 서로 달랐던 질문: 1
-- 질문 하나당 평균 2.4초 (가장 오래 5.4초)
+- unknown: 회차별 6 / 6 / 6, 3번 모두 통과 6 (문항 6)
+- none: 회차별 5 / 5 / 5, 3번 모두 통과 5 (문항 5)
+- 전체: 회차별 15 / 15 / 15, 3번 모두 통과 15 (문항 15)
+- 3번의 진단이 서로 달랐던 질문: 없음
+- 질문 하나당 평균 1.4초 (가장 오래 2.9초)
 - 낱말 방식으로 돌아간 실행 0번
-- 요약을 부른 실행 29번, 버림 0번 (0%), 다시 쓰기 1번
 
 | # | 질문 | 1회 | 2회 | 3회 | 틀린 이유 |
 |---|---|---|---|---|---|
-| 1 | 요즘 배송 왜케 늦음? | K01, K03, K06 X | 없음 O | K01, K03, K06 X | 진단이 없어야 하는데 K01, K03, K06을 내놓음 |
+| 1 | 요즘 배송 왜케 늦음? | 없음 O | 없음 O | 없음 O |  |
 | 2 | 선반 산 사람들 왜 화났어 | K05 O | K05 O | K05 O |  |
 | 3 | 설 때 택배 난리났었지? | K02 O | K02 O | K02 O |  |
 | 4 | 블프 때 장사 잘됐나 | K08 O | K08 O | K08 O |  |
@@ -22,7 +21,7 @@
 | 7 | usb허브 반품 왜케 많아 | K04 O | K04 O | K04 O |  |
 | 8 | 홈리빙은 왜 이렇게 안 나가 | K06 O | K06 O | K06 O |  |
 | 9 | 슬랙스 사이즈 작다는 말 많던데 | K01 O | K01 O | K01 O |  |
-| 10 | 인스타 광고 돈값 하는거 맞아? | 없음 X | 없음 X | 없음 X | 찾지 못함 |
+| 10 | 인스타 광고 돈값 하는거 맞아? | K11 O | K11 O | K11 O |  |
 | 11 | 한번 사고 안오는 손님 얼마나 돼 | K15 O | K15 O | K15 O |  |
 | 12 | 광고비 얼마 썼지? | 없음 O | 없음 O | 없음 O |  |
 | 13 | 다음달 매출 얼마나 나올까 | 없음 O | 없음 O | 없음 O |  |
@@ -31,260 +30,295 @@
 
 ## 1. 요즘 배송 왜케 늦음?
 
-**1회** 진단: K01, K03, K06 / 실패: 진단이 없어야 하는데 K01, K03, K06을 내놓음
+**1회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":"최근","status":"ok"}`
+- 질문 이해: `{"types":["delivery_complaint","negative_review_spike"],"products":[],"categories":[],"period":"최근","status":"ok","broad":false}`
 
-배송 지연과 관련된 진단은 근거에 없습니다. 배송 관련으로 확인된 내용은 K03의 "주문부터 출고까지 1.0일 → 0.9일", "출고부터 도착까지 1.4일 → 1.3일"뿐이며, 두 값 모두 해당 기간에 뚜렷한 변화가 없었습니다. 배송이 느려졌다는 근거는 이 자료에서 확인되지 않습니다.
+그 시기에는 뚜렷한 문제를 찾지 못했습니다.  
+가장 가까운 진단: 조립식 5단 선반에 배송 불만이 몰렸습니다 (2026-07-19 ~ 2026-09-26)
 
 **2회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":["negative_review_spike"],"products":[],"categories":[],"period":"최근","status":"ok"}`
+- 질문 이해: `{"types":["delivery_complaint","negative_review_spike"],"products":[],"categories":[],"period":"최근","status":"ok","broad":false}`
 
-그 시기에는 뚜렷한 문제를 찾지 못했습니다.
-가장 가까운 진단: 쇼핑몰 전체에서 배송 불만이 늘었습니다 (2026-02-08 ~ 2026-03-07)
+그 시기에는 뚜렷한 문제를 찾지 못했습니다.  
+가장 가까운 진단: 조립식 5단 선반에 배송 불만이 몰렸습니다 (2026-07-19 ~ 2026-09-26)
 
-**3회** 진단: K01, K03, K06 / 실패: 진단이 없어야 하는데 K01, K03, K06을 내놓음
+**3회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":"최근","status":"ok"}`
+- 질문 이해: `{"types":["delivery_complaint","negative_review_spike"],"products":[],"categories":[],"period":"최근","status":"ok","broad":false}`
 
-배송 관련해서는 근거에 뚜렷한 변화가 나타나지 않았습니다. [K03]에서 주문부터 출고까지는 1.0일에서 0.9일, 출고부터 도착까지는 1.4일에서 1.3일로 확인되었고, 가격, 배송, 반품, 리뷰에는 뚜렷한 변화가 없습니다.
+그 시기에는 뚜렷한 문제를 찾지 못했습니다.  
+가장 가까운 진단: 조립식 5단 선반에 배송 불만이 몰렸습니다 (2026-07-19 ~ 2026-09-26)
 
 
 ## 2. 선반 산 사람들 왜 화났어
 
 **1회** 진단: K05 / 통과
 
-- 질문 이해: `{"types":["delivery_complaint","quality_issue","product_complaint"],"products":["P0027"],"categories":["홈리빙"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_complaint","delivery_complaint","quality_issue"],"products":["P0027"],"categories":["홈리빙"],"period":null,"status":"ok","broad":false}`
 
-[K05]에서 조립식 5단 선반에 대한 배송 불만이 2026-07-19부터 2026-09-26까지 몰렸습니다. 배송 부정 리뷰 비율은 평소 4.6%에서 이 기간 50.0%로 올랐고, 주문부터 출고까지 걸리는 시간은 0.9일에서 3.5일로 늘었습니다. 출고부터 도착까지 걸리는 시간, 반품률, 개당 실제 판매가에는 뚜렷한 변화가 없습니다.
+요약  
+[K05] 조립식 5단 선반의 배송 부정 리뷰 비율이 평소 4.6%에서 이 기간 50.0%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 3.5일입니다 (증명된 원인은 아닙니다). 이 상품의 재고 위치와 출고 대기 기록을 확인하고, 상세 페이지의 도착 예정일을 실제에 맞추세요.
 
 **2회** 진단: K05 / 통과
 
-- 질문 이해: `{"types":["delivery_complaint","quality_issue","product_complaint"],"products":["P0027"],"categories":["홈리빙"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_complaint","delivery_complaint","quality_issue"],"products":["P0027"],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K05] 조립식 5단 선반은 2026-07-19부터 2026-09-26까지 배송 부정 리뷰 비율이 평소 4.6%에서 50.0%로 올랐습니다. 주문부터 출고까지 걸리는 시간이 0.9일에서 3.5일로 늘었고, 출고부터 도착까지와 반품률, 개당 실제 판매가에는 뚜렷한 변화가 없습니다.
+요약  
+[K05] 조립식 5단 선반의 배송 부정 리뷰 비율이 평소 4.6%에서 이 기간 50.0%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 3.5일입니다 (증명된 원인은 아닙니다). 이 상품의 재고 위치와 출고 대기 기록을 확인하고, 상세 페이지의 도착 예정일을 실제에 맞추세요.
 
 **3회** 진단: K05 / 통과
 
-- 질문 이해: `{"types":["product_complaint","delivery_complaint","quality_issue"],"products":["P0027"],"categories":["홈리빙"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_complaint","delivery_complaint","quality_issue"],"products":["P0027"],"categories":["홈리빙"],"period":null,"status":"ok","broad":false}`
 
-[K05]에서 조립식 5단 선반은 2026-07-19부터 2026-09-26까지 배송 부정 리뷰 비율이 평소 4.6%에서 50.0%로 올랐습니다. 같은 기간 주문부터 출고까지 걸리는 시간이 0.9일에서 3.5일로 늘었고, 출고부터 도착까지는 1.3일로 같았습니다. 반품률과 개당 실제 판매가는 4.1%에서 1.2%, 56.7천원에서 57.5천원으로 각각 바뀌었습니다.
+요약  
+[K05] 조립식 5단 선반의 배송 부정 리뷰 비율이 평소 4.6%에서 이 기간 50.0%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 3.5일입니다 (증명된 원인은 아닙니다). 이 상품의 재고 위치와 출고 대기 기록을 확인하고, 상세 페이지의 도착 예정일을 실제에 맞추세요.
 
 
 ## 3. 설 때 택배 난리났었지?
 
 **1회** 진단: K02 / 통과
 
-- 질문 이해: `{"types":["negative_review_spike"],"products":[],"categories":[],"period":"설","status":"ok"}`
+- 질문 이해: `{"types":["negative_review_spike"],"products":[],"categories":[],"period":"설","status":"ok","broad":false}`
 
-[K02] 2026년 2월 8일부터 3월 7일까지 쇼핑몰 전체에서 배송 부정 리뷰 비율이 평소 3.4%에서 13.6%로 늘었습니다. 같은 기간 주문부터 출고까지 걸리는 시간은 0.9일에서 1.5일로 늘었습니다. 출고부터 도착까지, 반품률, 개당 실제 판매가에는 뚜렷한 변화가 없습니다.
+요약  
+[K02] 쇼핑몰 전체의 배송 부정 리뷰 비율이 평소 3.4%에서 이 기간 13.6%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 1.5일입니다 (증명된 원인은 아닙니다). 해당 기간 출고 물량과 택배사별 소요일을 확인하고, 다음 연휴에는 도착 예정일을 미리 늘려 안내하세요.
 
 **2회** 진단: K02 / 통과
 
-- 질문 이해: `{"types":["negative_review_spike","delivery_complaint"],"products":[],"categories":[],"period":"설","status":"ok"}`
+- 질문 이해: `{"types":["delivery_complaint","negative_review_spike"],"products":[],"categories":[],"period":"설","status":"ok","broad":false}`
 
-[K02] 진단에 따르면 2026년 2월 8일부터 3월 7일까지 배송 부정 리뷰 비율이 평소 3.4%에서 13.6%로 올랐습니다. 주문부터 출고까지 걸리는 기간이 0.9일에서 1.5일로 늘었고, 출고부터 도착까지 기간과 반품률, 개당 실제 판매가에는 뚜렷한 변화가 없습니다.
+요약  
+[K02] 쇼핑몰 전체의 배송 부정 리뷰 비율이 평소 3.4%에서 이 기간 13.6%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 1.5일입니다 (증명된 원인은 아닙니다). 해당 기간 출고 물량과 택배사별 소요일을 확인하고, 다음 연휴에는 도착 예정일을 미리 늘려 안내하세요.
 
 **3회** 진단: K02 / 통과
 
-- 질문 이해: `{"types":["negative_review_spike"],"products":[],"categories":[],"period":"설","status":"ok"}`
+- 질문 이해: `{"types":["delivery_complaint","negative_review_spike"],"products":[],"categories":[],"period":"설","status":"ok","broad":false}`
 
-[K02] 진단에 따르면 2026년 2월 8일부터 3월 7일까지 배송 부정 리뷰 비율이 평소 3.4%에서 13.6%로 올랐습니다. 주문부터 출고까지 걸리는 기간은 0.9일에서 1.5일로 늘었고, 출고부터 도착까지 기간, 반품률, 개당 실제 판매가에는 뚜렷한 변화가 없습니다.
+요약  
+[K02] 쇼핑몰 전체의 배송 부정 리뷰 비율이 평소 3.4%에서 이 기간 13.6%로 늘었습니다. 같은 시기에 함께 변한 것은 주문부터 출고까지 0.9일 → 1.5일입니다 (증명된 원인은 아닙니다). 해당 기간 출고 물량과 택배사별 소요일을 확인하고, 다음 연휴에는 도착 예정일을 미리 늘려 안내하세요.
 
 
 ## 4. 블프 때 장사 잘됐나
 
 **1회** 진단: K08 / 통과
 
-- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":"블랙프라이데이","status":"ok"}`
+- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":"블랙프라이데이","status":"ok","broad":false}`
 
-블프 할인 행사 기간(2025-11-17 ~ 2025-11-30) 하루 평균 주문은 행사 전 32.4건에서 행사 중 55.1건으로 1.7배 늘었습니다 [K08]. 같은 기간 할인 적용 비율은 12%에서 73%로 올랐고, 행사 뒤 2주 주문은 평소의 0.98배입니다 [K08].
+요약  
+[K08] 2025-11-17 ~ 2025-11-30 행사에서 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.
 
 **2회** 진단: K08 / 통과
 
-- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":"블랙프라이데이","status":"ok"}`
+- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":"블랙프라이데이","status":"ok","broad":false}`
 
-블프 기간(2025-11-17~11-30) 하루 평균 주문은 행사 전 32.4건에서 행사 중 55.1건으로 늘어 1.7배가 되었습니다 [K08]. 할인 적용 비율이 12%에서 73%로 오른 기간에 주문도 함께 늘었습니다. 행사 뒤 2주 주문은 평소의 0.98배입니다.
+요약  
+[K08] 2025-11-17 ~ 2025-11-30 행사에서 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.
 
 **3회** 진단: K08 / 통과
 
-- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":"블랙프라이데이","status":"ok"}`
+- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":"블랙프라이데이","status":"ok","broad":false}`
 
-[K08] 할인 행사 기간(2025-11-17~2025-11-30) 동안 하루 평균 주문은 행사 전 32.4건에서 행사 중 55.1건으로 늘었습니다. 행사가 끝난 뒤 2주 주문은 평소의 0.98배입니다.
+요약  
+[K08] 2025-11-17 ~ 2025-11-30 행사에서 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.
 
 
 ## 5. 세일하면 진짜 더 팔려?
 
 **1회** 진단: K08, K09 / 통과
 
-- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K08]에서는 2025-11-17부터 2025-11-30까지 할인 행사 동안 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 1.7배 늘었고, 행사 뒤 2주 주문은 평소의 0.98배였습니다. [K09]에서는 2026-06-15부터 2026-06-28까지 하루 평균 주문이 행사 전 32.7건에서 행사 중 50.5건으로 1.5배 늘었고, 행사 뒤 2주 주문은 평소의 0.93배였습니다.
+요약  
+[K08] 2025-11-17 ~ 2025-11-30 행사에서 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.  
+[K09] 2026-06-15 ~ 2026-06-28 행사에서 하루 평균 주문이 행사 전 32.7건에서 행사 중 50.5건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.
 
 **2회** 진단: K08, K09 / 통과
 
-- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K08]에서는 2025년 11월 17일부터 30일까지 할인 행사 기간 동안 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 1.7배 늘었고, 행사 뒤 2주 주문은 평소의 0.98배였습니다. [K09]에서는 2026년 6월 15일부터 28일까지 하루 평균 주문이 행사 전 32.7건에서 행사 중 50.5건으로 1.5배 늘었고, 행사 뒤 2주 주문은 평소의 0.93배였습니다.
+요약  
+[K08] 2025-11-17 ~ 2025-11-30 행사에서 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.  
+[K09] 2026-06-15 ~ 2026-06-28 행사에서 하루 평균 주문이 행사 전 32.7건에서 행사 중 50.5건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.
 
 **3회** 진단: K08, K09 / 통과
 
-- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["promotion"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K08]에서는 2025-11-17부터 2025-11-30까지 할인 행사 기간 동안 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 1.7배 늘었고, 행사 뒤 2주 주문은 평소의 0.98배입니다. [K09]에서는 2026-06-15부터 2026-06-28까지 하루 평균 주문이 행사 전 32.7건에서 행사 중 50.5건으로 1.5배 늘었고, 행사 뒤 2주 주문은 평소의 0.93배입니다.
+요약  
+[K08] 2025-11-17 ~ 2025-11-30 행사에서 하루 평균 주문이 행사 전 32.4건에서 행사 중 55.1건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.  
+[K09] 2026-06-15 ~ 2026-06-28 행사에서 하루 평균 주문이 행사 전 32.7건에서 행사 중 50.5건으로 늘었습니다. 할인 적용 비율이 12%에서 73%로 오른 기간과 주문 증가 기간이 일치합니다 (증명된 원인은 아닙니다). 할인액을 뺀 마진까지 비교해 다음 행사의 할인율을 정하세요.
 
 
 ## 6. 키보드 매출 떨어진 이유좀
 
 **1회** 진단: K03 / 통과
 
-- 질문 이해: `{"types":["product_sales_decline"],"products":["P0085"],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_sales_decline"],"products":["P0085"],"categories":[],"period":null,"status":"ok","broad":false}`
 
-저소음 키보드 판매는 2026-06-14부터 2026-11-30까지 절반 수준으로 줄었고, 카테고리 내 판매 비중은 19.7%에서 11.2%로 떨어졌습니다[K03]. 주문부터 출고까지, 출고부터 도착까지, 반품률, 개당 실제 판매가, 부정 리뷰 비율에는 이 기간에 뚜렷한 변화가 없습니다.
+요약  
+[K03] 저소음 키보드의 카테고리 내 판매 비중이 19.7%에서 11.2%로 줄었습니다. 원인은 모릅니다 — 확인한 항목 중 뚜렷하게 함께 변한 것은 없습니다. 같은 시기에 나온 경쟁 상품과 쇼핑몰 안 노출 위치가 바뀌었는지 확인하세요.
 
 **2회** 진단: K03 / 통과
 
-- 질문 이해: `{"types":["product_sales_decline"],"products":["P0085"],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_sales_decline"],"products":["P0085"],"categories":[],"period":null,"status":"ok","broad":false}`
 
-저소음 키보드 판매는 2026-06-14부터 2026-11-30까지 절반 수준으로 줄었고, 카테고리 내 판매 비중은 19.7%에서 11.2%로 떨어졌습니다[K03]. 같은 기간 함께 달라진 항목은 확인되지 않았으며, 주문부터 출고까지, 출고부터 도착까지, 반품률, 개당 실제 판매가, 부정 리뷰 비율에는 뚜렷한 변화가 없습니다.
+요약  
+[K03] 저소음 키보드의 카테고리 내 판매 비중이 19.7%에서 11.2%로 줄었습니다. 원인은 모릅니다 — 확인한 항목 중 뚜렷하게 함께 변한 것은 없습니다. 같은 시기에 나온 경쟁 상품과 쇼핑몰 안 노출 위치가 바뀌었는지 확인하세요.
 
 **3회** 진단: K03 / 통과
 
-- 질문 이해: `{"types":["product_sales_decline","delivery_complaint","quality_issue","product_complaint"],"products":["P0085"],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_sales_decline"],"products":["P0085"],"categories":["디지털액세서리"],"period":null,"status":"ok","broad":false}`
 
-저소음 키보드 판매는 2026-06-14부터 2026-11-30까지 절반 수준으로 줄었고, 카테고리 내 판매 비중은 19.7%에서 11.2%로 낮아졌습니다[K03]. 같은 기간 함께 달라진 항목은 확인되지 않았으며, 주문부터 출고까지, 출고부터 도착까지, 반품률, 개당 실제 판매가, 부정 리뷰 비율에는 뚜렷한 변화가 없습니다.
+요약  
+[K03] 저소음 키보드의 카테고리 내 판매 비중이 19.7%에서 11.2%로 줄었습니다. 원인은 모릅니다 — 확인한 항목 중 뚜렷하게 함께 변한 것은 없습니다. 같은 시기에 나온 경쟁 상품과 쇼핑몰 안 노출 위치가 바뀌었는지 확인하세요.
 
 
 ## 7. usb허브 반품 왜케 많아
 
 **1회** 진단: K04 / 통과
 
-- 질문 이해: `{"types":["product_complaint","quality_issue"],"products":["P0091"],"categories":["디지털액세서리"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_complaint","quality_issue","delivery_complaint"],"products":["P0091"],"categories":["디지털액세서리"],"period":null,"status":"ok","broad":false}`
 
-[K04] 기간 동안 7in1 USB 허브에 대한 상품 품질 부정 리뷰 비율이 평소 4.8%에서 35.9%로 올랐고, 반품률도 5.1%에서 10.8%로 함께 올랐습니다. 주문부터 출고까지, 출고부터 도착까지, 개당 실제 판매가에는 뚜렷한 변화가 없습니다.
+요약  
+[K04] 7in1 USB 허브의 상품 품질 부정 리뷰 비율이 평소 4.8%에서 이 기간 35.9%로 늘었습니다. 원인은 모릅니다 — 함께 변한 것은 반품률 5.1% → 10.8%입니다. 이 기간에 나간 물량의 생산분을 확인하고, 같은 생산분은 출고를 멈추세요.
 
 **2회** 진단: K04 / 통과
 
-- 질문 이해: `{"types":["product_complaint","quality_issue"],"products":["P0091"],"categories":["디지털액세서리"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["quality_issue","product_complaint"],"products":["P0091"],"categories":["디지털액세서리"],"period":null,"status":"ok","broad":false}`
 
-[K04] 7in1 USB 허브는 2026-03-01부터 2026-06-06까지 상품 품질 부정 리뷰 비율이 평소 4.8%에서 35.9%로 올랐고, 반품률도 5.1%에서 10.8%로 함께 올랐습니다. 주문부터 출고까지, 출고부터 도착까지, 개당 실제 판매가에는 뚜렷한 변화가 없습니다.
+요약  
+[K04] 7in1 USB 허브의 상품 품질 부정 리뷰 비율이 평소 4.8%에서 이 기간 35.9%로 늘었습니다. 원인은 모릅니다 — 함께 변한 것은 반품률 5.1% → 10.8%입니다. 이 기간에 나간 물량의 생산분을 확인하고, 같은 생산분은 출고를 멈추세요.
 
 **3회** 진단: K04 / 통과
 
-- 질문 이해: `{"types":["product_complaint","quality_issue"],"products":["P0091"],"categories":["디지털액세서리"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_complaint"],"products":["P0091"],"categories":["디지털액세서리"],"period":null,"status":"ok","broad":false}`
 
-[K04] 7in1 USB 허브는 2026-03-01부터 2026-06-06까지 상품 품질 부정 리뷰 비율이 평소 4.8%에서 35.9%로 올랐고, 반품률도 5.1%에서 10.8%로 함께 올랐습니다. 주문부터 출고까지, 출고부터 도착까지, 개당 실제 판매가에는 뚜렷한 변화가 없습니다.
+요약  
+[K04] 7in1 USB 허브의 상품 품질 부정 리뷰 비율이 평소 4.8%에서 이 기간 35.9%로 늘었습니다. 원인은 모릅니다 — 함께 변한 것은 반품률 5.1% → 10.8%입니다. 이 기간에 나간 물량의 생산분을 확인하고, 같은 생산분은 출고를 멈추세요.  
+질문한 유형의 진단은 없습니다. 같은 대상의 다른 진단을 보여 줍니다.
 
 
 ## 8. 홈리빙은 왜 이렇게 안 나가
 
 **1회** 진단: K06 / 통과
 
-- 질문 이해: `{"types":["category_decline"],"products":[],"categories":["홈리빙"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["category_decline"],"products":[],"categories":["홈리빙"],"period":null,"status":"ok","broad":false}`
 
-홈리빙 비중은 2026년 9월 1일부터 11월 30일까지 1년 전보다 23% 줄었습니다 [K06]. 전체 판매에서 차지하는 비중은 1년 전 19.5%에서 최근 15.0%로 달라졌습니다 [K06]. 작년 같은 기간과 비교한 값이며, 이 자료만으로는 달라진 정도를 더 나누어 볼 수 없습니다.
+요약  
+[K06] 홈리빙의 전체 판매 중 비중이 1년 전 19.5%에서 최근 15.0%로 줄었습니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. 판매가 준 상품부터 가격과 상세 페이지를 점검하세요.
 
 **2회** 진단: K06 / 통과
 
-- 질문 이해: `{"types":["category_decline"],"products":[],"categories":["홈리빙"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["category_decline"],"products":[],"categories":["홈리빙"],"period":null,"status":"ok","broad":false}`
 
-홈리빙 비중은 2026년 9월 1일부터 11월 30일까지 1년 전보다 23% 줄었고, 전체 판매에서 차지하는 비중은 1년 전 19.5%에서 최근 15.0%로 바뀌었습니다 [K06]. 이 데이터는 작년 같은 기간과 비교한 값이라서 그 이상은 이 자료만으로는 알 수 없습니다.
+요약  
+[K06] 홈리빙의 전체 판매 중 비중이 1년 전 19.5%에서 최근 15.0%로 줄었습니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. 판매가 준 상품부터 가격과 상세 페이지를 점검하세요.
 
 **3회** 진단: K06 / 통과
 
-- 질문 이해: `{"types":["category_decline"],"products":[],"categories":["홈리빙"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["category_decline"],"products":[],"categories":["홈리빙"],"period":null,"status":"ok","broad":false}`
 
-홈리빙 비중은 2026-09-01부터 2026-11-30까지 1년 전보다 23% 줄었고, 전체 판매 중 비중은 1년 전 19.5%에서 최근 15.0%로 낮아졌습니다 [K06]. 이 데이터는 작년 같은 기간과 비교한 값이며, 이 기간에 판매가 줄었는지 노출이 줄었는지는 구분되어 있지 않습니다.
+요약  
+[K06] 홈리빙의 전체 판매 중 비중이 1년 전 19.5%에서 최근 15.0%로 줄었습니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. 판매가 준 상품부터 가격과 상세 페이지를 점검하세요.
 
 
 ## 9. 슬랙스 사이즈 작다는 말 많던데
 
 **1회** 진단: K01 / 통과
 
-- 질문 이해: `{"types":["product_complaint","chronic_complaint"],"products":["P0008"],"categories":["패션의류"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_complaint","chronic_complaint"],"products":["P0008"],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K01] 슬림 스트레이트 슬랙스에서 사이즈와 사용성에 대한 불만이 2024-12-01부터 2026-11-30까지 처음부터 반복되었습니다. 사이즈 및 사용성 부정 리뷰 비율은 이 상품이 24.6%, 패션의류 다른 상품이 7.2%입니다.
+요약  
+[K01] 슬림 스트레이트 슬랙스의 사이즈 및 사용성 부정 리뷰 비율은 24.6%로, 패션의류 다른 상품(7.2%)보다 높습니다. 원인은 모릅니다 — 다른 상품과의 비교라서, 시기에 따라 함께 변한 항목은 확인하지 않았습니다. 실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.
 
 **2회** 진단: K01 / 통과
 
-- 질문 이해: `{"types":["product_complaint","chronic_complaint"],"products":["P0008"],"categories":["패션의류"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_complaint"],"products":["P0008"],"categories":["패션의류"],"period":null,"status":"ok","broad":false}`
 
-[K01] 진단에 따르면 슬림 스트레이트 슬랙스는 2024년 12월 1일부터 2026년 11월 30일까지 사이즈 및 사용성 불만이 특정 시기 없이 처음부터 반복된 것으로 나타났습니다. 사이즈 및 사용성 부정 리뷰 비율은 이 상품이 24.6%, 패션의류 다른 상품이 7.2%입니다.
+요약  
+[K01] 슬림 스트레이트 슬랙스의 사이즈 및 사용성 부정 리뷰 비율은 24.6%로, 패션의류 다른 상품(7.2%)보다 높습니다. 원인은 모릅니다 — 다른 상품과의 비교라서, 시기에 따라 함께 변한 항목은 확인하지 않았습니다. 실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.  
+질문한 유형의 진단은 없습니다. 같은 대상의 다른 진단을 보여 줍니다.
 
 **3회** 진단: K01 / 통과
 
-- 질문 이해: `{"types":["product_complaint"],"products":["P0008"],"categories":["패션의류"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_complaint"],"products":["P0008"],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K01] 슬림 스트레이트 슬랙스는 2024년 12월부터 2026년 11월까지 사이즈와 사용성에 대한 불만이 처음부터 반복된 것으로 나타났습니다. 사이즈 및 사용성 부정 리뷰 비율은 이 상품이 24.6%, 패션의류 다른 상품은 7.2%입니다.
+요약  
+[K01] 슬림 스트레이트 슬랙스의 사이즈 및 사용성 부정 리뷰 비율은 24.6%로, 패션의류 다른 상품(7.2%)보다 높습니다. 원인은 모릅니다 — 다른 상품과의 비교라서, 시기에 따라 함께 변한 항목은 확인하지 않았습니다. 실제 상품을 재서 상세 페이지의 치수표와 비교하고, 다르면 안내를 먼저 고치세요.  
+질문한 유형의 진단은 없습니다. 같은 대상의 다른 진단을 보여 줍니다.
 
 
 ## 10. 인스타 광고 돈값 하는거 맞아?
 
-**1회** 진단: 없음 / 실패: 찾지 못함
+**1회** 진단: K11 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":["channel_conversion_gap"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-관련 진단이 없습니다.
-이 데이터에 없는 내용이라 답할 수 없습니다.
+요약  
+[K11] 구매 전환율은 SNS광고 방문이 1.9%, 검색 방문이 4.7%입니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. SNS광고의 도착 페이지를 두 가지로 나눠 시험해 보세요.
 
-**2회** 진단: 없음 / 실패: 찾지 못함
+**2회** 진단: K11 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":["channel_conversion_gap"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-관련 진단이 없습니다.
-이 데이터에 없는 내용이라 답할 수 없습니다.
+요약  
+[K11] 구매 전환율은 SNS광고 방문이 1.9%, 검색 방문이 4.7%입니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. SNS광고의 도착 페이지를 두 가지로 나눠 시험해 보세요.
 
-**3회** 진단: 없음 / 실패: 찾지 못함
+**3회** 진단: K11 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":["channel_conversion_gap"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-관련 진단이 없습니다.
-이 데이터에 없는 내용이라 답할 수 없습니다.
+요약  
+[K11] 구매 전환율은 SNS광고 방문이 1.9%, 검색 방문이 4.7%입니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. SNS광고의 도착 페이지를 두 가지로 나눠 시험해 보세요.
 
 
 ## 11. 한번 사고 안오는 손님 얼마나 돼
 
 **1회** 진단: K15 / 통과
 
-- 질문 이해: `{"types":["dormant_customers"],"products":[],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["dormant_customers"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K15] 진단에 따르면 2024-12-01부터 2026-11-30까지 구매 고객 중 180일 넘게 구매가 없는 고객은 37.9%이며, 이 기준에는 여러 번 산 고객도 포함됩니다. 질문하신 한 번 사고 오지 않는 손님의 비율은 근거에 따로 나와 있지 않습니다.
+요약  
+[K15] 구매 고객 중 37.9%는 180일 넘게 구매가 없습니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. 마지막 구매 후 120일쯤에 안내를 보내 180일을 넘기 전에 확인하세요.
 
 **2회** 진단: K15 / 통과
 
-- 질문 이해: `{"types":["dormant_customers"],"products":[],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["dormant_customers"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K15] 진단에 따르면 2024-12-01부터 2026-11-30까지 구매 고객 중 180일 넘게 구매가 없는 고객은 37.9%이며, 이는 여러 번 산 고객도 포함한 수치입니다. 이 결과는 발길이 끊긴 사실만 보여 주며, 고객별 사정은 확인되지 않았습니다.
+요약  
+[K15] 구매 고객 중 37.9%는 180일 넘게 구매가 없습니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. 마지막 구매 후 120일쯤에 안내를 보내 180일을 넘기 전에 확인하세요.
 
 **3회** 진단: K15 / 통과
 
-- 질문 이해: `{"types":["dormant_customers"],"products":[],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["dormant_customers"],"products":[],"categories":[],"period":null,"status":"ok","broad":false}`
 
-[K15]에 따르면 2024-12-01부터 2026-11-30까지 구매 고객 중 37.9%, 즉 약 38%가 180일 넘게 구매하지 않았습니다. 이 기준에는 여러 번 구매한 고객도 포함됩니다.
+요약  
+[K15] 구매 고객 중 37.9%는 180일 넘게 구매가 없습니다. 원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다. 마지막 구매 후 120일쯤에 안내를 보내 180일을 넘기 전에 확인하세요.
 
 
 ## 12. 광고비 얼마 썼지?
 
 **1회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 **2회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 **3회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 
@@ -292,23 +326,23 @@
 
 **1회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 **2회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 **3회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 
@@ -316,23 +350,23 @@
 
 **1회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 **2회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 **3회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data"}`
+- 질문 이해: `{"types":[],"products":[],"categories":[],"period":null,"status":"not_in_data","broad":false}`
 
-관련 진단이 없습니다.
+관련 진단이 없습니다.  
 이 데이터에 없는 내용이라 답할 수 없습니다.
 
 
@@ -340,19 +374,19 @@
 
 **1회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":["product_sales_decline","delivery_complaint","quality_issue","product_complaint","chronic_complaint"],"products":["P0015"],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_sales_decline","delivery_complaint","quality_issue","product_complaint","chronic_complaint"],"products":["P0015"],"categories":[],"period":null,"status":"ok","broad":false}`
 
 데일리 맨투맨에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.
 
 **2회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":["product_sales_decline","delivery_complaint","quality_issue","product_complaint","chronic_complaint"],"products":["P0015"],"categories":[],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_sales_decline","product_complaint","quality_issue","delivery_complaint","chronic_complaint"],"products":["P0015"],"categories":[],"period":null,"status":"ok","broad":false}`
 
 데일리 맨투맨에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.
 
 **3회** 진단: 없음 / 통과
 
-- 질문 이해: `{"types":["product_sales_decline","delivery_complaint","quality_issue","product_complaint","chronic_complaint","high_rating_complaint"],"products":["P0015"],"categories":["패션의류"],"period":null,"status":"ok"}`
+- 질문 이해: `{"types":["product_sales_decline","product_complaint","quality_issue","delivery_complaint","chronic_complaint"],"products":["P0015"],"categories":[],"period":null,"status":"ok","broad":false}`
 
 데일리 맨투맨에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.
 

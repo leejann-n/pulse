@@ -1,13 +1,13 @@
 """ask.py의 답을 tests/questions.csv의 질문으로 채점한다. ask.py는 바꾸지 않고 부르기만 한다.
 
 python evaluate_answers.py          LLM 없이 찾기와 원인 판정만 채점
-python evaluate_answers.py --llm    질문마다 3번씩 LLM까지 실행해 요약이 버려진 비율을 재고 output/answers.md에 저장
+python evaluate_answers.py --llm    질문마다 3번씩 LLM으로 질문을 이해해 채점하고 output/answers.md에 저장
+--questions 파일경로                 채점할 질문 파일 (기본값 tests/questions.csv)
 """
 import argparse
 import csv
 import sys
 import time
-from collections import Counter
 from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
@@ -17,10 +17,11 @@ import understand
 
 ROOT = Path(__file__).parent
 REPEAT = 3
+QUESTIONS = ROOT / "tests" / "questions.csv"
 
 
-def load_questions():
-    with open(ROOT / "tests" / "questions.csv", encoding="utf-8-sig", newline="") as f:
+def load_questions(path=QUESTIONS):
+    with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -76,63 +77,39 @@ def show(rows, results):
 
 
 # --- LLM ---
-def run_llm(rows, items, products):
-    """질문마다 REPEAT번 질문 이해와 요약까지 실행하고 채점한다."""
+def run_llm(rows, items, products, source):
+    """질문마다 REPEAT번 LLM으로 질문을 이해하고 채점한다."""
     env = ask.read_env(ask.ROOT / ".env")
     real, missing = ask.make_client(env.get("ANTHROPIC_API_KEY"))
     if not real:
         sys.exit(f"LLM을 실행할 수 없습니다. {missing}")
-    intents, replies, results, original = [], [], [], ask.summarize
+    intents = []
 
     def create(**request):
         response = real.messages.create(**request)
-        text = "".join(b.text for b in response.content if b.type == "text").strip()
-        (intents if request["system"] == understand.SYSTEM else replies).append(text)
+        intents.append("".join(b.text for b in response.content if b.type == "text").strip())
         return response
 
-    def record(*args):  # ask.summarize의 결과만 받아 둔다
-        results.append(original(*args))
-        return results[-1]
-
     client = SimpleNamespace(messages=SimpleNamespace(create=create))
-    ask.summarize = record
-    md, graded, seconds = [], [], []
-    total, dropped, retried, fallbacks, reasons = 0, 0, 0, 0, Counter()
-    try:
-        for n, row in enumerate(rows, 1):
-            md += ["", f"## {n}. {row['question']}", ""]
-            runs = []
-            for i in range(1, REPEAT + 1):
-                intents.clear()
-                replies.clear()
-                results.clear()
-                began = time.perf_counter()
-                shown, text = run(row["question"], items, products, client=client,
-                                  model=env.get("PULSE_MODEL", ask.DEFAULT_MODEL), missing=missing)
-                seconds.append(time.perf_counter() - began)
-                g = grade(row, shown)
-                runs.append((shown, g))
-                fallbacks += "낱말 방식으로" in text
-                ids = ", ".join(x["id"] for x in shown) or "없음"
-                md.append(f"**{i}회** 진단: {ids} / {'통과' if g['passed'] else '실패: ' + '; '.join(g['reasons'])}")
-                md.append(f"\n- 질문 이해: `{' '.join(intents[-1].split()) if intents else '실패'}`")
-                if not results:
-                    md.append("\n" + text.split("\n\n")[0] + "\n")
-                    continue
-                summary, why = results[0]
-                total += 1
-                retried += len(replies) > 1
-                if summary:
-                    md.append(f"\n{summary}\n")
-                else:
-                    dropped += 1
-                    reasons[why] += 1
-                    draft = f"\n\n> 버린 마지막 응답: {' '.join(replies[-1].split())}" if replies else ""
-                    md.append(f"\n요약 버림: {why}{draft}\n")
-            graded.append(runs)
-            print(f"  {n}/{len(rows)} 실행", file=sys.stderr, flush=True)
-    finally:
-        ask.summarize = original
+    md, graded, seconds, fallbacks = [], [], [], 0
+    for n, row in enumerate(rows, 1):
+        md += ["", f"## {n}. {row['question']}", ""]
+        runs = []
+        for i in range(1, REPEAT + 1):
+            intents.clear()
+            began = time.perf_counter()
+            shown, text = run(row["question"], items, products, client=client,
+                              model=env.get("PULSE_MODEL", ask.DEFAULT_MODEL), missing=missing)
+            seconds.append(time.perf_counter() - began)
+            g = grade(row, shown)
+            runs.append((shown, g))
+            fallbacks += "낱말 방식으로" in text
+            ids = ", ".join(x["id"] for x in shown) or "없음"
+            md.append(f"**{i}회** 진단: {ids} / {'통과' if g['passed'] else '실패: ' + '; '.join(g['reasons'])}")
+            md.append(f"\n- 질문 이해: `{' '.join(intents[-1].split()) if intents else '실패'}`")
+            md.append("\n" + text.split("\n\n")[0].replace("\n", "  \n") + "\n")
+        graded.append(runs)
+        print(f"  {n}/{len(rows)} 실행", file=sys.stderr, flush=True)
 
     ids = lambda shown: ", ".join(x["id"] for x in shown) or "없음"
     table = ["| # | 질문 | 1회 | 2회 | 3회 | 틀린 이유 |", "|---|---|---|---|---|---|"]
@@ -151,21 +128,25 @@ def run_llm(rows, items, products):
         stats.append(f"- {kind}: 회차별 {per_run}, 3번 모두 통과 {always} (문항 {len(chosen)})")
     stats += [f"- 3번의 진단이 서로 달랐던 질문: {', '.join(map(str, differ)) or '없음'}",
               f"- 질문 하나당 평균 {sum(seconds) / len(seconds):.1f}초 (가장 오래 {max(seconds):.1f}초)",
-              f"- 낱말 방식으로 돌아간 실행 {fallbacks}번",
-              f"- 요약을 부른 실행 {total}번, 버림 {dropped}번 ({dropped / max(total, 1):.0%}), 다시 쓰기 {retried}번"]
-    stats += [f"  - {why}: {count}번" for why, count in reasons.most_common()]
-    head = ["# 질문별 LLM 실행 결과", "", f"`python evaluate_answers.py --llm`이 만든 파일. 질문마다 {REPEAT}번 실행했다.", ""]
+              f"- 낱말 방식으로 돌아간 실행 {fallbacks}번"]
+    head = ["# 질문별 LLM 실행 결과", "",
+            f"`python evaluate_answers.py --llm`이 만든 파일. 질문 파일 `{source.name}`, 질문마다 {REPEAT}번 실행했다.", ""]
     (ROOT / "output" / "answers.md").write_text("\n".join(head + stats + [""] + table + md) + "\n", encoding="utf-8")
     print("\n[LLM]\n" + "\n".join(table + [""] + stats) + "\noutput/answers.md에 저장했습니다.")
 
 
-def main():
-    sys.stdout.reconfigure(encoding="utf-8")
+def parse_args(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", action="store_true")
-    args = ap.parse_args()
+    ap.add_argument("--questions", type=Path, default=QUESTIONS)
+    return ap.parse_args(argv)
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    args = parse_args()
     items, products = ask.load()
-    rows = load_questions()
+    rows = load_questions(args.questions)
     results = []
     for row in rows:
         shown, _ = run(row["question"], items, products)
@@ -173,7 +154,7 @@ def main():
     print("[낱말 방식]")
     show(rows, results)
     if args.llm:
-        run_llm(rows, items, products)
+        run_llm(rows, items, products, args.questions)
 
 
 if __name__ == "__main__":

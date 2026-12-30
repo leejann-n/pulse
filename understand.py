@@ -19,7 +19,7 @@ TYPES = {
     "quality_issue": "특정 상품의 품질 불만 급증",
     "product_complaint": "특정 상품의 그 밖의 불만 급증",
     "chronic_complaint": "특정 상품에 계속 반복되는 불만",
-    "channel_conversion_gap": "유입 경로(광고, 검색 등)별 구매 전환율 차이",
+    "channel_conversion_gap": "유입 경로(광고, 검색 등)별로 방문이 구매로 이어지는 정도의 차이. 광고 효과를 묻는 질문도 포함. 광고비 금액은 데이터에 없음",
     "repeat_purchase_gap": "상위 단골 고객이 차지하는 주문 비중",
     "new_vs_existing": "첫 구매와 재구매의 주문 금액 비교",
     "dormant_customers": "오랫동안 구매가 없는 고객의 비율",
@@ -49,17 +49,19 @@ SYSTEM = """당신은 쇼핑몰 진단 서비스에서 질문의 뜻을 고르�
                  비슷한 진단을 억지로 고르지 않고 types를 비웁니다.
   "unclear": 무엇을 묻는지 알 수 없는 질문
 
-대상이나 주제를 정하지 않고 쇼핑몰의 문제를 넓게 묻는 질문은 status를 "ok"로 하고 types, products, categories를 모두 비웁니다."""
+- broad: 대상이나 주제를 정하지 않고 쇼핑몰의 문제를 넓게 묻는 질문이면 true입니다. 이때 types, products, categories는 모두 비웁니다.
+  그 밖에는 false입니다. 무엇을 골라야 할지 모를 때도 false입니다."""
 
 
 def _schema(categories):
     listed = lambda values: {"type": "array", "items": {"type": "string", "enum": list(values)}}
     return {"type": "object", "additionalProperties": False,
-            "required": ["types", "products", "categories", "period", "status"],
+            "required": ["types", "products", "categories", "period", "status", "broad"],
             "properties": {"types": listed(TYPES), "products": {"type": "array", "items": {"type": "string"}},
                            "categories": listed(categories),
                            "period": {"anyOf": [{"type": "string"}, {"type": "null"}]},
-                           "status": {"type": "string", "enum": STATUS}}}
+                           "status": {"type": "string", "enum": STATUS},
+                           "broad": {"type": "boolean"}}}
 
 
 def understand(question, products, categories, client, model):
@@ -79,7 +81,7 @@ def understand(question, products, categories, client, model):
         return None, f"질문 이해 응답이 끝까지 오지 않았습니다 ({response.stop_reason})."
     try:
         data = json.loads("".join(b.text for b in response.content if b.type == "text"))
-        if data["status"] not in STATUS:
+        if data["status"] not in STATUS or not isinstance(data["broad"], bool):
             raise ValueError
         picked = {k: list(data[k]) for k in ("types", "products", "categories")}
         period = data["period"]
@@ -89,7 +91,7 @@ def understand(question, products, categories, client, model):
     kept = {k: [v for v in values if isinstance(v, str) and v in allowed[k]] for k, values in picked.items()}
     # 고른 값이 전부 목록 밖이면 넓은 질문으로 보지 않는다
     invalid = any(picked.values()) and not any(kept.values())
-    return {**kept, "status": "unclear" if invalid and data["status"] == "ok" else data["status"],
+    return {**kept, "broad": data["broad"], "status": "unclear" if invalid and data["status"] == "ok" else data["status"],
             "period": period if isinstance(period, str) else None}, None
 
 

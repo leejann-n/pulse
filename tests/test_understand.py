@@ -15,26 +15,24 @@ BY_ID = {x["id"]: x for x in ITEMS}
 END = date(2026, 11, 30)
 
 
-def reply(types=(), products=(), categories=(), period=None, status="ok"):
+def reply(types=(), products=(), categories=(), period=None, status="ok", broad=False):
     return json.dumps({"types": list(types), "products": list(products), "categories": list(categories),
-                       "period": period, "status": status}, ensure_ascii=False)
+                       "period": period, "status": status, "broad": broad}, ensure_ascii=False)
 
 
 class Fake:
-    """질문 이해 요청에는 intent를, 요약 요청에는 빈 요약을 돌려준다."""
+    """질문 이해 요청에 intent를 돌려주는 가짜."""
 
     def __init__(self, intent, stop_reason="end_turn"):
-        self.intent, self.stop_reason, self.intent_calls, self.summary_calls = intent, stop_reason, [], []
+        self.intent, self.stop_reason, self.calls = intent, stop_reason, []
         self.messages = self
 
     def create(self, **request):
-        is_intent = request["system"] == understand.SYSTEM
-        (self.intent_calls if is_intent else self.summary_calls).append(request)
-        if is_intent and isinstance(self.intent, Exception):
+        self.calls.append(request)
+        if isinstance(self.intent, Exception):
             raise self.intent
-        text = self.intent if is_intent else "변화가 확인됐습니다."
-        return SimpleNamespace(stop_reason=self.stop_reason if is_intent else "end_turn",
-                               content=[SimpleNamespace(type="text", text=text)])
+        return SimpleNamespace(stop_reason=self.stop_reason, content=[
+            SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=self.intent)])
 
 
 def answer(intent, q="질문"):
@@ -49,7 +47,7 @@ def shown(text):
 class Understand(unittest.TestCase):
     def test_only_question_and_lists_are_sent(self):
         client, _ = answer(reply(["promotion"]), "행사 어땠어")
-        request = client.intent_calls[0]
+        request = client.calls[0]
         sent = request["system"] + request["messages"][0]["content"]
         for part in ("행사 어땠어", "delivery_complaint", "P0027 조립식 5단 선반", "홈리빙"):
             self.assertIn(part, sent)
@@ -75,23 +73,59 @@ class Understand(unittest.TestCase):
             client, text = answer(intent)
             self.assertEqual(shown(text), [], intent)  # 넓은 질문으로 바뀌면 안 된다
             self.assertIn("이해하지 못했습니다", text)
-            self.assertEqual(client.summary_calls, [])
 
     def test_not_in_data_and_unclear(self):
         for status, message in (("not_in_data", "이 데이터에 없는 내용"), ("unclear", "이해하지 못했습니다")):
             client, text = answer(reply(["channel_conversion_gap"], status=status), "광고 질문")
             self.assertEqual(shown(text), [])
             self.assertIn(message, text)
-            self.assertEqual(client.summary_calls, [])
 
     def test_broad_question_shows_problems(self):
-        _, text = answer(reply())
+        _, text = answer(reply(broad=True))
         self.assertEqual(sorted(shown(text)), sorted(x["id"] for x in ITEMS if x["group"] == "problem"))
+
+    def test_nothing_picked_and_not_broad(self):
+        for intent in (reply(), reply(period="최근"), reply(period="2023-05")):
+            _, text = answer(intent)
+            self.assertEqual(shown(text), [], intent)
+            self.assertIn("질문을 이해하지 못했습니다", text)
+            self.assertEqual(len(ask.EXAMPLES), 3)
+            for q in ask.EXAMPLES:
+                self.assertIn(f"- {q}", text)
+            self.assertNotIn("그 시기", text)
+            self.assertNotIn(ask.PERIOD_NOTICE, text)
+
+    def test_no_period_notice_without_an_answer(self):
+        for status in ("not_in_data", "unclear"):
+            _, text = answer(reply(period="최근", status=status), "요즘 광고비")
+            self.assertNotIn(ask.PERIOD_NOTICE, text, status)
+
+    def test_broad_is_required(self):
+        client, _ = answer(reply())
+        schema = client.calls[0]["output_config"]["format"]["schema"]
+        self.assertEqual(schema["properties"]["broad"], {"type": "boolean"})
+        self.assertIn("broad", schema["required"])
+        bad = json.loads(reply())
+        del bad["broad"]
+        self.assertIn("읽을 수 없습니다", answer(json.dumps(bad))[1])
+        self.assertIn("읽을 수 없습니다", answer(reply(broad="yes"))[1])
+
+    def test_one_call_per_question(self):
+        client, _ = answer(reply(["promotion"]))
+        self.assertEqual(len(client.calls), 1)
+        self.assertEqual(client.calls[0]["model"], "claude-haiku-5-5")
+        client = Fake(reply(["promotion"]))
+        ask.answer("질문", ITEMS, PRODUCTS, client=client, model="other-model")
+        self.assertEqual(client.calls[0]["model"], "other-model")
+
+    def test_channel_description(self):
+        self.assertEqual(understand.TYPES["channel_conversion_gap"],
+                         "유입 경로(광고, 검색 등)별로 방문이 구매로 이어지는 정도의 차이. 광고 효과를 묻는 질문도 포함. 광고비 금액은 데이터에 없음")
 
     def test_product_without_diagnosis(self):
         client, text = answer(reply(["quality_issue"], ["P0015"]))
         self.assertIn("데일리 맨투맨에서는 뚜렷한 문제를 찾지 못했습니다", text)
-        self.assertEqual((shown(text), client.summary_calls), ([], []))
+        self.assertEqual(shown(text), [])
 
     def assert_fallback(self, client, reason):
         text = ask.answer("키보드 판매 왜 줄었어?", ITEMS, PRODUCTS, client=client)
@@ -149,7 +183,7 @@ class Period(unittest.TestCase):
         self.assertIn("그 시기에는 뚜렷한 문제를 찾지 못했습니다", text)
         k05 = BY_ID["K05"]
         self.assertIn(f"가장 가까운 진단: {k05['title']} ({k05['start']} ~ {k05['end']})", text)
-        self.assertEqual((shown(text), client.summary_calls), ([], []))
+        self.assertEqual(shown(text), [])
         self.assertNotIn("[K", text)
 
     def test_period_outside_data(self):

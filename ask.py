@@ -3,7 +3,7 @@
     python ask.py "키보드 판매 왜 줄었어?"
 
 입력은 output/insights.json과 data/raw/products.csv(상품 이름)뿐이다.
-LLM은 질문의 뜻을 고르고 요약 문장을 쓴다. 진단 고르기, 날짜 계산, 근거, 원인 판정은 코드가 한다.
+LLM은 질문의 뜻을 고르는 데만 쓴다. 진단 고르기, 날짜 계산, 요약, 근거, 원인 판정은 코드가 한다.
 .env에 ANTHROPIC_API_KEY가 없거나 호출이 실패하면 낱말 방식으로 찾는다. 모델은 PULSE_MODEL로 바꾼다.
 """
 import csv
@@ -17,18 +17,6 @@ from understand import gap, understand, windows
 
 ROOT = Path(__file__).parent
 DEFAULT_MODEL = "claude-haiku-5-5"
-SYSTEM = """당신은 쇼핑몰 진단 결과를 쉬운 한국어로 요약합니다.
-주어진 근거만 보고 질문에 2~3문장으로 답하세요.
-- 무엇이 언제 얼마나 달라졌는지만 씁니다. 원인 판정은 화면에 따로 나오므로 쓰지 않습니다. 원인을 아는지 모르는지도 말하지 않습니다.
-- '원인', '이유', '때문', '탓', '덕분', '인해', '영향', '효과', '가능성', '추정' 같은 말을 쓰지 않습니다.
-- 숫자는 근거에 적힌 그대로 씁니다. 계산, 반올림, 단위 바꾸기를 하지 않습니다.
-- 진단 ID는 근거에 있는 것만 [K05] 형식으로 씁니다.
-- 근거로 답할 수 없는 부분은 아예 쓰지 않습니다. 모른다는 말이나 '왜'에 대한 말을 덧붙이지 않습니다.
-- '뚜렷한 변화 없음' 아래의 항목은 숫자 없이 이름만 모아 '…에는 뚜렷한 변화가 없습니다'라고 씁니다.
-- 목록이나 제목 없이 문장으로만 씁니다."""
-CAUSAL = "원인|이유|왜|때문|탓|덕분|인해|영향|효과|가능성|추정"  # 요약에 있으면 판정을 바꿀 수 있어 버린다
-OVERSTATED = r"그대로|(?<!뚜렷한 )변화(?:가|는)? 없"  # 작은 차이를 없다고 단정하는 말
-
 OUTSIDE = ["경쟁사", "타사", "다른 쇼핑몰", "다른 가게"]  # 이 데이터에 없는 대상
 CATEGORIES = {"패션의류": ["패션", "의류"], "홈리빙": ["홈리빙"], "뷰티": ["뷰티"],
               "여름가전": ["여름가전"], "디지털액세서리": ["디지털"]}
@@ -53,6 +41,8 @@ PERIOD = re.compile(
     r"|최근\s*\d+\s*(?:일|주|달|년)|올해|작년|재작년|지난\s*(?:달|주|해|분기)|이번\s*(?:달|주|분기)|[상하]반기|분기|어제|오늘|연초|연말|추석"
     r"|(?<![가-힣])(?:설\s*연휴|봄|가을|겨울|여름(?!\s*가전)))"
     r"(?:에는|에서|에|엔|은|는|의|부터|까지|도|간|동안)*")
+UNCLEAR = "질문을 이해하지 못했습니다."
+EXAMPLES = ["지금 뭐가 문제야?", "키보드 판매 왜 줄었어?", "할인 행사 효과 있었어?"]
 BASIS = {  # 진단의 기준을 알려 주는 설명. 코드가 붙인다
     "dormant_customers": "180일 넘게 구매가 없는 고객 기준이며, 여러 번 산 고객도 포함합니다.",
     "channel_conversion_gap": "SNS광고 전체 기준이며, 인스타그램 같은 개별 매체는 구분할 수 없습니다.",
@@ -177,35 +167,28 @@ def check_lines(x):
     return out
 
 
-def cause_lines(x, guess, verdict=True):
+def cause_lines(x):
     if x["cause_level"] == "linked":
         out = ["원인 판정: 같은 시기에 함께 변한 기록이 있습니다 (증명된 원인은 아닙니다)", f"근거: {x['cause_fact']}"]
     else:
         out = ["원인 판정: 모릅니다", f"설명: {x['cause_fact']}"]
-    if not verdict:
-        out = out[1:]
-    if guess and x["cause_guess"]:
+    if x["cause_guess"]:
         out.append(f"추정(확인 안 됨): {x['cause_guess']}")
     return out
 
 
-def evidence(x, guess=True, verdict=True):
+def evidence(x):
     """화면에 보여 줄 근거."""
     lines = [f"[{x['id']}] {x['title']}", f"기간: {x['start']} ~ {x['end']}"]
     if x["type"] != "chronic_complaint":
         lines.append(metric_line(x))
     if x["type"] in BASIS:
         lines.append(f"기준: {BASIS[x['type']]}")
-    lines += cause_lines(x, guess, verdict) + check_lines(x)
+    lines += cause_lines(x) + check_lines(x)
     return "\n".join(lines)
 
 
-def llm_evidence(x):
-    """LLM에 보내는 근거. 추정과 원인 판정 줄은 뺀다. 판정은 화면에 코드가 출력한다."""
-    return evidence(x, guess=False, verdict=False)
-
-
-# --- 요약 ---
+# --- 설정 ---
 def read_env(path):
     """.env에서 이름과 값을 읽는다. 값은 화면에 출력하지 않는다."""
     if not path.exists():
@@ -215,52 +198,61 @@ def read_env(path):
     return {name: a or b or c for name, a, b, c in found if a or b or c}
 
 
-def numbers(text):
-    """(숫자, % 여부) 목록. 50%와 50.0%는 같은 값이다."""
-    text = re.sub(r"K\d+", " ", text)
-    return [(float(n.replace(",", "")), bool(p)) for n, p in re.findall(r"(\d+(?:,\d{3})*(?:\.\d+)?)\s*(%|퍼센트)?", text)]
+# --- 요약 ---
+def change_sentence(x, products):
+    """무엇이 얼마나 변했는지. 시기 비교가 아닌 진단은 '늘었다' 대신 비교한 값을 쓴다."""
+    kind, before, during = x["type"], x["before"], x["during"]
+    unit = {"promotion": "건", "new_vs_existing": "천원"}.get(kind, "%")
+    b, d = fmt(before, unit), fmt(during, unit)
+    name = products.get(x["product_id"]) or x["category"] or "쇼핑몰 전체"
+    moved = "늘었습니다" if during > before else "줄었습니다"
+    if kind == "chronic_complaint":
+        return f"{name}의 {x['metric']}은 {d}로, {x['category']} 다른 상품({b})보다 {'높습니다' if during > before else '낮습니다'}."
+    if kind == "category_seasonality":
+        months = f"{x['months'][0]}~{x['months'][-1]}월"
+        return f"{name}의 {x['metric']}은 {months}에 {d}, 다른 달에 {b}입니다."
+    if kind == "channel_conversion_gap":
+        label = {round(bar["value"], 4): bar["label"] for bar in x["bars"]}
+        return (f"{x['metric']}은 {label[round(during, 4)]} 방문이 {d}, "
+                f"{label[round(before, 4)]} 방문이 {b}입니다.")
+    if kind == "repeat_purchase_gap":
+        return f"{x['metric']}은 {d}입니다."
+    if kind == "new_vs_existing":
+        return f"{x['metric']}은 첫 구매 {b}, 재구매 {d}입니다."
+    if kind == "dormant_customers":
+        return f"구매 고객 중 {d}는 180일 넘게 구매가 없습니다."
+    if kind == "high_rating_complaint":
+        return f"별점 4~5점 리뷰의 {d}에 불만이 담겨 있습니다."
+    if kind == "promotion":
+        return f"{x['start']} ~ {x['end']} 행사에서 {x['metric']}이 행사 전 {b}에서 행사 중 {d}으로 {moved}."
+    if kind in ("category_growth", "category_decline"):
+        return f"{name}의 {x['metric']}이 1년 전 {b}에서 최근 {d}로 {moved}."
+    if kind in ("negative_review_spike", "delivery_complaint", "quality_issue", "product_complaint"):
+        return f"{name}의 {x['metric']}이 평소 {b}에서 이 기간 {d}로 {moved}."
+    return f"{name}의 {x['metric']}이 {b}에서 {d}로 {moved}."
 
 
-def problem_with(summary, shown, ids):
-    """요약을 버려야 하는 이유. 문제가 없으면 None. shown은 LLM에 보낸 근거 문장이다."""
-    if not summary:
-        return "응답이 비어 있습니다."
-    bad = sorted(set(re.findall(r"[Kk]\d+", summary)) - set(ids))
-    if bad:
-        return f"근거에 없는 진단 ID가 있습니다 ({', '.join(bad)})."
-    known = numbers(shown)
-    values, percents = {v for v, _ in known}, {v for v, p in known if p}
-    bad = [f"{v:g}{'%' if p else ''}" for v, p in numbers(summary) if v not in (percents if p else values)]
-    if bad:
-        return f"근거에 없는 숫자가 있습니다 ({', '.join(bad)})."
-    word = re.search(CAUSAL, summary)
-    if word:
-        return f"원인을 판단하는 말이 있습니다 ({word.group()})."
-    word = re.search(OVERSTATED, summary)
-    if word:
-        return f"변화가 없다고 단정하는 말이 있습니다 ({word.group()})."
-    return None
+def cause_sentence(x):
+    """linked면 함께 변한 항목과 숫자, unknown이면 모른다는 말과 함께 변한 항목이 있는지."""
+    changed = [f"{c['label']} {fmt(c['before'], c['unit'])} → {fmt(c['during'], c['unit'])}"
+               for c in x["checks"] if c["changed"]]
+    if x["cause_level"] == "linked":
+        if changed:
+            text = f"같은 시기에 함께 변한 것은 {', '.join(changed)}입니다"
+        else:  # 확인 항목이 없는 행사 진단은 사실 문장의 첫 문장에 숫자가 있다
+            text = re.split(r"(?<=\.)\s+", x["cause_fact"])[0].rstrip(".")
+        return f"{text} (증명된 원인은 아닙니다)."
+    if x["type"] == "chronic_complaint":  # checks는 다른 상품과의 비교라서 변화가 아니다
+        return "원인은 모릅니다 — 다른 상품과의 비교라서, 시기에 따라 함께 변한 항목은 확인하지 않았습니다."
+    if changed:
+        return f"원인은 모릅니다 — 함께 변한 것은 {', '.join(changed)}입니다."
+    if x["checks"]:
+        return "원인은 모릅니다 — 확인한 항목 중 뚜렷하게 함께 변한 것은 없습니다."
+    return "원인은 모릅니다 — 함께 변했는지 확인한 항목은 없습니다."
 
 
-def summarize(question, found, client, model):
-    """(요약, 버린 이유). 둘 중 하나는 None이다."""
-    shown = "\n\n".join(llm_evidence(x) for x in found)
-    request = f"질문: {question}\n\n근거:\n{shown}"
-    content = request
-    for _ in range(2):  # 검사에 걸리면 이유를 알려 주고 한 번만 다시 쓰게 한다
-        try:
-            response = client.messages.create(model=model, max_tokens=4000, system=SYSTEM,
-                                              messages=[{"role": "user", "content": content}])
-        except Exception as error:  # 오류 내용에는 키나 요청이 섞일 수 있어 종류만 알린다
-            return None, f"LLM 호출에 실패했습니다 ({type(error).__name__})."
-        if response.stop_reason != "end_turn":
-            return None, f"응답이 끝까지 오지 않았습니다 ({response.stop_reason})."
-        summary = "".join(b.text for b in response.content if b.type == "text").strip()
-        why = problem_with(summary, shown, [x["id"] for x in found])
-        if not why:
-            return summary, None
-        content = f"{request}\n\n앞서 쓴 답:\n{summary}\n\n이 답은 쓸 수 없습니다. {why}\n같은 근거로 다시 써 주세요."
-    return None, why
+def summary(x, products):
+    return f"{change_sentence(x, products)} {cause_sentence(x)} {x['action']}"
 
 
 def make_client(key):
@@ -280,8 +272,10 @@ def select(intent, items, products):
     if intent["status"] == "not_in_data":
         return [], "이 데이터에 없는 내용이라 답할 수 없습니다.", False
     if intent["status"] == "unclear":
-        return [], "질문을 이해하지 못했습니다.", False
+        return [], UNCLEAR, False
     types, pids, cats = intent["types"], intent["products"], intent["categories"]
+    if intent["broad"] and not (pids or cats):
+        return [x for x in items if x["group"] == "problem"], "", True
     if pids or cats:
         found = [x for x in items if (x["product_id"] in pids if pids else x["category"] in cats)]
         if not found:
@@ -295,7 +289,7 @@ def select(intent, items, products):
         return on_type or found, "", False
     if types:
         return [x for x in items if x["type"] in types], "", False
-    return [x for x in items if x["group"] == "problem"], "", True
+    return [], UNCLEAR, False
 
 
 def within(found, period, items):
@@ -328,21 +322,23 @@ def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing=
         found, note, broad = select(intent, items, products)
         has_period = has_period or bool(intent["period"])
     period_lines = []
-    if intent and intent["period"] and intent["status"] == "ok":
+    if intent and intent["period"] and intent["status"] == "ok" and note != UNCLEAR:
         found, period_lines, applied = within(found, intent["period"], items)
-    out = [PERIOD_NOTICE] if has_period and not applied else []
+    refused = intent is not None and (intent["status"] != "ok" or note == UNCLEAR)  # 답하지 않을 때는 기간 안내도 뺀다
+    out = [PERIOD_NOTICE] if has_period and not applied and not refused else []
     out += lines
     if not found:
         if period_lines:
             out += period_lines
+        elif note == UNCLEAR:
+            out += [note, "이렇게 물어볼 수 있습니다:"] + [f"- {q}" for q in EXAMPLES]
         else:
             if "뚜렷한 문제를 찾지 못했습니다" not in note:
                 out.append("관련 진단이 없습니다.")
             out += [note] if note else []
         return "\n".join(out)
     limit = len(found) if broad else 3
-    summary, why = summarize(question, found[:limit], client, model) if client else (None, missing)
-    out.append(f"요약 (LLM 작성)\n{summary}" if summary else f"요약 없음: {why}")
+    out += ["요약"] + [f"[{x['id']}] {summary(x, products)}" for x in found[:limit]]
     if note:
         out.append(note)
     blocks = ["\n".join(out)]

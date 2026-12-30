@@ -1,9 +1,10 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from evaluate_answers import grade, load_questions
+from evaluate_answers import ROOT, grade, load_questions, parse_args
 
 SHELF = {"id": "K05", "start": "2026-07-19", "end": "2026-09-26", "type": "delivery_complaint", "product_id": "P0027", "category": "홈리빙", "cause_level": "linked"}
 SITE = {"id": "K02", "start": "2026-02-08", "end": "2026-03-07", "type": "negative_review_spike", "product_id": None, "category": None, "cause_level": "linked"}
@@ -51,6 +52,14 @@ class Grade(unittest.TestCase):
         other = {**SHELF, "id": "K99", "product_id": "P0001"}
         r = grade(row("delivery_complaint", "P0027"), [SHELF, other])
         self.assertEqual((r["found"], r["clean"]), (True, False))
+
+    def test_questions_option(self):
+        self.assertEqual(parse_args([]).questions, ROOT / "tests" / "questions.csv")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "other.csv"
+            path.write_text("question,expected_types,expected_target,expected_period,answer_kind\n새 질문,,,,none\n", encoding="utf-8")
+            args = parse_args(["--questions", str(path)])
+            self.assertEqual([r["question"] for r in load_questions(args.questions)], ["새 질문"])
 
     def test_questions_file(self):
         rows = load_questions()
