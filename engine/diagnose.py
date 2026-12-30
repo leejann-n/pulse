@@ -276,7 +276,7 @@ class Diagnosis:
                          checks=checks, cause_fact=fact, cause_guess=guess, cause_level=level, series=series, quotes=self.quotes(bad[bad["week"].between(a, b - 1)]),
                          impact={"label": "이 기간 구매 고객", "count": int(lines[lines["order_date"].between(lo, hi)]["customer_id"].nunique())},
                          action={"배송": "이 상품의 재고 위치와 출고 대기 기록을 확인하고, 상세 페이지의 도착 예정일을 실제에 맞추세요.",
-                                 "상품 품질": "이 기간에 나간 물량의 생산분을 확인하고, 같은 생산분은 출고를 멈추세요."}.get(topic, "리뷰를 읽고 공통된 불만부터 고치세요."),
+                                 "상품 품질": "이 기간에 나간 물량의 생산분을 확인하고, 불량이 확인되면 같은 생산분의 출고를 멈추세요."}.get(topic, "리뷰를 읽고 공통된 불만부터 고치세요."),
                          follow_up=f"{topic} 부정 리뷰 비율이 {p0:.0%} 안팎으로 돌아오는지 확인")
 
     @staticmethod

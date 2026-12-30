@@ -1,14 +1,13 @@
 """ask.py의 답을 tests/questions.csv의 질문으로 채점한다. ask.py는 바꾸지 않고 부르기만 한다.
 
 python evaluate_answers.py          LLM 없이 찾기와 원인 판정만 채점
-python evaluate_answers.py --llm    질문마다 3번씩 LLM으로 질문을 이해해 채점하고 output/answers.md에 저장
+python evaluate_answers.py --llm    질문마다 3번씩 LLM으로 질문을 이해해 채점하고 output/answers_(질문 파일 이름).md에 저장
 --questions 파일경로                 채점할 질문 파일 (기본값 tests/questions.csv)
 """
 import argparse
 import csv
 import sys
 import time
-from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -25,6 +24,11 @@ def load_questions(path=QUESTIONS):
         return list(csv.DictReader(f))
 
 
+def result_path(source):
+    """LLM 결과 파일. 질문 파일마다 따로 저장한다."""
+    return ROOT / "output" / f"answers_{source.stem}.md"
+
+
 # --- 채점 ---
 def grade(row, shown):
     """shown은 답에 나온 진단 목록. 해당 없는 항목은 None."""
@@ -32,7 +36,7 @@ def grade(row, shown):
         reasons = ["진단이 없어야 하는데 " + ", ".join(x["id"] for x in shown) + "을 내놓음"] if shown else []
         return {"found": None, "clean": None, "verdict": None, "none": not shown, "passed": not shown, "reasons": reasons}
     types, target = row["expected_types"].split("|"), row["expected_target"]
-    spans = understand.windows(row["expected_period"], date.max) if row["expected_period"] else None
+    spans = [understand.month_span(row["expected_period"])] if row["expected_period"] else None
     fits = lambda x: (x["type"] in types and (not target or target in (x["product_id"], x["category"]))
                       and (not spans or understand.gap(x, spans) == 0))
     hits = [x for x in shown if fits(x)]
@@ -131,8 +135,8 @@ def run_llm(rows, items, products, source):
               f"- 낱말 방식으로 돌아간 실행 {fallbacks}번"]
     head = ["# 질문별 LLM 실행 결과", "",
             f"`python evaluate_answers.py --llm`이 만든 파일. 질문 파일 `{source.name}`, 질문마다 {REPEAT}번 실행했다.", ""]
-    (ROOT / "output" / "answers.md").write_text("\n".join(head + stats + [""] + table + md) + "\n", encoding="utf-8")
-    print("\n[LLM]\n" + "\n".join(table + [""] + stats) + "\noutput/answers.md에 저장했습니다.")
+    result_path(source).write_text("\n".join(head + stats + [""] + table + md) + "\n", encoding="utf-8")
+    print("\n[LLM]\n" + "\n".join(table + [""] + stats) + f"\noutput/{result_path(source).name}에 저장했습니다.")
 
 
 def parse_args(argv=None):

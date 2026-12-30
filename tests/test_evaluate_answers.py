@@ -1,10 +1,15 @@
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from evaluate_answers import ROOT, grade, load_questions, parse_args
+import evaluate_answers
+from evaluate_answers import ROOT, grade, load_questions, parse_args, result_path
 
 SHELF = {"id": "K05", "start": "2026-07-19", "end": "2026-09-26", "type": "delivery_complaint", "product_id": "P0027", "category": "홈리빙", "cause_level": "linked"}
 SITE = {"id": "K02", "start": "2026-02-08", "end": "2026-03-07", "type": "negative_review_spike", "product_id": None, "category": None, "cause_level": "linked"}
@@ -60,6 +65,21 @@ class Grade(unittest.TestCase):
             path.write_text("question,expected_types,expected_target,expected_period,answer_kind\n새 질문,,,,none\n", encoding="utf-8")
             args = parse_args(["--questions", str(path)])
             self.assertEqual([r["question"] for r in load_questions(args.questions)], ["새 질문"])
+
+    def test_result_file_per_question_file(self):
+        self.assertEqual(result_path(ROOT / "tests" / "questions.csv"), ROOT / "output" / "answers_questions.md")
+        self.assertEqual(result_path(Path("x/questions_final.csv")), ROOT / "output" / "answers_questions_final.md")
+
+    def test_saved_file_name_is_printed(self):
+        reply = SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text="x")])
+        fake = SimpleNamespace(messages=SimpleNamespace(create=lambda **request: reply))
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(evaluate_answers.ask, "make_client", return_value=(fake, None)), \
+                mock.patch.object(evaluate_answers, "result_path", return_value=Path(tmp) / "answers_new.md"), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            evaluate_answers.run_llm([row("", kind="none")], *evaluate_answers.ask.load(), Path("new.csv"))
+        self.assertIn("output/answers_new.md에 저장했습니다.", out.getvalue())
 
     def test_questions_file(self):
         rows = load_questions()

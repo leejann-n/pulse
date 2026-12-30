@@ -30,6 +30,13 @@ class Find(unittest.TestCase):
     def test_unknown_subject_gets_nothing(self):
         self.assertEqual(ids("청바지 왜 안 팔려?"), [])
 
+    def test_no_substitute_diagnosis(self):
+        for q in ("조립식 선반 품질 어때?", "홈리빙 품질 불만 있어?"):
+            found, note = ask.find(q, ITEMS, PRODUCTS)
+            self.assertEqual(found, [], q)
+            self.assertIn("상품 품질 불만", note, q)
+            self.assertIn("찾지 못했습니다", note, q)
+
     def test_broad_and_topic(self):
         self.assertEqual(ids("지금 뭐가 문제야?"), [x["id"] for x in ITEMS if x["group"] == "problem"])
         self.assertEqual(ids("배송 불만 왜 늘었어?"), ["K02", "K05"])

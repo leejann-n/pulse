@@ -15,9 +15,14 @@ BY_ID = {x["id"]: x for x in ITEMS}
 END = date(2026, 11, 30)
 
 
-def reply(types=(), products=(), categories=(), period=None, status="ok", broad=False):
+def when(event=None, year=None, month=None, season=None, recent=False, other=None):
+    return {"event": event, "year": year, "month": month, "season": season, "recent": recent, "other": other}
+
+
+def reply(types=(), products=(), categories=(), period=None, status="ok", broad=False, topics=()):
     return json.dumps({"types": list(types), "products": list(products), "categories": list(categories),
-                       "period": period, "status": status, "broad": broad}, ensure_ascii=False)
+                       "topics": list(topics), "period": period or when(), "status": status, "broad": broad},
+                      ensure_ascii=False)
 
 
 class Fake:
@@ -67,9 +72,10 @@ class Understand(unittest.TestCase):
         self.assertNotIn("낱말 방식", text)
 
     def test_unknown_values_are_dropped(self):
-        client, text = answer(reply(["made_up", "quality_issue"], ["P9999"], ["가구"]))
+        client, text = answer(reply(["made_up", "quality_issue"], ["P9999", "P0091"]))
         self.assertEqual(shown(text), ["K04"])
-        for intent in (reply(["made_up"]), reply(products=["P9999"]), reply(categories=["가구"])):
+        for intent in (reply(["made_up"]), reply(products=["P9999"]), reply(categories=["가구"]),
+                       reply(topics=["소음"]), reply(["quality_issue"], ["P9999"])):  # 대상이 사라진 채 답하면 안 된다
             client, text = answer(intent)
             self.assertEqual(shown(text), [], intent)  # 넓은 질문으로 바뀌면 안 된다
             self.assertIn("이해하지 못했습니다", text)
@@ -85,7 +91,7 @@ class Understand(unittest.TestCase):
         self.assertEqual(sorted(shown(text)), sorted(x["id"] for x in ITEMS if x["group"] == "problem"))
 
     def test_nothing_picked_and_not_broad(self):
-        for intent in (reply(), reply(period="최근"), reply(period="2023-05")):
+        for intent in (reply(), reply(period=when(recent=True)), reply(period=when(year=2023))):
             _, text = answer(intent)
             self.assertEqual(shown(text), [], intent)
             self.assertIn("질문을 이해하지 못했습니다", text)
@@ -97,7 +103,7 @@ class Understand(unittest.TestCase):
 
     def test_no_period_notice_without_an_answer(self):
         for status in ("not_in_data", "unclear"):
-            _, text = answer(reply(period="최근", status=status), "요즘 광고비")
+            _, text = answer(reply(period=when(recent=True), status=status), "요즘 광고비")
             self.assertNotIn(ask.PERIOD_NOTICE, text, status)
 
     def test_broad_is_required(self):
@@ -119,8 +125,8 @@ class Understand(unittest.TestCase):
         self.assertEqual(client.calls[0]["model"], "other-model")
 
     def test_channel_description(self):
-        self.assertEqual(understand.TYPES["channel_conversion_gap"],
-                         "유입 경로(광고, 검색 등)별로 방문이 구매로 이어지는 정도의 차이. 광고 효과를 묻는 질문도 포함. 광고비 금액은 데이터에 없음")
+        for word in ("광고", "이메일", "광고비 금액은 데이터에 없음"):
+            self.assertIn(word, understand.TYPES["channel_conversion_gap"])
 
     def test_product_without_diagnosis(self):
         client, text = answer(reply(["quality_issue"], ["P0015"]))
@@ -149,55 +155,164 @@ class Understand(unittest.TestCase):
         self.assertIn("낱말 방식으로 찾았습니다: 키가 없습니다", text)
 
 
+class Matching(unittest.TestCase):
+    """유형, 대상, 주제에 모두 맞는 진단만 보여 준다."""
+
+    def test_no_substitute_when_type_differs(self):
+        _, text = answer(reply(["quality_issue"], ["P0027"]))
+        self.assertEqual(shown(text), [])
+        self.assertNotIn("[K", text)
+        self.assertIn("조립식 5단 선반의 품질 불만 급증에서는 뚜렷한 문제를 찾지 못했습니다", text)
+
+    def test_no_substitute_when_topic_differs(self):
+        _, text = answer(reply(["quality_issue", "product_complaint"], ["P0068"], topics=["상품 품질"]))
+        self.assertIn("저소음 서큘레이터의 상품 품질 불만에서는 뚜렷한 문제를 찾지 못했습니다", text)
+        _, text = answer(reply(["product_complaint"], categories=["여름가전"], topics=["상품 품질"]))
+        self.assertEqual(shown(text), [])
+        self.assertIn("여름가전의 상품 품질 불만에서는", text)
+        _, text = answer(reply(categories=["홈리빙"], topics=["가격"]))
+        self.assertEqual(shown(text), [])
+        self.assertIn("홈리빙의 가격 불만에서는", text)
+
+    def test_type_is_named_when_it_made_the_difference(self):
+        _, text = answer(reply(["quality_issue"], ["P0027"], topics=["배송"]))
+        self.assertEqual(shown(text), [])
+        self.assertIn("조립식 5단 선반의 배송 불만(품질 불만 급증)에서는", text)
+
+    def test_topic_filters(self):
+        _, text = answer(reply(["negative_review_spike", "delivery_complaint"], topics=["배송"]))
+        self.assertEqual(shown(text), ["K02", "K05"])
+        _, text = answer(reply(topics=["사이즈 및 사용성"]))
+        self.assertEqual(shown(text), ["K01"])
+        _, text = answer(reply(categories=["홈리빙"], topics=["배송"]))
+        self.assertEqual(shown(text), ["K05"])
+
+    def test_target_only_shows_its_diagnoses(self):
+        _, text = answer(reply(products=["P0027"]))
+        self.assertEqual(shown(text), ["K05"])
+
+    def test_topics_are_limited_to_the_list(self):
+        client, _ = answer(reply())
+        schema = client.calls[0]["output_config"]["format"]["schema"]
+        self.assertEqual(schema["properties"]["topics"]["items"]["enum"],
+                         ["배송", "상품 품질", "가격", "디자인", "사이즈 및 사용성", "고객 서비스", "포장", "기타"])
+        self.assertIn("topics", schema["required"])
+
+    def test_broad_is_ignored_when_something_is_named(self):
+        for intent, expected in ((reply(["promotion"], broad=True), ["K08", "K09"]),
+                                 (reply(topics=["사이즈 및 사용성"], broad=True), ["K01"]),
+                                 (reply(products=["P0091"], broad=True), ["K04"])):
+            _, text = answer(intent)
+            self.assertEqual(shown(text), expected, intent)
+
+    def test_a_named_target_is_not_unclear(self):
+        for intent, expected in ((reply(products=["P0027"], status="unclear"), ["K05"]),
+                                 (reply(categories=["뷰티"], status="unclear"), ["K10"]),
+                                 (reply(topics=["사이즈 및 사용성"], status="unclear"), ["K01"])):
+            _, text = answer(intent)
+            self.assertEqual(shown(text), expected, intent)
+        for intent in (reply(products=["P0027"], status="not_in_data"), reply(status="unclear"),
+                       reply(["quality_issue"], ["P9999"], status="unclear")):
+            _, text = answer(intent)
+            self.assertEqual(shown(text), [], intent)
+
+    def test_every_type_has_a_description_and_a_name(self):
+        self.assertEqual(set(understand.TYPES), set(understand.LABELS))
+        self.assertIn("출고 단계와 택배 이동 구간 중 어디서 늦어졌는지", understand.TYPES["delivery_complaint"])
+
+    def test_prompt_says_not_to_guess_a_type(self):
+        self.assertIn("어떤 종류의 일인지 말하지 않고", understand.SYSTEM)
+
+    def test_prompt_states_missing_values(self):
+        for word in ("건수", "재고", "예측", "추천", "not_in_data", "작년보다"):
+            self.assertIn(word, understand.SYSTEM)
+
+
 class Period(unittest.TestCase):
-    def windows(self, period):
-        return understand.windows(period, END)
+    START = date(2024, 12, 1)
+
+    def windows(self, **fields):
+        return understand.windows(when(**fields), self.START, END)
 
     def test_events_include_14_days_each_side(self):
-        self.assertEqual(self.windows("설"), [(date(2025, 1, 15), date(2025, 2, 12)), (date(2026, 2, 3), date(2026, 3, 3))])
-        self.assertEqual(self.windows("2025 블랙프라이데이"), [(date(2025, 11, 14), date(2025, 12, 12))])
-        self.assertEqual(self.windows("추석")[1], (date(2026, 9, 11), date(2026, 10, 9)))
+        self.assertEqual(self.windows(event="설"),
+                         [(date(2025, 1, 15), date(2025, 2, 12)), (date(2026, 2, 3), date(2026, 3, 3))])
+        self.assertEqual(self.windows(event="블랙프라이데이", year=2025), [(date(2025, 11, 14), date(2025, 12, 12))])
+        self.assertEqual(self.windows(event="추석", year="올해"), [(date(2026, 9, 11), date(2026, 10, 9))])
 
     def test_recent_counts_from_data_end(self):
-        self.assertEqual(self.windows("최근"), [(date(2026, 10, 2), END)])
+        self.assertEqual(self.windows(recent=True), [(date(2026, 10, 2), END)])
 
-    def test_months_and_years(self):
-        self.assertEqual(self.windows("2026-02"), [(date(2026, 2, 1), date(2026, 2, 28))])
-        self.assertIn((date(2025, 3, 1), date(2025, 3, 31)), self.windows("3월"))
-        self.assertEqual(self.windows("작년"), [(date(2025, 1, 1), date(2025, 12, 31))])
-        self.assertEqual(self.windows("지난달"), [(date(2026, 10, 1), date(2026, 10, 31))])
+    def test_months(self):
+        self.assertEqual(self.windows(month=11, year="작년"), [(date(2025, 11, 1), date(2025, 11, 30))])
+        self.assertEqual(self.windows(month=2, year=2026), [(date(2026, 2, 1), date(2026, 2, 28))])
+        self.assertEqual(self.windows(month=3), [(date(y, 3, 1), date(y, 3, 31)) for y in (2024, 2025, 2026)])
+        self.assertEqual(self.windows(month="지난달"), [(date(2026, 10, 1), date(2026, 10, 31))])
+        self.assertEqual(self.windows(month="이번 달"), [(date(2026, 11, 1), END)])
 
-    def test_unknown_period(self):
-        for value in ("옛날", "2026-13", ""):
-            self.assertIsNone(self.windows(value), value)
+    def test_years_and_seasons(self):
+        self.assertEqual(self.windows(year="작년"), [(date(2025, 1, 1), date(2025, 12, 31))])
+        self.assertEqual(self.windows(season="여름", year=2026), [(date(2026, 6, 1), date(2026, 8, 31))])
+        self.assertEqual(self.windows(season="겨울", year=2025), [(date(2025, 12, 1), date(2026, 2, 28))])
+        self.assertEqual(len(self.windows(season="봄")), 3)
+
+    def test_no_period(self):
+        self.assertIsNone(self.windows())
 
     def test_only_overlapping_diagnoses(self):
-        _, text = answer(reply(["negative_review_spike", "delivery_complaint"], period="설"), "설 택배")
+        _, text = answer(reply(["negative_review_spike", "delivery_complaint"], period=when(event="설")), "설 택배")
         self.assertEqual(shown(text), ["K02"])
         self.assertNotIn(ask.PERIOD_NOTICE, text)
-        _, text = answer(reply(["promotion"], period="블랙프라이데이"))
+        _, text = answer(reply(["promotion"], period=when(event="블랙프라이데이")))
         self.assertEqual(shown(text), ["K08"])
+        _, text = answer(reply(["promotion"], period=when(month=11, year="작년")), "작년 11월 행사")
+        self.assertEqual(shown(text), ["K08"])
+        self.assertNotIn(ask.PERIOD_NOTICE, text)
 
     def test_nothing_in_period_gives_nearest_in_one_line(self):
-        client, text = answer(reply(["delivery_complaint", "negative_review_spike"], period="최근"), "요즘 배송")
+        _, text = answer(reply(["delivery_complaint", "negative_review_spike"], period=when(recent=True),
+                               topics=["배송"]), "요즘 배송")
         self.assertIn("그 시기에는 뚜렷한 문제를 찾지 못했습니다", text)
+        self.assertIn("찾아본 것: 배송 불만", text)
         k05 = BY_ID["K05"]
         self.assertIn(f"가장 가까운 진단: {k05['title']} ({k05['start']} ~ {k05['end']})", text)
         self.assertEqual(shown(text), [])
         self.assertNotIn("[K", text)
 
     def test_period_outside_data(self):
-        _, text = answer(reply(["promotion"], period="2023-05"))
+        _, text = answer(reply(["promotion"], period=when(year=2023, month=5)))
         self.assertIn("그 시기의 데이터는 없습니다", text)
         self.assertEqual(shown(text), [])
 
-    def test_notice_only_when_period_not_applied(self):
-        _, text = answer(reply(["promotion"], period="옛날"), "옛날 행사")
-        self.assertIn(ask.PERIOD_NOTICE, text)
+    def test_unread_period_is_told(self):
+        _, text = answer(reply(["promotion"], period=when(other="지난주")), "지난주 행사")
+        self.assertIn("'지난주'라는 시기는 읽지 못해 반영하지 못했습니다", text)
+        self.assertEqual(shown(text), ["K08", "K09"])
+        _, text = answer(reply(["promotion"], period=when(year="작년", other="3분기")), "작년 3분기 행사")
+        self.assertIn("'3분기'라는 시기는 읽지 못해", text)
+        self.assertEqual(shown(text), ["K08"])
+        _, text = answer(reply(["promotion"], period=when(month=13)))
+        self.assertIn("'13월'이라는 시기는 읽지 못해", text)
+
+    def test_period_the_llm_missed_is_told(self):
         _, text = answer(reply(["product_sales_decline"], ["P0085"]), "작년 키보드")
         self.assertIn(ask.PERIOD_NOTICE, text)
-        _, text = answer(reply(["product_sales_decline"], ["P0085"], period="올해"), "올해 키보드")
+        _, text = answer(reply(["product_sales_decline"], ["P0085"], period=when(year="올해")), "올해 키보드")
         self.assertNotIn(ask.PERIOD_NOTICE, text)
+
+    def test_comparison_is_not_a_period(self):
+        for intent in (reply(["category_growth"], categories=["뷰티"]),
+                       reply(["category_growth"], categories=["뷰티"], period=when(year="작년"))):
+            _, text = answer(intent, "작년보다 화장품 잘 나가?")
+            self.assertEqual(shown(text), ["K10"], intent)
+            self.assertNotIn(ask.PERIOD_NOTICE, text)
+        _, text = answer(reply(["promotion"], period=when(year="작년")), "작년 행사가 지난달보다 나았어?")
+        self.assertEqual(shown(text), ["K08"])
+
+    def test_broken_period(self):
+        bad = json.loads(reply(["promotion"]))
+        bad["period"] = "설"
+        self.assertIn("읽을 수 없습니다", answer(json.dumps(bad))[1])
 
 
 class Basis(unittest.TestCase):

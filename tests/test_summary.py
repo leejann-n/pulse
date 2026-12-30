@@ -82,6 +82,14 @@ class Summary(unittest.TestCase):
         self.assertIn("1.9%", sentences(BY_ID["K11"])[0])
         self.assertIn("37.9%", sentences(BY_ID["K15"])[0])
 
+    def test_all_channels_from_high_to_low(self):
+        expected = "이메일 6.0%, 직접방문 5.6%, 검색 4.7%, 제휴 3.3%, SNS광고 1.9%"
+        self.assertIn(expected, sentences(BY_ID["K11"])[0])
+        self.assertIn(expected, ask.evidence(BY_ID["K11"]))
+
+    def test_quality_action_does_not_assume_a_defect(self):
+        self.assertIn("불량이 확인되면 같은 생산분의 출고를 멈추세요", BY_ID["K04"]["action"])
+
     def test_answer_has_summary_without_llm(self):
         text = ask.answer("할인 행사 효과 있었어?", ITEMS, PRODUCTS)
         for i in ("K08", "K09"):

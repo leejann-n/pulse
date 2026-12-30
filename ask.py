@@ -13,7 +13,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from understand import gap, understand, windows
+from understand import COMPARE, LABELS, gap, understand, windows
 
 ROOT = Path(__file__).parent
 DEFAULT_MODEL = "claude-haiku-5-5"
@@ -87,45 +87,62 @@ def unknown_words(words):
     return [w for w in words if w not in COMMON_EXACT and not any(w.startswith(k) for k in known)]
 
 
+def matching(items, types, pids, cats, topics):
+    """(유형, 대상, 주제에 모두 맞는 진단, 대상과 주제만 맞는 진단). 안 맞는 진단으로 대신하지 않는다."""
+    target = [x for x in items if (x["product_id"] in pids if pids else not cats or x["category"] in cats)]
+    about = [x for x in target if not topics or x["topic"] in topics]
+    found = [x for x in about if not types or x["type"] in types]
+    if cats and not (pids or types or topics):  # 카테고리만 물으면 카테고리 진단을 먼저 보여 준다
+        found = [x for x in found if not x["product_id"]] or found
+    return found, about
+
+
+def searched(products, types, pids, cats, topics, found, about):
+    """무엇을 찾아봤는지. 유형은 그것 때문에 걸러졌을 때만 덧붙인다."""
+    subject = ", ".join([products[p] for p in pids[:3]] or cats) + (" 등" if len(pids) > 3 else "")
+    labels = "·".join(LABELS[t] for t in types)
+    what = f"{', '.join(topics)} 불만" if topics else ""
+    if labels and ((about and not found) or not (subject or topics)):
+        what = f"{what}({labels})" if what else labels
+    return f"{subject}의 {what}" if subject and what else subject or what
+
+
+def not_found(what):
+    return f"{what}에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다."
+
+
 def find(question, items, products):
-    """(관련 진단 목록, 안내 문장)을 돌려준다. 확실하지 않으면 비워 둔다."""
+    """낱말 방식. (관련 진단 목록, 안내 문장)을 돌려준다. 확실하지 않으면 비워 둔다."""
     if has(question, OUTSIDE):
         return [], "이 데이터에는 우리 쇼핑몰의 기록만 있습니다."
     words = re.findall(r"[0-9a-z가-힣]+", question.lower())
     topics = [t for t, k in TOPICS.items() if has(question, k)]
-
+    types = next((types for keywords, types in TYPES if has(question, keywords)), [])
     pids = named_products(words, products)
-    if pids:
-        found = [x for x in items if x["product_id"] in pids]
-        if not found:
-            names = ", ".join(products[p] for p in pids[:3]) + (" 등" if len(pids) > 3 else "")
-            return [], f"{names}에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다."
-        on_topic = [x for x in found if x["topic"] in topics]
-        if topics and not on_topic:
-            return found, f"'{', '.join(topics)}' 주제의 진단은 없습니다. 같은 상품의 다른 진단을 보여 줍니다."
-        return on_topic or found, ""
+    cats = [] if pids else [c for c, k in CATEGORIES.items() if has(question, k)]
 
-    cats = [c for c, k in CATEGORIES.items() if has(question, k)]
-    if cats:
-        found = [x for x in items if x["category"] in cats]
-        return [x for x in found if not x["product_id"]] or found, ""
+    if not (pids or cats):
+        unknown = unknown_words(words)
+        if unknown:
+            return [], f"'{', '.join(unknown)}'에 해당하는 상품이나 주제를 찾지 못했습니다."
+        if not (topics or types):
+            return ([x for x in items if x["group"] == "problem"] if has(question, BROAD) else []), ""
 
-    unknown = unknown_words(words)
-    if unknown:
-        return [], f"'{', '.join(unknown)}'에 해당하는 상품이나 주제를 찾지 못했습니다."
-    if topics:
-        return [x for x in items if x["topic"] in topics], ""
-    for keywords, types in TYPES:
-        if has(question, keywords):
-            return [x for x in items if x["type"] in types], ""
-    if has(question, BROAD):
-        return [x for x in items if x["group"] == "problem"], ""
-    return [], ""
+    found, about = matching(items, types, pids, cats, topics)
+    if found:
+        return found, ""
+    return [], not_found(searched(products, types, pids, cats, topics, found, about))
 
 
 # --- 근거 ---
 def fmt(value, unit):
     return f"{value * 100:.1f}%" if unit == "%" else f"{value:.1f}{unit}"
+
+
+def channel_rates(x):
+    """모든 유입 경로의 전환율을 높은 순서로."""
+    bars = sorted(x["bars"], key=lambda bar: -bar["value"])
+    return ", ".join(f"{bar['label']} {fmt(bar['value'], '%')}" for bar in bars)
 
 
 def metric_line(x):
@@ -135,8 +152,7 @@ def metric_line(x):
     if kind in ("repeat_purchase_gap", "dormant_customers", "high_rating_complaint"):
         text = d
     elif kind == "channel_conversion_gap":
-        label = {round(bar["value"], 4): bar["label"] for bar in x["bars"]}
-        text = f"{label[round(before, 4)]} {b} / {label[round(during, 4)]} {d}"
+        text = channel_rates(x)
     elif kind == "new_vs_existing":
         text = f"첫 구매 {b} / 재구매 {d}"
     elif kind == "category_seasonality":
@@ -212,9 +228,7 @@ def change_sentence(x, products):
         months = f"{x['months'][0]}~{x['months'][-1]}월"
         return f"{name}의 {x['metric']}은 {months}에 {d}, 다른 달에 {b}입니다."
     if kind == "channel_conversion_gap":
-        label = {round(bar["value"], 4): bar["label"] for bar in x["bars"]}
-        return (f"{x['metric']}은 {label[round(during, 4)]} 방문이 {d}, "
-                f"{label[round(before, 4)]} 방문이 {b}입니다.")
+        return f"{x['metric']}은 {channel_rates(x)}입니다."
     if kind == "repeat_purchase_gap":
         return f"{x['metric']}은 {d}입니다."
     if kind == "new_vs_existing":
@@ -268,35 +282,29 @@ def make_client(key):
 
 # --- 답 ---
 def select(intent, items, products):
-    """LLM이 고른 뜻으로 진단을 고른다. (진단 목록, 안내 문장, 넓은 질문인지). 시기는 여기서 보지 않는다."""
+    """LLM이 고른 뜻으로 진단을 고른다. 시기는 여기서 보지 않는다.
+
+    (진단 목록, 안내 문장, 넓은 질문인지, 무엇을 찾아봤는지)를 돌려준다.
+    """
     if intent["status"] == "not_in_data":
-        return [], "이 데이터에 없는 내용이라 답할 수 없습니다.", False
+        return [], "이 데이터에 없는 내용이라 답할 수 없습니다.", False, ""
     if intent["status"] == "unclear":
-        return [], UNCLEAR, False
-    types, pids, cats = intent["types"], intent["products"], intent["categories"]
-    if intent["broad"] and not (pids or cats):
-        return [x for x in items if x["group"] == "problem"], "", True
-    if pids or cats:
-        found = [x for x in items if (x["product_id"] in pids if pids else x["category"] in cats)]
-        if not found:
-            names = ", ".join([products[p] for p in pids[:3]] or cats)
-            return [], f"{names}에서는 뚜렷한 문제를 찾지 못했습니다. 문제가 없다는 뜻은 아닙니다.", False
-        on_type = [x for x in found if x["type"] in types]
-        if types and not on_type:
-            return found, "질문한 유형의 진단은 없습니다. 같은 대상의 다른 진단을 보여 줍니다.", False
-        if not types and not pids:
-            on_type = [x for x in found if not x["product_id"]]
-        return on_type or found, "", False
-    if types:
-        return [x for x in items if x["type"] in types], "", False
-    return [], UNCLEAR, False
+        return [], UNCLEAR, False, ""
+    picked = [intent[k] for k in ("types", "products", "categories", "topics")]
+    if not any(picked):  # 넓은 질문은 유형, 대상, 주제가 모두 없을 때만 인정한다
+        if intent["broad"]:
+            return [x for x in items if x["group"] == "problem"], "", True, "쇼핑몰의 문제"
+        return [], UNCLEAR, False, ""
+    found, about = matching(items, *picked)
+    what = searched(products, *picked, found, about)
+    return found, "" if found else not_found(what), False, what
 
 
-def within(found, period, items):
+def within(found, period, items, what):
     """시기와 겹치는 진단만 남긴다. (진단 목록, 안내 문장들, 시기를 반영했는지)"""
-    end = date.fromisoformat(max(x["end"] for x in items))
     start = date.fromisoformat(min(x["start"] for x in items))
-    spans = windows(period, end)
+    end = date.fromisoformat(max(x["end"] for x in items))
+    spans = windows(period, start, end)
     if spans is None:
         return found, [], False
     if not any(a <= end and b >= start for a, b in spans):
@@ -305,28 +313,35 @@ def within(found, period, items):
     if kept or not found:
         return kept, [], True
     near = min(found, key=lambda x: gap(x, spans))
-    return [], ["그 시기에는 뚜렷한 문제를 찾지 못했습니다.",
+    return [], ["그 시기에는 뚜렷한 문제를 찾지 못했습니다.", f"찾아본 것: {what}",
                 f"가장 가까운 진단: {near['title']} ({near['start']} ~ {near['end']})"], True
+
+
+def unread_notice(word):
+    last = word[-1]
+    final = "가" <= last <= "힣" and (ord(last) - ord("가")) % 28  # 받침이 있으면 '이라는'
+    return f"'{word}'{'이라는' if final else '라는'} 시기는 읽지 못해 반영하지 못했습니다."
 
 
 def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing="LLM을 연결하지 않았습니다."):
     """화면에 출력할 답 전체. client가 없으면 missing을 알리고 낱말 방식으로 찾아 근거만 보여 준다."""
     intent, why_not = understand(question, products, list(CATEGORIES), client, model) if client else (None, missing)
-    has_period = bool(PERIOD.search(question))
-    lines, applied, broad = [], False, False
+    plain = COMPARE.sub(" ", question)  # "작년보다"처럼 비교하는 말은 시기로 보지 않는다
+    has_period = bool(PERIOD.search(plain))
+    lines, period_lines, broad, notices = [], [], False, []
     if intent is None:  # 낱말 방식. 시기는 반영하지 못하므로 기간 표현을 빼고 찾는다
         lines.append(f"낱말 방식으로 찾았습니다: {why_not}")
-        found, note = find(PERIOD.sub(" ", question), items, products)
+        found, note = find(PERIOD.sub(" ", plain), items, products)
         broad = has(question, BROAD)
+        notices = [PERIOD_NOTICE] if has_period else []
     else:
-        found, note, broad = select(intent, items, products)
-        has_period = has_period or bool(intent["period"])
-    period_lines = []
-    if intent and intent["period"] and intent["status"] == "ok" and note != UNCLEAR:
-        found, period_lines, applied = within(found, intent["period"], items)
-    refused = intent is not None and (intent["status"] != "ok" or note == UNCLEAR)  # 답하지 않을 때는 기간 안내도 뺀다
-    out = [PERIOD_NOTICE] if has_period and not applied and not refused else []
-    out += lines
+        found, note, broad, what = select(intent, items, products)
+        if intent["status"] == "ok" and note != UNCLEAR:  # 답하지 않을 때는 기간 안내도 뺀다
+            found, period_lines, applied = within(found, intent["period"], items, what)
+            notices = [unread_notice(word) for word in intent["period"]["unread"]]
+            if has_period and not applied and not notices:
+                notices = [PERIOD_NOTICE]
+    out = notices + lines
     if not found:
         if period_lines:
             out += period_lines
@@ -339,8 +354,6 @@ def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing=
         return "\n".join(out)
     limit = len(found) if broad else 3
     out += ["요약"] + [f"[{x['id']}] {summary(x, products)}" for x in found[:limit]]
-    if note:
-        out.append(note)
     blocks = ["\n".join(out)]
     blocks += [evidence(x) for x in found[:limit]]
     if len(found) > limit:
