@@ -1,8 +1,10 @@
-"""터미널에서 질문을 받아 관련 진단을 찾고, 진단 ID와 근거를 보여 준다. LLM은 쓰지 않는다.
+"""터미널에서 질문을 받아 관련 진단을 찾고, 요약과 근거를 보여 준다.
 
     python ask.py "키보드 판매 왜 줄었어?"
 
 입력은 output/insights.json과 data/raw/products.csv(상품 이름)뿐이다.
+찾기, 근거, 원인 판정은 코드가 하고 LLM은 요약 문장만 쓴다.
+.env에 ANTHROPIC_API_KEY가 없으면 근거만 보여 준다. 모델은 PULSE_MODEL로 바꾼다.
 """
 import csv
 import json
@@ -11,6 +13,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+DEFAULT_MODEL = "claude-haiku-5-5"
+SYSTEM = """당신은 쇼핑몰 진단 결과를 쉬운 한국어로 요약합니다.
+주어진 근거만 보고 질문에 2~3문장으로 답하세요.
+- 무엇이 언제 얼마나 달라졌는지만 씁니다. 원인 판정은 화면에 따로 나오므로 쓰지 않습니다. 원인을 아는지 모르는지도 말하지 않습니다.
+- '원인', '이유', '때문', '탓', '덕분', '인해', '영향', '효과', '가능성', '추정' 같은 말을 쓰지 않습니다.
+- 숫자는 근거에 적힌 그대로 씁니다. 계산, 반올림, 단위 바꾸기를 하지 않습니다.
+- 진단 ID는 근거에 있는 것만 [K05] 형식으로 씁니다.
+- 근거로 답할 수 없는 부분은 아예 쓰지 않습니다. 모른다는 말이나 '왜'에 대한 말을 덧붙이지 않습니다.
+- '뚜렷한 변화 없음' 아래의 항목은 숫자 없이 이름만 모아 '…에는 뚜렷한 변화가 없습니다'라고 씁니다.
+- 목록이나 제목 없이 문장으로만 씁니다."""
+CAUSAL = "원인|이유|왜|때문|탓|덕분|인해|영향|효과|가능성|추정"  # 요약에 있으면 판정을 바꿀 수 있어 버린다
+OVERSTATED = r"그대로|(?<!뚜렷한 )변화(?:가|는)? 없"  # 작은 차이를 없다고 단정하는 말
 
 OUTSIDE = ["경쟁사", "타사", "다른 쇼핑몰", "다른 가게"]  # 이 데이터에 없는 대상
 CATEGORIES = {"패션의류": ["패션", "의류"], "홈리빙": ["홈리빙"], "뷰티": ["뷰티"],
@@ -175,9 +189,72 @@ def evidence(x, guess=True):
     return "\n".join(lines)
 
 
+# --- 요약 ---
+def read_env(path):
+    """.env에서 이름과 값을 읽는다. 값은 화면에 출력하지 않는다."""
+    if not path.exists():
+        return {}
+    found = re.findall(r"""(?m)^[ \t]*(?:export[ \t]+)?(\w+)[ \t]*=[ \t]*(?:"([^"\n]*)"|'([^'\n]*)'|([^\s#]*))""",
+                       path.read_text(encoding="utf-8-sig"))
+    return {name: a or b or c for name, a, b, c in found if a or b or c}
+
+
+def numbers(text):
+    """(숫자, % 여부) 목록. 50%와 50.0%는 같은 값이다."""
+    text = re.sub(r"K\d+", " ", text)
+    return [(float(n.replace(",", "")), bool(p)) for n, p in re.findall(r"(\d+(?:,\d{3})*(?:\.\d+)?)\s*(%|퍼센트)?", text)]
+
+
+def problem_with(summary, shown, ids):
+    """요약을 버려야 하는 이유. 문제가 없으면 None. shown은 LLM에 보낸 근거 문장이다."""
+    if not summary:
+        return "응답이 비어 있습니다."
+    bad = sorted(set(re.findall(r"[Kk]\d+", summary)) - set(ids))
+    if bad:
+        return f"근거에 없는 진단 ID가 있습니다 ({', '.join(bad)})."
+    known = numbers(shown)
+    values, percents = {v for v, _ in known}, {v for v, p in known if p}
+    bad = [f"{v:g}{'%' if p else ''}" for v, p in numbers(summary) if v not in (percents if p else values)]
+    if bad:
+        return f"근거에 없는 숫자가 있습니다 ({', '.join(bad)})."
+    word = re.search(CAUSAL, summary)
+    if word:
+        return f"원인을 판단하는 말이 있습니다 ({word.group()})."
+    word = re.search(OVERSTATED, summary)
+    if word:
+        return f"변화가 없다고 단정하는 말이 있습니다 ({word.group()})."
+    return None
+
+
+def summarize(question, found, client, model):
+    """(요약, 버린 이유). 둘 중 하나는 None이다."""
+    shown = "\n\n".join(evidence(x, guess=False) for x in found)
+    try:
+        response = client.messages.create(model=model, max_tokens=4000, system=SYSTEM,
+                                          messages=[{"role": "user", "content": f"질문: {question}\n\n근거:\n{shown}"}])
+    except Exception as error:  # 오류 내용에는 키나 요청이 섞일 수 있어 종류만 알린다
+        return None, f"LLM 호출에 실패했습니다 ({type(error).__name__})."
+    if response.stop_reason != "end_turn":
+        return None, f"응답이 끝까지 오지 않았습니다 ({response.stop_reason})."
+    summary = "".join(b.text for b in response.content if b.type == "text").strip()
+    why = problem_with(summary, shown, [x["id"] for x in found])
+    return (None, why) if why else (summary, None)
+
+
+def make_client(key):
+    """(클라이언트, 만들지 못한 이유)"""
+    if not key:
+        return None, ".env에 ANTHROPIC_API_KEY가 없습니다."
+    try:
+        import anthropic
+    except ImportError:
+        return None, "anthropic 라이브러리가 없습니다 (pip install anthropic)."
+    return anthropic.Anthropic(api_key=key, timeout=30, max_retries=1), None
+
+
 # --- 답 ---
-def answer(question, items, products):
-    """화면에 출력할 답 전체."""
+def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing="LLM을 연결하지 않았습니다."):
+    """화면에 출력할 답 전체. client가 없으면 missing을 알리고 근거만 보여 준다."""
     rest = PERIOD.sub(" ", question)  # 기간 표현은 빼고 찾는다
     out = [PERIOD_NOTICE] if rest != question else []
     found, note = find(rest, items, products)
@@ -185,10 +262,12 @@ def answer(question, items, products):
         no_problem = "찾지 못했습니다" in note and "문제가 없다는" in note
         out += [note] if no_problem else ["관련 진단이 없습니다."] + ([note] if note else [])
         return "\n".join(out)
+    limit = len(found) if has(question, BROAD) else 3
+    summary, why = summarize(question, found[:limit], client, model) if client else (None, missing)
+    out.append(f"요약 (LLM 작성)\n{summary}" if summary else f"요약 없음: {why}")
     if note:
         out.append(note)
-    limit = len(found) if has(question, BROAD) else 3
-    blocks = ["\n".join(out)] if out else []
+    blocks = ["\n".join(out)]
     blocks += [evidence(x) for x in found[:limit]]
     if len(found) > limit:
         blocks.append(f"그 밖의 관련 진단: {', '.join(x['id'] for x in found[limit:])}")
@@ -198,7 +277,9 @@ def answer(question, items, products):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     question = " ".join(sys.argv[1:]).strip() or input("질문: ").strip()
-    print(answer(question, *load()))
+    env = read_env(ROOT / ".env")
+    client, missing = make_client(env.get("ANTHROPIC_API_KEY"))
+    print(answer(question, *load(), client=client, model=env.get("PULSE_MODEL", DEFAULT_MODEL), missing=missing))
 
 
 if __name__ == "__main__":

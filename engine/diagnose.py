@@ -17,6 +17,17 @@ MIN_STEP = 14      # 판매 변화로 볼 최소 점수
 TOPIC_TYPE = {"배송": "delivery_complaint", "상품 품질": "quality_issue"}
 
 
+def basket_sentence(first, repeat):
+    """첫 구매와 재구매에서 한 번에 담는 개수가 뚜렷하게 다를 때만 문장을 만든다. 아니면 빈 문자열."""
+    a, b = first.mean(), repeat.mean()
+    if min(len(first), len(repeat)) < 30 or max(a, b) / min(a, b) < 1.1:
+        return ""
+    se = np.sqrt(first.var() / len(first) + repeat.var() / len(repeat))
+    if not abs(b - a) > 3 * se:
+        return ""
+    return f"한 번에 담는 상품 개수는 첫 구매 평균 {a:.1f}개, 재구매 평균 {b:.1f}개입니다."
+
+
 class Diagnosis:
     def __init__(self, t, reviews):
         self.t, self.r = t, reviews
@@ -297,9 +308,11 @@ class Diagnosis:
         b = b.assign(total=b["total_amount"].astype(int), first=~b["customer_id"].duplicated())
         m = b.groupby("first")["total"].mean()
         if m[False] / m[True] > 1.1:
+            qty = b["order_id"].map(self.l.groupby("order_id")["quantity"].sum())
+            basket = basket_sentence(qty[b["first"]].dropna(), qty[~b["first"]].dropna())
             self.add("new_vs_existing", f"재구매 주문은 첫 구매보다 {m[False] / m[True] - 1:.0%} 큽니다", 20, group="structure", metric="평균 주문 금액(천원)",
                      value=float(m[False] / m[True]), before=float(m[True] / 1000), during=float(m[False] / 1000),
-                     cause_fact="한 번에 담는 상품 수가 다릅니다. 고객이 달라진 것인지, 많이 사는 고객만 남은 것인지는 구분하지 못했습니다.",
+                     cause_fact=f"{basket} 고객이 달라진 것인지, 많이 사는 고객만 남은 것인지는 구분하지 못했습니다.".strip(),
                      action="첫 구매 뒤 함께 사기 좋은 상품을 추천해 보세요.", follow_up="두 번째 주문의 상품 수")
         gap = (self.end - o.groupby("customer_id")["order_date"].max()).dt.days
         share = (gap >= 180).mean()
