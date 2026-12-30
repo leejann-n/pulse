@@ -45,6 +45,8 @@ if __name__ == "__main__":
                   "quiet_alarms": sum(len(x["false_alarms"]) for x in off),
                   "cause_ok": sum(x["cause_ok"] for x in on), "cause_total": sum(x["cause_total"] for x in on),
                   "size_wrong": sum("S11" in x["size_wrong"] for x in on)},
+        # 질문 답변 시험 결과는 기록 파일에서만 가져온다
+        "exams": json.loads((ROOT / "tests" / "exam_history.json").read_text(encoding="utf-8"))["exams"],
     }
     html = (ROOT / "web" / "template.html").read_text(encoding="utf-8")
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

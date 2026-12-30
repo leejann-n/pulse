@@ -1,0 +1,9 @@
+{
+  "설명": "처음 보는 질문으로 한 질문 답변 시험 기록. 3번씩 실행해 2번 이상 맞으면 통과. 시험을 다시 하면 여기에 더한다.",
+  "exams": [
+    {"date": "2026-12-30", "file": "tests/questions_final.csv", "passed": 11, "total": 15, "need": 12, "result": "불합격",
+     "none_questions": 5, "wrong_on_none": 6},
+    {"date": "2026-12-30", "file": "tests/questions_final2.csv", "passed": 18, "total": 20, "need": 16, "result": "합격",
+     "none_questions": 8, "wrong_on_none": 0, "model": "claude-sonnet-5-6"}
+  ]
+}

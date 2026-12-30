@@ -27,6 +27,10 @@ python validate_data.py          # 데이터 검증
 python evaluate.py               # 진단과 채점, output/ 갱신
 python evaluate.py --seeds 10    # 새 쇼핑몰 20곳으로 시험. 몇 분 걸린다
 python build_page.py             # output/index.html 생성
+python serve.py                  # 질문창이 있는 화면, http://127.0.0.1:8000
+python ask.py "질문"             # 터미널에서 질문
+python -m unittest discover -s tests   # 테스트
+python evaluate_answers.py       # 질문 답변 채점. --llm을 붙이면 API 비용이 나간다
 ```
 
 ## 고친 뒤 확인
@@ -34,6 +38,7 @@ python build_page.py             # output/index.html 생성
 - `datagen/`: `generate_data.py`, `validate_data.py` 실행. "모든 검증 통과"가 나와야 한다.
 - `engine/`: `evaluate.py` 실행. 기준은 찾은 상황 15/15, 오탐 0이다. 나빠지면 숨기지 말고 알린다.
 - `web/`: `build_page.py` 실행 후 화면 확인. `output/index.html`이 아니라 `web/template.html`을 고친다.
+- `ask.py`, `understand.py`, `serve.py`: 테스트 실행. 화면과 터미널의 답은 `ask.respond` 하나에서 나온다.
 
 ## 코드 방식
 
@@ -50,4 +55,4 @@ python build_page.py             # output/index.html 생성
 
 1. (완료) `ask.py`: 터미널에서 질문을 받아 관련 진단을 찾고, 진단 ID와 함께 답한다. LLM은 질문 이해에만 쓰고 답은 코드가 쓴다. API 키가 없으면 LLM 없이 근거만 보여 준다.
 2. (완료) 답변 채점: 모르는 원인을 모른다고 하는지, 없는 숫자를 만들지 않는지, 관련 진단이 없는 질문에 없다고 하는지 시험한다.
-3. 화면에 질문창 추가: API 키가 브라우저에 노출되지 않도록 서버를 거친다.
+3. (만듦, `web-ask` 브랜치에서 화면 확인 대기) 화면에 질문창 추가: API 키가 브라우저에 노출되지 않도록 서버를 거친다.

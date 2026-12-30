@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import ask
+import understand
 
 ITEMS, PRODUCTS = ask.load()
 BY_ID = {x["id"]: x for x in ITEMS}
@@ -89,6 +90,19 @@ class Summary(unittest.TestCase):
 
     def test_quality_action_does_not_assume_a_defect(self):
         self.assertIn("불량이 확인되면 같은 생산분의 출고를 멈추세요", BY_ID["K04"]["action"])
+
+    def test_period_is_written_for_dated_diagnoses(self):
+        self.assertTrue(sentences(BY_ID["K03"])[0].startswith("2026년 6월 14일부터 11월 30일까지, "))
+        self.assertTrue(sentences(BY_ID["K02"])[0].startswith("2026년 2월 8일부터 3월 7일까지, "))
+        self.assertTrue(sentences(BY_ID["K08"])[0].startswith("2025년 11월 17일부터 11월 30일까지"))
+        for x in ITEMS:  # 전체 기간을 보는 진단과 해마다 반복되는 계절 진단은 쓰지 않는다
+            dated = not (x["group"] == "structure" or x["type"] in ("chronic_complaint", "category_seasonality"))
+            self.assertEqual("일부터" in sentences(x)[0], dated, x["id"])
+
+    def test_dormant_count(self):
+        first = sentences(BY_ID["K15"])[0]
+        self.assertIn(f"37.9%({BY_ID['K15']['impact']['count']:,}명)", first)
+        self.assertIn("인원수", understand.TYPES["dormant_customers"])
 
     def test_answer_has_summary_without_llm(self):
         text = ask.answer("할인 행사 효과 있었어?", ITEMS, PRODUCTS)

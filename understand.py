@@ -22,7 +22,7 @@ TYPES = {  # 유형마다 "이 진단으로 답할 수 있는 것"을 LLM에 알
     "channel_conversion_gap": "유입 경로(광고, 검색, 이메일 등)별로 방문이 구매로 이어지는 정도, 어느 경로가 높고 낮은지, 광고 경로의 효과. 광고비 금액은 데이터에 없음",
     "repeat_purchase_gap": "상위 단골 고객이 차지하는 주문 비중",
     "new_vs_existing": "첫 구매와 재구매의 주문 금액 비교",
-    "dormant_customers": "오랫동안 구매가 없는 고객의 비율",
+    "dormant_customers": "오랫동안 구매가 없는 고객의 비율과 인원수",
     "high_rating_complaint": "별점이 높은 리뷰에도 불만이 담겨 있는지",
 }
 LABELS = {  # 답에서 "무엇을 찾아봤는지" 말할 때 쓰는 짧은 이름

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PULSE</title>
+<link rel="icon" href="data:,">
 <meta name="claude:search" content="온라인 쇼핑몰의 판매, 배송, 리뷰 기록에서 문제를 찾고 원인을 어디까지 아는지 구분해 보여 주는 진단 화면. 24개월 시간표에서 문제를 고르면 추이, 함께 확인한 기록, 실제 리뷰, 할 일이 나온다. 가상 쇼핑몰 데이터로 만든 커머스 분석 대시보드 시제품.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
@@ -29,12 +30,27 @@ button.row:hover{background:var(--soft)}button.row[aria-pressed=true]{background
 .ax{position:relative;height:28px;font-size:13px;color:var(--sub)}.ax i{position:absolute;font-style:normal;padding:4px 0 0 4px;white-space:nowrap}
 #flow{display:block;width:100%;height:84px;overflow:visible}
 .key{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:14px;align-items:center}
+#ask{margin-top:28px;border-top:2px solid var(--ink);padding-top:16px}#ask [hidden]{display:none}#ask label{display:block;font-weight:600;margin-bottom:8px}
+.in{display:flex;flex-wrap:wrap;gap:8px}.in input{flex:1 1 240px;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--ink);border-radius:0;padding:10px 12px;min-height:48px}
+.in button{background:var(--ink);color:var(--bg);font-weight:600;padding:0 22px;min-height:48px;text-align:center}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ex button,.more,.pick button{border:1.5px solid var(--plane);padding:6px 12px;min-height:40px;font-size:14px}
+.ex button:hover,.more:hover,.pick button:hover{border-color:var(--ink);background:var(--soft)}#ask button:disabled{opacity:.45;cursor:default}
+#ans:not(:empty){margin-top:18px}#ans>p{margin-top:6px}.card{background:var(--soft);padding:18px;margin-top:12px}.card h3{font-size:19px;line-height:1.4;margin:10px 0 6px}
+.ev{margin-top:12px;border-top:1px solid var(--plane);padding-top:8px;font-size:14px;color:var(--sub)}.ev p{white-space:pre-wrap}.card .more{margin-top:12px;background:var(--bg)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.flash{outline:4px solid var(--mark);outline-offset:6px}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row span:first-child{padding:10px 8px 0}.track{height:32px}.bar{top:6px;height:18px}.ax i:nth-child(even){display:none}}
 </style>
 <header class="w">
 <div class="top"><b>PULSE</b><small id="shop"></small></div>
 <h1 id="head"></h1>
 <p class="lead"><strong>No guess. Just evidence.</strong><br>판매, 배송, 반품, 리뷰 기록을 맞춰 보고 함께 변한 것이 있을 때만 원인을 말합니다. 없으면 모른다고 적고, 무엇을 확인했는지 남깁니다.</p>
+<div id="ask">
+<p id="askoff" hidden>질문하려면 <code>python serve.py</code>를 실행하세요</p>
+<form id="askf" hidden><label for="q">쇼핑몰 기록에 물어보기</label>
+<div class="in"><input id="q" maxlength="200" autocomplete="off" placeholder="궁금한 것을 적어 주세요"><button id="go">물어보기</button></div>
+<div class="ex" id="ex"><button type="button">선반 배송 불만은 왜 늘었어?</button><button type="button">키보드 판매는 왜 줄었어?</button><button type="button">지금 뭐가 문제야?</button></div></form>
+<div id="ans" aria-live="polite"></div>
+</div>
 <div class="time">
 <div class="row"><span>주간 주문 수<br><small id="flowmax"></small></span><svg id="flow" role="img" aria-label="24개월 주간 주문 수"></svg></div>
 <div id="rows"></div>
@@ -80,6 +96,7 @@ button.row:hover{background:var(--soft)}button.row[aria-pressed=true]{background
 @media(max-width:700px){.pf{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="proof"><div class="w"><h2>이 진단은 얼마나 맞을까</h2><p class="s" id="pfs" style="margin-top:8px"></p><div class="pf" id="pf"></div>
+<h3>질문에 답하는 시험</h3><p class="s" id="qas" style="margin-top:8px"></p><div class="pf" id="qa"></div>
 <h3>감안할 점</h3><ul class="lim" id="lim"></ul></div></section>
 <section id="clean"><div class="w"><details><summary id="cs"></summary><table><thead><tr><th>발견한 오류</th><th>처리</th><th>건수</th></tr></thead><tbody id="ct"></tbody></table></details>
 <p class="s" style="margin-top:20px">모든 고객, 상품, 주문, 리뷰는 시험용으로 만든 가상 데이터입니다.</p></div></section>
@@ -133,16 +150,38 @@ $('kp').innerHTML=D.kpis.map(k=>{const f=v=>k.unit=='%'?pct(v,1):k.unit=='억원
 $('st').innerHTML=D.insights.filter(x=>x.group=='structure').map(x=>{const M=x.bars&&Math.max(...x.bars.map(b=>b.value));
  const bars=x.bars||(x.type=='repeat_purchase_gap'?[{label:'상위 20%',value:x.value},{label:'나머지 80%',value:1-x.value}]:x.type=='dormant_customers'?[{label:'180일 이상',value:x.value},{label:'180일 이내',value:1-x.value}]:[{label:'첫 구매',value:x.before,won:1},{label:'재구매',value:x.during,won:1}]);
  const m=M||Math.max(...bars.map(b=>b.value));
- return`<div><h3>${E(x.title)}</h3>${bars.map(b=>`<div class="hb"><span>${E(b.label)}</span><i style="width:${b.value/m*100}%"></i><span>${b.won?(b.value/10).toFixed(1)+'만원':pct(b.value,b.value<.1?1:0)}</span></div>`).join('')}<p class="s">${E(x.cause_fact)}</p>${x.cause_guess?`<p class="s">추정(확인 안 됨): ${E(x.cause_guess)}</p>`:''}<p>${E(x.action)}</p></div>`}).join('');
+ return`<div id="s-${E(x.id)}" tabindex="-1"><h3>${E(x.title)}</h3>${bars.map(b=>`<div class="hb"><span>${E(b.label)}</span><i style="width:${b.value/m*100}%"></i><span>${b.won?(b.value/10).toFixed(1)+'만원':pct(b.value,b.value<.1?1:0)}</span></div>`).join('')}<p class="s">${E(x.cause_fact)}</p>${x.cause_guess?`<p class="s">추정(확인 안 됨): ${E(x.cause_guess)}</p>`:''}<p>${E(x.action)}</p></div>`}).join('');
 const S=D.score;$('pfs').textContent=`정답을 아는 가상 쇼핑몰을 새로 만들어 시험했습니다. 문제를 심은 곳 ${S.shops}개, 심지 않은 곳 ${S.quiet_shops}개입니다.`;
 $('pf').innerHTML=[[`${S.found}/${S.total}`,'심어 둔 상황 중 찾은 것'],[`${S.alarms}건`,`${S.shops}개 쇼핑몰에서 잘못 알린 문제`],[`${S.quiet_alarms}건`,`문제가 없는 ${S.quiet_shops}개 쇼핑몰에서 잘못 알린 문제`]].map(x=>`<div><b>${x[0]}</b><span class="s">${x[1]}</span></div>`).join('');
 $('lim').innerHTML=['시험 문제와 진단 규칙을 같은 쪽에서 만들었습니다. 실제 쇼핑몰에서는 이보다 낮게 나올 것입니다.',
  `별점 높은 리뷰에 숨은 불만의 비율은 시험한 ${S.shops}곳 중 ${S.size_wrong}곳에서 실제보다 높게 계산했습니다. 순서와 내용만 참고하세요.`,
  `리뷰 감정 분류 점수는 ${D.reviews.sentiment_f1.toFixed(2)}입니다(1이 만점). 별점만으로 나눴을 때는 ${D.reviews.star_only_f1.toFixed(2)}입니다.`,
  '"원인 찾음"은 같은 시기에 함께 변한 기록이 있다는 뜻입니다. 원인을 증명한 것은 아닙니다.'].map(x=>`<li>${x}</li>`).join('');
+const X=D.exams,L2=X[X.length-1];
+$('qas').textContent='처음 보는 질문을 3번씩 물어 2번 이상 맞으면 통과로 셌습니다.';
+$('qa').replaceChildren(...[...X.map((e,i)=>[`${e.passed}/${e.total}`,`${i?'구조를 고친 뒤 새 질문으로':'처음 보는 질문으로'} ${i+1}차 시험, ${e.result}`]),[`${L2.wrong_on_none}번`,`데이터에 없는 질문 ${L2.none_questions}개에 엉뚱한 답`]].map(([n,t])=>{const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.className='s';s.textContent=t;d.append(b,s);return d}));
 $('cs').textContent=`분석 전에 고친 데이터 오류 ${D.cleaning.reduce((a,x)=>a+x.rows,0).toLocaleString()}건 보기`;
 $('ct').innerHTML=D.cleaning.map(x=>`<tr><td>${E(x.what)}</td><td>${E(x.how)}</td><td>${x.rows}</td></tr>`).join('');
 const first=events.find(x=>x.type=='delivery_complaint')||events[0],byHash=()=>events.find(x=>'#'+x.id.toLowerCase()==location.hash);
 show((byHash()||first).id);addEventListener('hashchange',()=>{const x=byHash();if(x)show(x.id)});
 const ro=new ResizeObserver(()=>{flow();chart()});ro.observe($('flow'));ro.observe($('cw'));
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const open=id=>{if(events.some(x=>x.id==id))return show(id,1);const n=$('s-'+id);if(!n)return;n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});n.focus({preventScroll:true});n.classList.add('flash');setTimeout(()=>n.classList.remove('flash'),2500)};
+const jump=(id,text,cls)=>{const b=el('button',text,cls);b.type='button';b.addEventListener('click',()=>open(id));return b};
+const card=(c,fold)=>{const n=el('article',null,'card');n.append(el('span',c.verdict=='linked'?'원인 찾음':'아직 모름',c.verdict=='linked'?'tag y':'tag n'),el('h3',c.title),el('p',c.summary));
+ const ev=el(fold?'details':'div',null,'ev');ev.append(el(fold?'summary':'strong','근거'),...c.evidence.map(t=>el('p',t)));
+ const more=jump(c.id,'자세히 보기','more');more.setAttribute('aria-label',c.title+' 자세히 보기');n.append(ev,more);return n};
+const buttons=(items)=>{const d=el('div',null,'pick');d.append(...items.map(s=>jump(s.id,s.title)));return d};
+const render=r=>{const out=r.notices.map(t=>el('p',t,'s'));out.push(...r.cards.map(c=>card(c,r.cards.length>3)),...r.lines.map(t=>el('p',t)));
+ if(r.suggestions.length)out.push(buttons(r.suggestions));if(r.more.length)out.push(el('p','그 밖의 관련 진단','s'),buttons(r.more));$('ans').replaceChildren(...out)};
+const OFF='질문하려면 python serve.py를 실행하세요';let busy=false;
+const ask=async q=>{if(busy)return;if(!q.trim()){$('ans').replaceChildren(el('p','질문을 입력해 주세요.'));return}
+ busy=true;const all=[...$('askf').querySelectorAll('button')];all.forEach(b=>b.disabled=true);$('ans').replaceChildren(el('p','기록을 찾는 중입니다','s'));
+ try{const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const data=await res.json();
+  if(res.ok)render(data);else $('ans').replaceChildren(el('p',data.error))}
+ catch{$('ans').replaceChildren(el('p','답을 받지 못했습니다. '+OFF+'.'))}
+ finally{busy=false;all.forEach(b=>b.disabled=false)}};
+const served=location.protocol.startsWith('http');$('askf').hidden=!served;$('askoff').hidden=served;
+$('askf').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
+$('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;ask(b.textContent)}});
 }</script></body></html>

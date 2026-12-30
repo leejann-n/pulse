@@ -120,13 +120,10 @@ def safe_title(x, products):
     return f"{name or x['category'] or '쇼핑몰 전체'} {LABELS[x['type']]}"
 
 
-def ask_back(intent, items, products):
-    """읽은 대상과 주제에 맞는 진단의 제목으로 되묻는다. 읽은 것이나 맞는 진단이 없으면 질문 예시를 보여 준다."""
+def suggestions(intent, items):
+    """되물을 때 보여 줄 진단 (최대 3개). 읽은 대상이나 주제가 없으면 빈 목록."""
     pids, cats, topics = intent["products"], intent["categories"], intent["topics"]
-    about = matching(items, [], pids, cats, topics)[1] if pids or cats or topics else []
-    if not about:
-        return UNCLEAR
-    return "\n".join([ASK_BACK] + [f"- {safe_title(x, products)}" for x in about[:3]])
+    return matching(items, [], pids, cats, topics)[1][:3] if pids or cats or topics else []
 
 
 def find(question, items, products):
@@ -233,6 +230,15 @@ def read_env(path):
 
 
 # --- 요약 ---
+def period_text(x):
+    """특정 시기를 다루는 진단의 "언제부터 언제까지". 전체 기간이나 해마다 반복되는 진단은 빈 글자."""
+    if x["group"] == "structure" or x["type"] in ("chronic_complaint", "category_seasonality"):
+        return ""
+    start, end = date.fromisoformat(x["start"]), date.fromisoformat(x["end"])
+    day = lambda d, year: (f"{d.year}년 " if year else "") + f"{d.month}월 {d.day}일"
+    return f"{day(start, True)}부터 {day(end, start.year != end.year)}까지"
+
+
 def change_sentence(x, products):
     """무엇이 얼마나 변했는지. 시기 비교가 아닌 진단은 '늘었다' 대신 비교한 값을 쓴다."""
     kind, before, during = x["type"], x["before"], x["during"]
@@ -252,11 +258,12 @@ def change_sentence(x, products):
     if kind == "new_vs_existing":
         return f"{x['metric']}은 첫 구매 {b}, 재구매 {d}입니다."
     if kind == "dormant_customers":
-        return f"구매 고객 중 {d}는 180일 넘게 구매가 없습니다."
+        count = (x.get("impact") or {}).get("count")
+        return f"구매 고객 중 {d}{f'({count:,}명)' if count else ''}는 180일 넘게 구매가 없습니다."
     if kind == "high_rating_complaint":
         return f"별점 4~5점 리뷰의 {d}에 불만이 담겨 있습니다."
     if kind == "promotion":
-        return f"{x['start']} ~ {x['end']} 행사에서 {x['metric']}이 행사 전 {b}에서 행사 중 {d}으로 {moved}."
+        return f"{x['metric']}이 행사 전 {b}에서 행사 중 {d}으로 {moved}."
     if kind in ("category_growth", "category_decline"):
         return f"{name}의 {x['metric']}이 1년 전 {b}에서 최근 {d}로 {moved}."
     if kind in ("negative_review_spike", "delivery_complaint", "quality_issue", "product_complaint"):
@@ -284,7 +291,10 @@ def cause_sentence(x):
 
 
 def summary(x, products):
-    return f"{change_sentence(x, products)} {cause_sentence(x)} {x['action']}"
+    first = change_sentence(x, products)
+    if when := period_text(x):
+        first = f"{when} 한 행사에서 {first}" if x["type"] == "promotion" else f"{when}, {first}"
+    return f"{first} {cause_sentence(x)} {x['action']}"
 
 
 def make_client(key):
@@ -307,7 +317,7 @@ def select(intent, items, products):
     if intent["status"] == "not_in_data":
         return [], "이 데이터에 없는 내용이라 답할 수 없습니다.", False, ""
     if intent["status"] == "unclear":
-        return [], ask_back(intent, items, products), False, ""
+        return [], ASK_BACK if suggestions(intent, items) else UNCLEAR, False, ""
     picked = [intent[k] for k in ("types", "products", "categories", "topics")]
     if not any(picked):  # 넓은 질문은 유형, 대상, 주제가 모두 없을 때만 인정한다
         if intent["broad"]:
@@ -341,17 +351,22 @@ def unread_notice(word):
     return f"'{word}'{'이라는' if final else '라는'} 시기는 읽지 못해 반영하지 못했습니다."
 
 
-def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing="LLM을 연결하지 않았습니다."):
-    """화면에 출력할 답 전체. client가 없으면 missing을 알리고 낱말 방식으로 찾아 근거만 보여 준다."""
+def respond(question, items, products, client=None, model=DEFAULT_MODEL, missing="LLM을 연결하지 않았습니다."):
+    """답을 나눈 값. 터미널(render)과 화면(serve.py)이 같이 쓴다.
+
+    notices 안내, fallback 낱말 방식으로 찾은 이유(없으면 None), cards 진단별 답, more 그 밖의 진단,
+    lines 진단이 없을 때의 말, suggestions 되물을 때의 제목.
+    """
     intent, why_not = understand(question, products, list(CATEGORIES), client, model) if client else (None, missing)
     plain = COMPARE.sub(" ", question)  # "작년보다"처럼 비교하는 말은 시기로 보지 않는다
     has_period = bool(PERIOD.search(plain))
-    lines, period_lines, broad, notices = [], [], False, []
+    reply = {"notices": [], "fallback": None, "cards": [], "more": [], "lines": [], "suggestions": []}
+    period_lines, broad = [], False
     if intent is None:  # 낱말 방식. 시기는 반영하지 못하므로 기간 표현을 빼고 찾는다
-        lines.append(f"낱말 방식으로 찾았습니다: {why_not}")
+        reply["fallback"] = why_not
         found, note = find(PERIOD.sub(" ", plain), items, products)
         broad = has(question, BROAD)
-        notices = [PERIOD_NOTICE] if has_period else []
+        reply["notices"] = [PERIOD_NOTICE] if has_period else []
     else:
         found, note, broad, what = select(intent, items, products)
         if intent["status"] == "ok" and note != UNCLEAR:  # 답하지 않을 때는 기간 안내도 뺀다
@@ -359,26 +374,46 @@ def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing=
             notices = [unread_notice(word) for word in intent["period"]["unread"]]
             if has_period and not applied and not notices:
                 notices = [PERIOD_NOTICE]
-    out = notices + lines
+            reply["notices"] = notices
     if not found:
         if period_lines:
-            out += period_lines
+            reply["lines"] = period_lines
         elif note == UNCLEAR:
-            out += [note, "이렇게 물어볼 수 있습니다:"] + [f"- {q}" for q in EXAMPLES]
-        elif note.startswith(ASK_BACK):
-            out.append(note)
+            reply["lines"] = [note, "이렇게 물어볼 수 있습니다:"] + [f"- {q}" for q in EXAMPLES]
+        elif note == ASK_BACK:
+            reply["lines"] = [note]
+            reply["suggestions"] = [{"id": x["id"], "title": safe_title(x, products)} for x in suggestions(intent, items)]
         else:
             if "뚜렷한 문제를 찾지 못했습니다" not in note:
-                out.append("관련 진단이 없습니다.")
-            out += [note] if note else []
-        return "\n".join(out)
+                reply["lines"].append("관련 진단이 없습니다.")
+            reply["lines"] += [note] if note else []
+        return reply
     limit = len(found) if broad else 3
-    out += ["요약"] + [f"[{x['id']}] {summary(x, products)}" for x in found[:limit]]
+    reply["cards"] = [{"id": x["id"], "title": x["title"], "verdict": x["cause_level"], "summary": summary(x, products),
+                       "evidence": evidence(x).split("\n")[1:]} for x in found[:limit]]
+    reply["more"] = [{"id": x["id"], "title": x["title"]} for x in found[limit:]]
+    return reply
+
+
+def render(reply):
+    """터미널에 출력할 글."""
+    out = list(reply["notices"])
+    if reply["fallback"]:
+        out.append(f"낱말 방식으로 찾았습니다: {reply['fallback']}")
+    cards = reply["cards"]
+    if not cards:
+        return "\n".join(out + reply["lines"] + [f"- {s['title']}" for s in reply["suggestions"]])
+    out += ["요약"] + [f"[{c['id']}] {c['summary']}" for c in cards]
     blocks = ["\n".join(out)]
-    blocks += [evidence(x) for x in found[:limit]]
-    if len(found) > limit:
-        blocks.append(f"그 밖의 관련 진단: {', '.join(x['id'] for x in found[limit:])}")
+    blocks += ["\n".join([f"[{c['id']}] {c['title']}", *c["evidence"]]) for c in cards]
+    if reply["more"]:
+        blocks.append(f"그 밖의 관련 진단: {', '.join(x['id'] for x in reply['more'])}")
     return "\n\n".join(blocks)
+
+
+def answer(question, items, products, client=None, model=DEFAULT_MODEL, missing="LLM을 연결하지 않았습니다."):
+    """화면에 출력할 답 전체. client가 없으면 missing을 알리고 낱말 방식으로 찾아 근거만 보여 준다."""
+    return render(respond(question, items, products, client, model, missing))
 
 
 def main():

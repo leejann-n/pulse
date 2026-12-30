@@ -17,7 +17,21 @@ python validate_data.py          # 데이터 검증
 python evaluate.py               # 진단과 채점 (약 20초)
 python evaluate.py --seeds 10    # 새 쇼핑몰 20곳으로 반복 시험 (약 6분)
 python build_page.py             # output/index.html 생성. 앞의 두 evaluate 결과가 필요하다
+python serve.py                  # 질문창이 있는 화면을 http://127.0.0.1:8000 에서 연다
 ```
+
+## 질문하기
+
+```bash
+python serve.py                        # 화면에서 묻는다. 끝내려면 Ctrl+C
+python ask.py "키보드 판매 왜 줄었어?"   # 터미널에서 묻는다
+```
+
+화면과 터미널은 같은 함수(`ask.py`의 `respond`)로 답한다.
+
+LLM은 질문의 뜻(진단 유형, 상품, 주제, 시기)을 고르는 데만 쓴다. 진단 고르기, 날짜 계산, 요약, 근거, 원인 판정은 코드가 한다. LLM에는 질문과 고를 수 있는 목록만 보낸다. `.env.example`을 `.env`로 복사해 `ANTHROPIC_API_KEY`를 넣는다. 모델은 `PULSE_MODEL`로 바꾼다. 키가 없으면 낱말로 찾으며 정확도가 많이 낮다. 키가 있으면 질문마다 API 비용이 나간다.
+
+`serve.py`는 이 컴퓨터(127.0.0.1)에서만 접속되고, 화면과 `POST /api/ask` 두 주소만 연다. 다른 사이트가 보낸 요청은 `Host`와 `Origin`을 확인해 거절한다. 질문은 200자까지 받는다. `output/index.html`을 파일로 열면 질문창 대신 실행 안내가 나온다.
 
 ## 구조
 
@@ -26,6 +40,9 @@ python build_page.py             # output/index.html 생성. 앞의 두 evaluate
 | `datagen/` | 데이터 생성. `config.py` 규모, `scenarios.py` 심을 상황, `schema.py` 표 정의, `phrases.py` 리뷰 문구 |
 | `engine/` | 진단. `clean.py` 정리 → `classify.py` 리뷰 분류 → `diagnose.py` 탐지와 원인 확인 |
 | `evaluate.py` | 진단 결과를 정답과 비교 |
+| `ask.py`, `understand.py` | 질문 답변. `understand.py`는 LLM으로 질문의 뜻을 고르고 날짜를 계산한다 |
+| `serve.py` | 질문창이 있는 화면을 여는 로컬 서버 |
+| `evaluate_answers.py` | 질문 답변 채점. 질문 파일은 `tests/questions*.csv` |
 | `web/template.html`, `build_page.py` | 결과 화면 |
 | `data/raw` | 오류가 섞인 CSV. 진단 엔진의 입력 |
 | `data/clean` | 오류를 넣기 전의 CSV |
@@ -88,10 +105,24 @@ customers ─┬─< orders ─┬─< order_items >── products
 | 잘못 알린 문제 (상황을 심은 10곳) | 4건, 그중 1건은 대조군 상품 |
 | 잘못 알린 문제 (상황이 없는 10곳) | 3건 |
 
+## 질문 답변 시험 결과
+
+처음 보는 질문을 3번씩 물어, 2번 이상 맞으면 통과로 셌다. 맞는 진단이 나왔는지를 보는 시험이며 답 문장의 품질은 채점하지 않는다. 기록은 `tests/exam_history.json`에 있고 화면도 이 파일을 읽는다.
+
+| 시험 | 통과 | 합격 기준 | 데이터에 없는 질문에 진단을 낸 실행 | 판정 |
+|---|---:|---:|---:|---|
+| 1차 (`questions_final.csv`) | 11/15 | 12 | 6번 (질문 5개) | 불합격 |
+| 2차 (`questions_final2.csv`, `claude-sonnet-5-6`) | 18/20 | 16 | 0번 (질문 8개) | 합격 |
+
+2차는 1차에서 드러난 구조 문제를 고친 뒤 새 질문으로 했다. 2차 시험 뒤에 요약에 기간과 인원수를 넣고 장기 미구매의 유형 설명에 "인원수"를 더했으며, 이 변경은 다시 시험하지 않았다. 다시 시험하려면 새 질문이 필요하다.
+
+`python evaluate_answers.py --questions tests/파일.csv --llm`으로 실행한다.
+
 ## 한계
 
 - 데이터와 진단 규칙을 같은 쪽에서 만들었다. 실제 쇼핑몰에서는 성능이 이보다 낮을 것이다.
 - 리뷰는 정해진 문구를 조합한 것이라 실제보다 단조롭다. 주제 분류에 쓰는 낱말 목록도 같은 사람이 만들었으므로 분류 점수는 높게 나온 값으로 봐야 한다.
 - 별점 높은 리뷰 속 불만의 비율(S11)을 매번 실제보다 높게 계산한다.
 - "원인 찾음"은 같은 시기에 함께 변한 기록이 있다는 뜻이며 인과관계의 증명이 아니다.
-- 아직 LLM은 쓰지 않는다. 문장은 규칙으로 만든다. 리뷰 분류를 LLM으로 바꾸려면 `engine/classify.py`의 `predict()`를 교체하면 된다.
+- 진단과 리뷰 분류에는 LLM을 쓰지 않는다. LLM은 질문의 뜻을 고르는 데만 쓰고 문장은 규칙으로 만든다. 리뷰 분류를 LLM으로 바꾸려면 `engine/classify.py`의 `predict()`를 교체하면 된다.
+- 질문 답변은 진단 15건 안에서만 답한다. 건수, 재고, 예측처럼 진단에 없는 값은 답하지 않는다.
