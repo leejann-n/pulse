@@ -30,7 +30,7 @@ AI 분석은 "매출이 줄었습니다" 뒤에 그럴듯한 원인을 지어내
 
 | 질문에 답하기 (데모 화면) | 휴대폰 |
 |:---:|:---:|
-| <img src="docs/images/ask.png" width="560" alt="키보드 판매가 왜 줄었는지 묻자 모른다고 답하고 근거를 보여 준다"> | <img src="docs/images/mobile.png" width="220" alt="휴대폰 너비의 첫 화면"> |
+| <img src="docs/images/ask.png" width="560" alt="선반 배송 불만이 왜 늘었는지 묻자 요약과 함께 확인한 기록을 표로 보여 준다"> | <img src="docs/images/mobile.png" width="220" alt="휴대폰 너비의 첫 화면"> |
 
 ## 어떻게 동작하나
 
