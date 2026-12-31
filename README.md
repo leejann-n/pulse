@@ -6,11 +6,14 @@
 
 **데모:** (GitHub Pages를 켠 뒤 주소를 넣는 자리)
 
+| 심어 둔 상황 148/150 탐지 | 처음 보는 질문 18/20 정답 | 데이터에 없는 질문에 엉뚱한 답 0번 |
+|:---:|:---:|:---:|
+
+<sub>가상 데이터로 시험한 결과입니다</sub>
+
 모든 고객, 상품, 주문, 리뷰는 **가상 데이터**입니다. 쇼핑몰 "모퉁이상점"도 가상입니다.
 
-![24개월 주문 흐름 위에 문제 번호가 있고, 아래에 가장 급한 문제가 펼쳐진 화면](docs/images/today.png)
-
-![번호를 누를 때마다 아래 설명과 그래프가 바뀌는 모습](docs/images/pulse.gif)
+![24개월 주문 흐름 위의 번호를 누를 때마다 아래 설명과 그래프가 바뀌는 모습](docs/images/pulse.gif)
 
 ## 왜 만들었나
 
@@ -61,8 +64,8 @@ flowchart LR
 
 | 시험 | 모델 | 통과 | 합격 기준 | 데이터에 없는 질문에 엉뚱한 답 | 판정 |
 |---|---|---:|---:|---:|---|
-| 1차 | `claude-haiku-5-5` | 11/15 | 12 | 6번 (그런 질문 5개) | 불합격 |
-| 2차 | `claude-sonnet-5-6` | 18/20 | 16 | 0번 (그런 질문 8개) | 합격 |
+| 1차 | `claude-haiku-5-5` | 11/15 | 12 | 15번 중 6번 | 불합격 |
+| 2차 | `claude-sonnet-5-6` | 18/20 | 16 | 24번 중 0번 | 합격 |
 
 기록: [`output/score.json`](output/score.json), [`output/robustness.json`](output/robustness.json), [`tests/exam_history.json`](tests/exam_history.json). 자세한 내용: [질문 답변과 시험](docs/questions.md), [데이터와 진단 시험](docs/data.md)
 
