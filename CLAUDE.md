@@ -27,6 +27,7 @@ python validate_data.py          # 데이터 검증
 python evaluate.py               # 진단과 채점, output/ 갱신
 python evaluate.py --seeds 10    # 새 쇼핑몰 20곳으로 시험. 몇 분 걸린다
 python build_page.py             # output/index.html 생성
+python build_page.py --demo      # docs/index.html 생성 (GitHub Pages 데모)
 python serve.py                  # 질문창이 있는 화면, http://127.0.0.1:8000
 python ask.py "질문"             # 터미널에서 질문
 python -m unittest discover -s tests   # 테스트
@@ -37,7 +38,7 @@ python evaluate_answers.py       # 질문 답변 채점. --llm을 붙이면 API 
 
 - `datagen/`: `generate_data.py`, `validate_data.py` 실행. "모든 검증 통과"가 나와야 한다.
 - `engine/`: `evaluate.py` 실행. 기준은 찾은 상황 15/15, 오탐 0이다. 나빠지면 숨기지 말고 알린다.
-- `web/`: `build_page.py` 실행 후 화면 확인. `output/index.html`이 아니라 `web/template.html`을 고친다.
+- `web/`: `build_page.py`와 `build_page.py --demo` 실행 후 화면 확인. `docs/index.html`에는 서버 주소나 키가 들어가면 안 된다. `output/index.html`이 아니라 `web/template.html`을 고친다.
 - `ask.py`, `understand.py`, `serve.py`: 테스트 실행. 화면과 터미널의 답은 `ask.respond` 하나에서 나온다.
 
 ## 코드 방식

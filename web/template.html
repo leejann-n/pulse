@@ -131,34 +131,37 @@ const S=D.score,X=D.exams,Z=X.at(-1),F=X[0],n=e=>`${e.passed}/${e.total}`;$('pfs
 $('pf').innerHTML=[[`${S.found}/${S.total}`,'심어 둔 상황 중 찾은 것'],[`${S.alarms+S.quiet_alarms}건`,`${S.shops+S.quiet_shops}곳에서 잘못 알린 것`],[n(Z),`처음 보는 질문에 맞게 답한 것. 1차 시험은 ${n(F)}로 ${F.result}이었고, 고친 뒤 새 질문으로 다시 시험했습니다.`],[`${Z.wrong_on_none}번`,`데이터에 없는 질문 ${Z.none_questions}개에 엉뚱한 답`]].map(x=>`<div class="cd"><b>${x[0]}</b><span class="s">${x[1]}</span></div>`).join('');
 $('lim').innerHTML=['시험 문제와 진단 규칙을 같은 쪽에서 만들었습니다. 실제 쇼핑몰에서는 이보다 낮게 나올 것입니다.',`별점 높은 리뷰에 숨은 불만의 비율은 시험한 ${S.shops}곳 중 ${S.size_wrong}곳에서 실제보다 높게 계산했습니다.`,`리뷰가 좋은 말인지 나쁜 말인지 가려내는 점수는 ${D.reviews.sentiment_f1.toFixed(2)}점입니다(1점이 만점). 별점만 보고 나누면 ${D.reviews.star_only_f1.toFixed(2)}점입니다. 다만 시험용 리뷰는 정해진 문구를 조합해 만들어서, 이 점수는 실제보다 높게 나옵니다.`,'"원인 찾음"은 같은 시기에 함께 변한 기록이 있다는 뜻입니다. 원인을 증명한 것은 아닙니다.'].map(x=>`<li>${x}</li>`).join('');
 $('cs').textContent=`분석 전에 고친 데이터 오류 ${D.cleaning.reduce((a,x)=>a+x.rows,0).toLocaleString()}건 보기`;$('ct').innerHTML=D.cleaning.map(x=>`<tr><td>${E(x.what)}</td><td>${E(x.how)}</td><td>${x.rows}</td></tr>`).join('');
-/* 질문: 답은 서버(/api/ask)가 만든다. 질문과 답은 글자로만 넣는다 */
+/* 질문: 답은 PULSE(ask.py)가 만든다. 질문과 답은 글자로만 넣는다 */
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 const button=(text,cls)=>{const b=el('button',text,cls);b.type='button';return b};
 const jump=(id,text,cls)=>{const b=button(text,cls);b.dataset.id=id;return b};
 const list=nodes=>{const d=el('div',null,'eg');d.append(...nodes);return d};
 const show=(...nodes)=>{$('ans').replaceChildren(...nodes);$('pan').hidden=false;$('pan').scrollTop=0};
-const examples=()=>list(['선반 배송 불만은 왜 늘었어?','키보드 판매는 왜 줄었어?','지금 뭐가 문제야?'].map(q=>{const b=button(q);b.dataset.q=q;return b}));
+/* 데모(docs/index.html)에는 서버가 없어 답마다 저장된 답이라고 밝힌다 */
+const stored=()=>D.demo?[el('p','저장된 답변입니다. 직접 질문하려면 설치해서 실행하세요','s')]:[];
+const examples=()=>list(D.examples.map(q=>{const b=button(q);b.dataset.q=q;return b}));
 const card=(c,fold)=>{const n=el('article',null,'a'),k=c.verdict=='linked',v=el(fold?'details':'div',null,'ev');
  v.append(el(fold?'summary':'strong','근거'),...c.evidence.map(t=>el('p',t)));
  const more=jump(c.id,'근거 자세히 보기 →','go');more.setAttribute('aria-label',c.title+' 근거 자세히 보기');
  n.append(el('span',k?'✓ 원인 찾음':'? 아직 모름',k?'tag ok':'tag no'),el('h2',c.title),el('p',c.summary),v,more);return n};
-const render=r=>{const out=r.notices.map(t=>el('p',t,'s'));out.push(...r.cards.map(c=>card(c,r.cards.length>3)),...r.lines.map(t=>el('p',t)));
+const render=r=>{const out=stored();out.push(...r.notices.map(t=>el('p',t,'s')));out.push(...r.cards.map(c=>card(c,r.cards.length>3)),...r.lines.map(t=>el('p',t)));
  if(r.suggestions.length)out.push(list(r.suggestions.map(s=>jump(s.id,s.title))));if(r.more.length)out.push(el('p','그 밖의 관련 진단','s'),list(r.more.map(s=>jump(s.id,s.title))));show(...out)};
+/*서버*/const fetchReply=async q=>{const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});return[res.ok,await res.json()]};/*서버 끝*/
 let busy=false,quiet=false;
 const lock=on=>{for(const b of [$('go'),...$('ans').querySelectorAll('[data-q]')])b.disabled=on};
 const ask=async q=>{if(busy)return;busy=true;show(el('p','기록을 찾는 중입니다','s'));lock(true);
- try{const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const data=await res.json();
-  if(res.ok)render(data);else show(el('p',data.error))}
+ try{const[ok,data]=await fetchReply(q);
+  if(ok)render(data);else show(...stored(),el('p',data.error),...(D.demo?[examples()]:[]))}
  catch{show(el('p','답을 받지 못했습니다. 질문하려면 python serve.py를 실행하세요.'))}
  finally{busy=false;lock(false)}};
 /* 질문창을 다시 누르면 방금 받은 답을 다시 보여 준다 */
-const openPan=()=>{if($('ans').hasChildNodes())$('pan').hidden=false;else show(el('small','이런 걸 물어보세요'),examples())};
+const openPan=()=>{if($('ans').hasChildNodes())$('pan').hidden=false;else show(...stored(),el('small','이런 걸 물어보세요'),examples())};
 const closePan=()=>{const inside=$('pan').contains(document.activeElement);$('pan').hidden=true;if(inside){quiet=true;$('q').focus();quiet=false}};
 $('q').addEventListener('focus',()=>{if(!quiet)openPan()});$('q').addEventListener('click',openPan);
 $('ans').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){$('q').value=b.dataset.q;if(!e.detail)$('q').focus();ask(b.dataset.q)}});
 $('ask').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q)ask(q);else if($('pan').hidden)openPan();else show(el('p','질문을 입력해 주세요.'))});
 $('cl').onclick=closePan;addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('pan').hidden)closePan()});
-const served=location.protocol.startsWith('http');$('ask').hidden=!served;$('askoff').hidden=served;
+const served=!!D.demo||location.protocol.startsWith('http');$('ask').hidden=!served;$('askoff').hidden=served;
 $('chart').addEventListener('pointermove',move);$('chart').addEventListener('pointerdown',move);$('chart').addEventListener('pointerleave',hide);
 go(location.hash.slice(1));let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth==lw)return;lw=innerWidth;if(!$('v-home').hidden)hero(false);if(!$('v-issues').hidden&&cur)geo=plot($('chart'),cur)});
 }</script></body></html>
