@@ -97,7 +97,7 @@ pip install -r requirements.txt
 python serve.py                     # http://127.0.0.1:8000  (끝내려면 Ctrl+C)
 ```
 
-진단 결과와 화면이 저장소에 들어 있어 바로 열립니다.
+진단 결과와 화면이 저장소에 들어 있어 바로 열립니다. PowerShell이 `Activate.ps1` 실행을 막으면, 켜지 않고 `.venv\Scripts\python`을 `python` 자리에 넣어 실행합니다 (`.venv\Scripts\python -m pip install -r requirements.txt`).
 
 **API 키 (선택).** `.env.example`을 `.env`로 복사해 `ANTHROPIC_API_KEY`를 넣으면 LLM이 질문을 이해합니다. 질문마다 API 비용이 나갑니다. 키가 없으면 낱말로 찾으며 정확도가 많이 낮습니다.
 
@@ -107,7 +107,7 @@ python serve.py                     # http://127.0.0.1:8000  (끝내려면 Ctrl+
 python generate_data.py             # 데이터 생성
 python validate_data.py             # 데이터 검증
 python evaluate.py                  # 진단과 채점
-python evaluate.py --seeds 10       # 새 쇼핑몰 20곳으로 시험 (몇 분 걸림)
+python evaluate.py --seeds 10       # 새 쇼핑몰 20곳으로 시험 (6~17분 걸렸음)
 python build_page.py                # output/index.html
 python build_page.py --demo         # docs/index.html (GitHub Pages 데모)
 python -m unittest discover -s tests
