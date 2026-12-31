@@ -62,7 +62,7 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
 <style>
 .dock{position:fixed;inset:auto 0 0;padding:0 16px max(16px,env(safe-area-inset-bottom));pointer-events:none;z-index:9}.dock>div{max-width:720px;margin:0 auto;pointer-events:auto;background:var(--bg);border:1px solid var(--line);border-radius:28px;box-shadow:0 10px 40px #0003;overflow:hidden}
 #ask{display:flex;gap:8px;padding:8px}#q{flex:1;border:0;background:none;height:46px;padding:0 16px;font-size:17px;outline:0}#ask:focus-within{box-shadow:inset 0 0 0 2px var(--ink);border-radius:27px}#ask button{background:var(--red);color:#fff;font-weight:750;border-radius:99px;padding:0 20px;white-space:nowrap}:root[data-theme=dark] #ask button{color:#131314}
-#pan{padding:20px 24px 8px;max-height:52vh;overflow:auto}.px{display:flex;justify-content:space-between;gap:12px;align-items:start}.a+.a,#ans>.s+*,#ans>p+.eg{margin-top:14px}.ev{font-size:15px;color:var(--sub)}.ev p{white-space:pre-wrap}.go{font-weight:750;min-height:48px;color:var(--redt)}#ask button:disabled{opacity:.45;cursor:default}#askoff{padding:18px 24px}html{scroll-padding-bottom:110px}.still i{animation:none!important}.ev summary{display:list-item;min-height:44px;padding-top:10px}[role=tab]:focus-visible{outline-offset:-3px}#cl{min-width:44px;min-height:44px;margin:-8px -12px 0 0;text-align:center;font-size:20px}.eg{display:grid}.eg button{padding:10px 0;font-weight:600}.eg button:hover{color:var(--redt)}#pan h2{font-size:21px;margin:4px 0 8px}
+#pan{padding:20px 24px 8px;max-height:52vh;overflow:auto}.px{display:flex;justify-content:space-between;gap:12px;align-items:start}.a+.a,#ans>.s+*,#ans>p+.eg{margin-top:14px}.ev{font-size:15px;color:var(--sub)}.ev p{margin-top:8px}.ev .ck li{color:var(--ink)}.ev .guess{padding-top:8px;border-top:1px dashed var(--line)}.go{font-weight:750;min-height:48px;color:var(--redt)}#ask button:disabled{opacity:.45;cursor:default}#askoff{padding:18px 24px}html{scroll-padding-bottom:110px}.still i{animation:none!important}.ev summary{display:list-item;min-height:44px;padding-top:10px}[role=tab]:focus-visible{outline-offset:-3px}#cl{min-width:44px;min-height:44px;margin:-8px -12px 0 0;text-align:center;font-size:20px}.eg{display:grid}.eg button{padding:10px 0;font-weight:600}.eg button:hover{color:var(--redt)}#pan h2{font-size:21px;margin:4px 0 8px}
 </style>
 <div class="dock"><div><div id="pan" hidden aria-live="polite"><div class="px"><div id="ans"></div><button id="cl" aria-label="답변 닫기">×</button></div></div><p id="askoff" hidden>질문하려면 <code>python serve.py</code>를 실행하세요</p><form id="ask" hidden><input id="q" maxlength="200" aria-label="질문" placeholder="궁금한 걸 물어보세요" autocomplete="off"><button id="go">물어보기</button></form></div></div>
 <script>{
@@ -140,11 +140,14 @@ const show=(...nodes)=>{$('ans').replaceChildren(...nodes);$('pan').hidden=false
 /* 데모(docs/index.html)에는 서버가 없어 답마다 저장된 답이라고 밝힌다 */
 const stored=()=>D.demo?[el('p','저장된 답변입니다. 직접 질문하려면 설치해서 실행하세요','s')]:[];
 const examples=()=>list(D.examples.map(q=>{const b=button(q);b.dataset.q=q;return b}));
-const card=(c,fold)=>{const n=el('article',null,'a'),k=c.verdict=='linked',v=el(fold?'details':'div',null,'ev');
- v.append(el(fold?'summary':'strong','근거'),...c.evidence.map(t=>el('p',t)));
- const more=jump(c.id,'근거 자세히 보기 →','go');more.setAttribute('aria-label',c.title+' 근거 자세히 보기');
- n.append(el('span',k?'✓ 원인 찾음':'? 아직 모름',k?'tag ok':'tag no'),el('h2',c.title),el('p',c.summary),v,more);return n};
-const render=r=>{const out=stored();out.push(...r.notices.map(t=>el('p',t,'s')));out.push(...r.cards.map(c=>card(c,r.cards.length>3)),...r.lines.map(t=>el('p',t)));
+const recordRow=r=>{const li=el('li',null,r.changed?'c':'');li.append(el('span',r.label),el('span',`${r.before} → ${r.during}`),el('em',r.changed?'변함':'뚜렷한 변화 없음'));return li};
+/* 근거는 접어 둔다. 요약과 '근거 자세히 보기'가 먼저 보인다 */
+const proof=d=>{const v=el('details',null,'ev'),table=el('ul',null,'ck num');table.append(...d.rows.map(recordRow));
+ v.append(el('summary','근거'),...(d.rows.length?[table]:[]),...d.notes.map(t=>el('p',t)),...(d.guess?[el('p','추정(확인 안 됨): '+d.guess,'guess')]:[]));return v};
+const card=c=>{const n=el('article',null,'a'),k=c.verdict=='linked',more=jump(c.id,'근거 자세히 보기 →','go');more.setAttribute('aria-label',c.title+' 근거 자세히 보기');
+ n.append(el('span',k?'✓ 원인 찾음':'? 아직 모름',k?'tag ok':'tag no'),el('h2',c.title),el('p',c.summary),more);
+ if(c.detail.rows.length||c.detail.notes.length||c.detail.guess)n.append(proof(c.detail));return n};
+const render=r=>{const out=stored();out.push(...r.notices.map(t=>el('p',t,'s')));out.push(...r.cards.map(card),...r.lines.map(t=>el('p',t)));
  if(r.suggestions.length)out.push(list(r.suggestions.map(s=>jump(s.id,s.title))));if(r.more.length)out.push(el('p','그 밖의 관련 진단','s'),list(r.more.map(s=>jump(s.id,s.title))));show(...out)};
 /*서버*/const fetchReply=async q=>{const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});return[res.ok,await res.json()]};/*서버 끝*/
 let busy=false,quiet=false;

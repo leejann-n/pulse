@@ -219,6 +219,25 @@ def evidence(x):
     return "\n".join(lines)
 
 
+def panel_evidence(x, summary):
+    """화면의 질문 답변 창에 보여 줄 근거. 요약에 이미 있는 기간, 비율, 판정은 되풀이하지 않는다.
+
+    rows 함께 확인한 기록, notes 요약과 표에 없는 설명, guess 확인 안 된 추정.
+    """
+    rows = []
+    if x["type"] != "chronic_complaint":  # 다른 상품과의 비교는 요약에 두 비율이 모두 있다
+        rows = [{"label": c["label"], "before": fmt(c["before"], c["unit"]), "during": fmt(c["during"], c["unit"]),
+                 "changed": c["changed"]} for c in x["checks"]]
+    moved = [r["label"] for r in rows if r["changed"]]
+    notes = [f"기준: {BASIS[x['type']]}"] if x["type"] in BASIS else []
+    for sentence in re.split(r"(?<=\.)\s+", x["cause_fact"]):
+        told = sentence.rstrip(".") in summary
+        in_table = rows and ("뚜렷한 변화가 없" in sentence or any(label in sentence for label in moved))
+        if not (told or in_table):
+            notes.append(sentence)
+    return {"rows": rows, "notes": notes, "guess": x["cause_guess"]}
+
+
 # --- 설정 ---
 def read_env(path):
     """.env에서 이름과 값을 읽는다. 값은 화면에 출력하지 않는다."""
@@ -390,7 +409,8 @@ def respond(question, items, products, client=None, model=DEFAULT_MODEL, missing
         return reply
     limit = len(found) if broad else 3
     reply["cards"] = [{"id": x["id"], "title": x["title"], "verdict": x["cause_level"], "summary": summary(x, products),
-                       "evidence": evidence(x).split("\n")[1:]} for x in found[:limit]]
+                       "evidence": evidence(x).split("\n")[1:], "detail": panel_evidence(x, summary(x, products))}
+                      for x in found[:limit]]
     reply["more"] = [{"id": x["id"], "title": x["title"]} for x in found[limit:]]
     return reply
 
